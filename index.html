@@ -312,13 +312,18 @@
       justify-content: center;
     }
     .lifeline-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: #ff9933;
       color: #000;
       padding: 10px 15px;
       border-radius: 8px;
       cursor: pointer;
     }
+    .lifeline-button svg { width: 20px; height: 20px; flex: none; }
     .lifeline-button:disabled { background: #999; cursor: not-allowed; }
+    #lifelineTimer { margin-top: 4px; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
     #btnRetire { background: #e74c3c; color: #fff; margin-top: 15px; }
     .scoreboard {
       margin-top: 20px;
@@ -516,12 +521,35 @@
           </div>
         </div>
       </div>
-      <div id="feedback"></div>
+      <div id="feedback" role="status"></div>
+      <p id="lifelineTimer" hidden></p>
       <div class="lifelines">
-        <button class="lifeline-button" id="btn50" onclick="useFiftyFifty()">50:50</button>
-        <button class="lifeline-button" id="btnProf" onclick="askProf()">Aiuto del prof</button>
-        <button class="lifeline-button" id="btnChange" onclick="changeQuestion()">Cambia domanda</button>
-        <button class="lifeline-button" id="btnClass" onclick="askClass()">Aiuto della classe</button>
+        <button class="lifeline-button" id="btn50" onclick="useFiftyFifty()">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="7" height="6" rx="1" fill="currentColor"/><rect x="14" y="4" width="7" height="6" rx="1"/>
+            <rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1" fill="currentColor"/>
+          </svg>
+          50:50
+        </button>
+        <button class="lifeline-button" id="btnHome" onclick="askHome()">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M5 3h4l2 5-2.5 2a14 14 0 0 0 5.5 5.5l2-2.5 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/>
+          </svg>
+          Aiuto da casa
+        </button>
+        <button class="lifeline-button" id="btnAudience" onclick="askAudience()">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="7" r="3"/><circle cx="4" cy="9" r="2"/><circle cx="20" cy="9" r="2"/>
+            <path d="M7 20v-3a5 5 0 0 1 10 0v3M1 18v-2a3 3 0 0 1 4-2.8M23 18v-2a3 3 0 0 0-4-2.8"/>
+          </svg>
+          Aiuto del pubblico
+        </button>
+        <button class="lifeline-button" id="btnChange" onclick="changeQuestion()">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4"/>
+          </svg>
+          Cambia domanda
+        </button>
       </div>
       <button id="btnRetire" onclick="retire()">Ritirati</button>
       <div class="scoreboard">
@@ -591,12 +619,15 @@
     }
 
     function playExclusiveEffect(audio, { volume, resetTime = true, loop } = {}) {
-      if (!audio) return;
+      if (!audio) return Promise.resolve(false);
       stopAllEffects(audio);
       if (typeof loop === "boolean") audio.loop = loop;
       if (typeof volume === "number") audio.volume = volume;
       if (resetTime) audio.currentTime = 0;
-      audio.play().catch(err => console.log("Riproduzione audio bloccata:", err));
+      return audio.play().then(() => true, err => {
+        console.log("Riproduzione audio bloccata:", err);
+        return false;
+      });
     }
 
     function playOverlayEffect(audio, { volume, resetTime = true, loop } = {}) {
@@ -613,15 +644,18 @@
       return audio;
     }
 
-    let selectionAudio, startAudio, postAnswerAudio, afterConfirmAudio, tickAudio, correctAudio, wrongAudio, fourAnswersAudio, answerCueAudio, suspenseAudio;
-    let definitiveAudio, fastestFingerAudio, audienceAudio, questionAttentionAudio, answerAcceptedAudio, answerRevealAudio, phoneFriendEffectAudio;
+    let selectionAudio, startAudio, postAnswerAudio, afterConfirmAudio, phoneTimerAudio, correctAudio, wrongAudio, fourAnswersAudio, answerCueAudio, suspenseAudio;
+    let definitiveAudio, fiftyFiftyAudio, audienceAudio, switchAudio, questionAttentionAudio, answerAcceptedAudio, answerRevealAudio, phoneFriendEffectAudio;
 
     function initializeAudioElements() {
       selectionAudio = registerEffectAudioById("selectionMusic");
       startAudio = registerEffectAudioById("startSound");
       postAnswerAudio = registerEffectAudioById("postAnswerSound");
       afterConfirmAudio = registerEffectAudioById("afterConfirmSound");
-      tickAudio = registerEffectAudioById("tickSound");
+      phoneTimerAudio = registerEffectAudioById("phoneTimerSound");
+      fiftyFiftyAudio = registerEffectAudioById("fiftyFiftySound");
+      audienceAudio = registerEffectAudioById("audienceSound");
+      switchAudio = registerEffectAudioById("switchSound");
       correctAudio = registerEffectAudioById("correctSound");
       wrongAudio = registerEffectAudioById("wrongSound");
       fourAnswersAudio = registerEffectAudioById("fourAnswersAudio");
@@ -634,8 +668,6 @@
       if (suspenseAudio) suspenseAudio.volume = 0.4;
 
       if (!definitiveAudio) definitiveAudio = createEffectAudio("$1,000,000 Final Answer - Who Wants to Be a Millionaire_.mp3");
-      if (!fastestFingerAudio) fastestFingerAudio = createEffectAudio("_en_sound_who-wants-to-be-a-millionaire-5050_.mp3");
-      if (!audienceAudio) audienceAudio = createEffectAudio("_en_sound_who-wants-to-be-a-millionaire-voting_.mp3");
     }
   </script>
   <script>
@@ -655,8 +687,17 @@
   </script>
   
   <!-- Suoni di supporto -->
-  <audio id="tickSound">
+  <audio id="phoneTimerSound">
     <source src="Who Wants To Be A Millionaire - Phone A Friend Clock (Old Format).mp3" type="audio/mpeg">
+  </audio>
+  <audio id="fiftyFiftySound">
+    <source src="_en_sound_who-wants-to-be-a-millionaire-5050_.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="audienceSound">
+    <source src="Who Wants To Be A Millionaire Ask The Audience Lifeline Theme.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="switchSound">
+    <source src="_en_sound_the-drum-from-who-wants-to-be-a-millionaire-another-version_.mp3" type="audio/mpeg">
   </audio>
   <audio id="correctSound">
     <source src="Who's Was Correct - Who Wants to Be a Millionaire_.mp3" type="audio/mpeg">
@@ -1253,7 +1294,8 @@
     let currentQuestionIndex = 0;
     let currentPrizeLevel = -1;
     let pendingAnswer = null;
-    let fiftyFiftyUsed = false, profUsed = false, changeUsed = false, classUsed = false;
+    let fiftyFiftyUsed = false, homeUsed = false, changeUsed = false, audienceUsed = false;
+    let lifelineInProgress = false;
     let allowAnswer = false;
     
     function populateScoreboard() {
@@ -1316,15 +1358,13 @@
       await readAnswers(currentQuestion.answers, voiceAvailable);
       
       allowAnswer = true;
-      for (let i = 0; i < 4; i++) {
-        document.getElementById("answer" + i).disabled = false;
-      }
+      updateAnswerControls();
       updateLifelineControls();
       updateScoreboard();
     }
     
     function onAnswerClicked(answerIndex) {
-      if (!allowAnswer) return;
+      if (!allowAnswer || lifelineInProgress || document.getElementById("answer" + answerIndex).disabled) return;
       if (pendingAnswer === null) {
         pendingAnswer = answerIndex;
         highlightProvisional(answerIndex);
@@ -1348,7 +1388,6 @@
     function resetAnswerStyles() {
       for (let i = 0; i < 4; i++) {
         const btn = document.getElementById("answer" + i);
-        btn.disabled = false;
         btn.className = "answer-button";
       }
     }
@@ -1404,27 +1443,26 @@
       }, 7000);
     }
     
-    function useFiftyFifty() {
-      if (fiftyFiftyUsed) return;
+    async function useFiftyFifty() {
+      if (!allowAnswer || lifelineInProgress || fiftyFiftyUsed) return;
       fiftyFiftyUsed = true;
-      document.getElementById("btn50").disabled = true;
-      playExclusiveEffect(fastestFingerAudio, { volume: 0.4 });
-      const q = currentQuestion;
-      const correct = q.correct;
-      let indices = [0, 1, 2, 3];
-      indices.splice(indices.indexOf(correct), 1);
-      indices.sort(() => 0.5 - Math.random());
-      const toHide = indices.slice(0, 2);
-      toHide.forEach(i => {
-        document.getElementById("answer" + i).style.visibility = "hidden";
-      });
+      beginLifeline();
+      const wrongOptions = shuffleArray([0, 1, 2, 3].filter(index => index !== currentQuestion.correct));
+      for (const index of wrongOptions.slice(0, 2)) {
+        document.getElementById("answer" + index).style.visibility = "hidden";
+      }
+      document.getElementById("feedback").textContent = "50:50. Restano due risposte.";
+      await playShortLifelineCue(fiftyFiftyAudio, 7000);
+      finishLifeline();
     }
 
     function resetLifelines() {
       fiftyFiftyUsed = false;
-      profUsed = false;
+      homeUsed = false;
       changeUsed = false;
-      classUsed = false;
+      audienceUsed = false;
+      lifelineInProgress = false;
+      document.getElementById("lifelineTimer").hidden = true;
       updateLifelineControls();
       for (let i = 0; i < 4; i++) {
         const btn = document.getElementById("answer" + i);
@@ -1432,53 +1470,122 @@
       }
     }
 
+    function updateAnswerControls() {
+      for (let i = 0; i < 4; i++) {
+        const button = document.getElementById("answer" + i);
+        button.disabled = !allowAnswer || lifelineInProgress || button.style.visibility === "hidden";
+      }
+    }
+
     function updateLifelineControls() {
-      document.getElementById("btn50").disabled = !allowAnswer || fiftyFiftyUsed;
-      document.getElementById("btnProf").disabled = !allowAnswer || profUsed;
-      document.getElementById("btnChange").disabled = !allowAnswer || changeUsed;
-      document.getElementById("btnClass").disabled = !allowAnswer || classUsed;
-      document.getElementById("btnRetire").disabled = !allowAnswer;
+      const locked = !allowAnswer || lifelineInProgress;
+      document.getElementById("btn50").disabled = locked || fiftyFiftyUsed;
+      document.getElementById("btnHome").disabled = locked || homeUsed;
+      document.getElementById("btnAudience").disabled = locked || audienceUsed;
+      document.getElementById("btnChange").disabled = locked || changeUsed || currentQuestionIndex + 1 >= activeQuestions.length;
+      document.getElementById("btnRetire").disabled = locked;
     }
-    
-    function askProf() {
-      if (profUsed) return;
-      profUsed = true;
-      document.getElementById("btnProf").disabled = true;
-      let advice = "Il professore condivide un pensiero: ritiene che possano essere valide A e C. Decidi tu se seguire questo spunto.";
-      presenterSpeak(advice);
-      document.getElementById("feedback").textContent = advice;
+
+    function beginLifeline() {
+      lifelineInProgress = true;
+      pendingAnswer = null;
+      resetAnswerStyles();
+      updateAnswerControls();
+      updateLifelineControls();
+      window.speechSynthesis?.cancel();
     }
-    
-    function changeQuestion() {
-      if (changeUsed) return;
-      changeUsed = true;
-      document.getElementById("btnChange").disabled = true;
-      presenterSpeak("Hai scelto di cambiare domanda! Coraggio, passa alla prossima, ce la puoi fare!");
-      document.getElementById("feedback").textContent = "Domanda cambiata!";
-      currentQuestionIndex++;
-      showQuestion();
+
+    function finishLifeline() {
+      lifelineInProgress = false;
+      updateAnswerControls();
+      updateLifelineControls();
+      playExclusiveEffect(suspenseAudio, { volume: 0.4, loop: true });
     }
-    
-    function askClass() {
-      if (classUsed) return;
-      classUsed = true;
-      document.getElementById("btnClass").disabled = true;
+
+    function playShortLifelineCue(audio, timeoutMs) {
+      if (!audio || audio.error) return Promise.resolve();
+      return new Promise(resolve => {
+        function finish() {
+          clearTimeout(timeout);
+          audio.removeEventListener("ended", finish);
+          audio.removeEventListener("error", finish);
+          resolve();
+        }
+        const timeout = setTimeout(finish, timeoutMs);
+        audio.addEventListener("ended", finish, { once: true });
+        audio.addEventListener("error", finish, { once: true });
+        playExclusiveEffect(audio, { volume: 0.5 }).then(started => {
+          if (!started) finish();
+        });
+      });
+    }
+
+    async function runLifelineCountdown(audio) {
+      const timer = document.getElementById("lifelineTimer");
+      const duration = 30000;
+      const deadline = performance.now() + duration;
+      function updateTimer() {
+        timer.textContent = `${Math.max(0, Math.ceil((deadline - performance.now()) / 1000))} s`;
+      }
+      timer.hidden = false;
+      updateTimer();
+      const interval = setInterval(updateTimer, 250);
+      playExclusiveEffect(audio, { volume: 0.48 });
+      await new Promise(resolve => setTimeout(resolve, duration));
+      clearInterval(interval);
+      timer.hidden = true;
+      stopAllEffects();
+    }
+
+    async function askHome() {
+      if (!allowAnswer || lifelineInProgress || homeUsed) return;
+      homeUsed = true;
+      beginLifeline();
       const feedback = document.getElementById("feedback");
-      const waitingMessage = "La classe sta votando... attendi 30 secondi per il verdetto.";
-      feedback.textContent = waitingMessage;
-      presenterSpeak(waitingMessage);
+      feedback.textContent = "Aiuto da casa. Telefonata simulata in corso.";
+      await runLifelineCountdown(phoneTimerAudio);
+      const answer = document.getElementById("answer" + currentQuestion.correct);
+      const advice = `Voce da casa simulata: direi la ${answer.dataset.option}, ${answer.textContent}.`;
+      feedback.textContent = advice;
+      await speakAndWait(advice);
+      finishLifeline();
+    }
 
-      playExclusiveEffect(audienceAudio, { volume: 0.4 });
+    async function changeQuestion() {
+      if (!allowAnswer || lifelineInProgress || changeUsed || currentQuestionIndex + 1 >= activeQuestions.length) return;
+      changeUsed = true;
+      beginLifeline();
+      document.getElementById("feedback").textContent = "Cambio domanda. Il valore della domanda resta lo stesso.";
+      await playShortLifelineCue(switchAudio, 2000);
+      const [replacement] = activeQuestions.splice(currentQuestionIndex + 1, 1);
+      activeQuestions.push(activeQuestions[currentQuestionIndex]);
+      activeQuestions[currentQuestionIndex] = replacement;
+      lifelineInProgress = false;
+      await showQuestion();
+    }
 
-      const questionAtVote = currentQuestion;
-      setTimeout(() => {
-        if (currentQuestion !== questionAtVote || !allowAnswer) return;
-        audienceAudio.pause();
-        audienceAudio.currentTime = 0;
-        const msg = "La classe vota: la maggioranza indica la risposta B. Decidi in autonomia se seguirla.";
-        presenterSpeak(msg);
-        feedback.textContent = msg;
-      }, 30000);
+    async function askAudience() {
+      if (!allowAnswer || lifelineInProgress || audienceUsed) return;
+      audienceUsed = true;
+      beginLifeline();
+      const feedback = document.getElementById("feedback");
+      feedback.textContent = "Aiuto del pubblico. Voto simulato in corso.";
+      await runLifelineCountdown(audienceAudio);
+      const popularAnswer = document.getElementById("answer" + currentQuestion.correct).dataset.option;
+      const visibleOptions = Array.from(document.querySelectorAll(".answer-button"))
+        .filter(button => button.style.visibility !== "hidden");
+      const topShare = 58 + Math.floor(Math.random() * 15);
+      const otherShare = Math.floor((100 - topShare) / (visibleOptions.length - 1));
+      let extraVotes = 100 - topShare - otherShare * (visibleOptions.length - 1);
+      const shares = visibleOptions.map(({ dataset: { option } }) => {
+        if (option === popularAnswer) return `${option}: ${topShare}%`;
+        const extraVote = Math.min(extraVotes, 1);
+        extraVotes -= extraVote;
+        return `${option}: ${otherShare + extraVote}%`;
+      });
+      feedback.textContent = `Voto simulato del pubblico: ${shares.join(" · ")}.`;
+      await speakAndWait(`Nel voto simulato prevale la risposta ${popularAnswer}, con il ${topShare} per cento.`);
+      finishLifeline();
     }
     
     function retire() {
