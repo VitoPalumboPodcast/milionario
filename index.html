@@ -613,7 +613,7 @@
       return audio;
     }
 
-    let selectionAudio, startAudio, postAnswerAudio, afterConfirmAudio, tickAudio, correctAudio, wrongAudio, answerCueAudio;
+    let selectionAudio, startAudio, postAnswerAudio, afterConfirmAudio, tickAudio, correctAudio, wrongAudio, fourAnswersAudio, answerCueAudio, suspenseAudio;
     let definitiveAudio, fastestFingerAudio, audienceAudio, questionAttentionAudio, answerAcceptedAudio, answerRevealAudio, phoneFriendEffectAudio;
 
     function initializeAudioElements() {
@@ -624,11 +624,14 @@
       tickAudio = registerEffectAudioById("tickSound");
       correctAudio = registerEffectAudioById("correctSound");
       wrongAudio = registerEffectAudioById("wrongSound");
+      fourAnswersAudio = registerEffectAudioById("fourAnswersAudio");
       answerCueAudio = registerEffectAudioById("answerCueAudio");
+      suspenseAudio = registerEffectAudioById("suspenseAudio");
       questionAttentionAudio = registerEffectAudioById("questionAttentionAudio");
       answerAcceptedAudio = registerEffectAudioById("answerAcceptedAudio");
       answerRevealAudio = registerEffectAudioById("answerRevealAudio");
       phoneFriendEffectAudio = registerEffectAudioById("phoneFriendAudio");
+      if (suspenseAudio) suspenseAudio.volume = 0.4;
 
       if (!definitiveAudio) definitiveAudio = createEffectAudio("$1,000,000 Final Answer - Who Wants to Be a Millionaire_.mp3");
       if (!fastestFingerAudio) fastestFingerAudio = createEffectAudio("_en_sound_who-wants-to-be-a-millionaire-5050_.mp3");
@@ -661,9 +664,28 @@
   <audio id="wrongSound">
     <source src="Who Wants to be a Millionaire Suspense - Sound Effect (HD).mp3" type="audio/mpeg">
   </audio>
+  <audio id="fourAnswersAudio">
+    <source src="Four Answers in Order -12 seconds- Who Wants to Be a Millionaire_.mp3" type="audio/mpeg">
+  </audio>
   <audio id="answerCueAudio">
     <source src="Who wants to be a millionaire _ Sound Effect..mp3" type="audio/mpeg">
   </audio>
+  <!-- Musica di suspense (impostata dinamicamente) -->
+  <audio id="suspenseAudio" loop></audio>
+  <script>
+    if (suspenseAudio) suspenseAudio.volume = 0.4;
+    function getSuspenseTrack() {
+      if (currentQuestionIndex >= 13) {
+        return "$1,000,000 Final Answer - Who Wants to Be a Millionaire_.mp3";
+      } else if (currentQuestionIndex >= 10) {
+        return "$500,000 Question - Who Wants to Be a Millionaire_.mp3";
+      } else if (currentQuestionIndex >= 6) {
+        return "$2,000 Question - Who Wants to Be a Millionaire_.mp3";
+      } else {
+        return "$100-$1000 Questions - Who Wants to Be a Millionaire_.mp3";
+      }
+    }
+  </script>
   
   <!-- Suono per conferma definitiva -->
   <script>
@@ -681,6 +703,12 @@
 
     function startSelectionMusic() {
       playExclusiveEffect(selectionAudio, { volume: 0.5 });
+    }
+
+    function stopSelectionMusic() {
+      if (!selectionAudio) return;
+      selectionAudio.pause();
+      selectionAudio.currentTime = 0;
     }
   </script>
   
@@ -782,6 +810,10 @@
   <!-- Funzione per leggere le risposte con sincronizzazione -->
   <script>
     async function readAnswers(answers, voiceAvailable) {
+      stopAllEffects();
+      if (voiceAvailable) {
+        playExclusiveEffect(fourAnswersAudio, { volume: 0.55, resetTime: true, loop: false });
+      }
       for (let i = 0; i < 4; i++) {
         const btn = document.getElementById("answer" + i);
         btn.textContent = answers[i] || "Risposta non disponibile";
@@ -794,6 +826,11 @@
             await new Promise(resolve => setTimeout(resolve, delay));
           }
         }
+      }
+      stopAllEffects();
+      if (suspenseAudio) {
+        suspenseAudio.src = getSuspenseTrack();
+        playExclusiveEffect(suspenseAudio, { volume: 0.4, resetTime: true, loop: true });
       }
       if (!voiceAvailable) {
         document.getElementById("feedback").textContent = "Lettura vocale non disponibile. Puoi continuare leggendo la domanda e le risposte.";
@@ -1255,6 +1292,7 @@
         endGame(true, finalPrize, prizeLevels);
         return;
       }
+      if (rulesAudio) { rulesAudio.pause(); rulesAudio.currentTime = 0; rulesAudio = null; }
       stopAllEffects();
       for (let i = 0; i < 4; i++) {
         const btn = document.getElementById("answer" + i);
@@ -1317,6 +1355,10 @@
       allowAnswer = false;
       updateLifelineControls();
       stopAllEffects();
+      if (suspenseAudio) {
+        suspenseAudio.pause();
+        suspenseAudio.currentTime = 0;
+      }
       playDefinitiveSound();
       playAfterConfirmSound();
       const btn = document.getElementById("answer" + answerIndex);
@@ -1572,6 +1614,7 @@
         endGame(true, finalPrize, prizeLevels2);
         return;
       }
+      if (rulesAudio) { rulesAudio.pause(); rulesAudio.currentTime = 0; rulesAudio = null; }
       stopAllEffects();
       for (let i = 0; i < 4; i++) {
         const btn = document.getElementById("answer" + i);
@@ -1618,6 +1661,10 @@
     }
     function confirmAnswer2(answerIndex) {
       stopAllEffects();
+      if (suspenseAudio) {
+        suspenseAudio.pause();
+        suspenseAudio.currentTime = 0;
+      }
       playDefinitiveSound();
       const btn = document.getElementById("answer" + answerIndex);
       btn.classList.remove("selected");
@@ -1832,15 +1879,15 @@
   
   <!-- AUTO-AVVIO DEL QUIZ (dopo l'estrazione) -->
   <script>
+    let rulesAudio = null;
     async function autoStartGame() {
+      stopSelectionMusic();
       document.getElementById("nameOverlay").classList.remove("show");
       clearTimeout(nameOverlayTimeout);
       if (!questionsData.length) {
         alert("Aggiungi almeno una domanda nella materia selezionata prima di iniziare.");
         return;
       }
-      stopAllEffects();
-      document.getElementById("bgMusic").pause();
       resetLifelines();
       activeQuestions = shuffleArray(questionsData);
       currentQuestionIndex = 0;
@@ -1848,9 +1895,15 @@
       correctAnswersCount = 0;
       document.getElementById("adminPanel").style.display = "none";
       document.getElementById("selectionScreen").style.display = "none";
+      if (!rulesAudio) {
+        rulesAudio = createEffectAudio("Who Wants To Be a Millionaire - Lets Play (Sound Fx HQ).mp3");
+      }
+      playExclusiveEffect(rulesAudio, { volume: 0.4 });
       const rulesText = "Le regole sono semplici: risponderai a 15 domande. Dopo che il conduttore avrà letto la domanda, verranno elencate le quattro possibili risposte.";
       window.speechSynthesis?.cancel();
       const rulesSpoken = await speakAndWait(rulesText);
+      if (rulesSpoken) await new Promise(resolve => setTimeout(resolve, 4000));
+      if (rulesAudio) { rulesAudio.pause(); rulesAudio.currentTime = 0; }
       document.getElementById("quizContainer").style.display = "block";
       document.getElementById("playerInfo").textContent = `Concorrente: ${selectedPlayer}`;
       populateScoreboard();
