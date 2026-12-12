@@ -88,7 +88,7 @@
     details.admin-subject { margin-top: 8px; }
     details.admin-subject summary { cursor: pointer; font-weight: bold; }
 
-    header, footer { background-color: #001f3c; padding: 10px; }
+    header { background-color: #001f3c; padding: 10px; }
     header h1 { font-size: 2rem; margin: 0; }
     header img { max-width: 150px; margin-bottom: 10px; }
 
@@ -390,10 +390,10 @@
         <h2 style="margin: 0;">Pannello di amministrazione</h2>
         <button id="closeAdminPanel" aria-label="Chiudi pannello">Chiudi</button>
       </div>
-      <p>Gestisci la lista dei concorrenti che finiscono nella lavatrice e crea le materie con le relative domande e risposte.</p>
+      <p>Gestisci l’elenco dei concorrenti e organizza domande e risposte per categoria.</p>
       <div class="admin-section">
         <h3>Concorrenti</h3>
-        <p>Per tutelare la riservatezza, usa codici generici non riconducibili agli studenti. Non pubblicare elenchi di nominativi o file con dati personali.</p>
+        <p>Usa codici generici per i concorrenti e tieni privati i loro dati personali.</p>
         <div class="admin-grid">
           <div>
             <label for="adminContestant">Codice concorrente</label>
@@ -406,10 +406,10 @@
         <ul id="contestantList" class="inline-list"></ul>
       </div>
       <div class="admin-section">
-        <h3>Materie e domande</h3>
+        <h3>Categorie e domande</h3>
         <div class="admin-grid">
           <div>
-            <label for="subjectNameInput">Materia</label>
+            <label for="subjectNameInput">Categoria</label>
             <input type="text" id="subjectNameInput" placeholder="Es. Storia, Scienze">
           </div>
           <div>
@@ -459,14 +459,14 @@
         <h3>Domande predefinite da file</h3>
         <div class="admin-grid">
           <div>
-            <label for="questionFile">Carica un file JSON (formato: { "subjects": [ { "name": "Materia", "questions": [ { "question": "Testo", "answers": ["A","B","C","D"], "correct": 0 } ] } ], "contestants": ["P01", "P02"] }) oppure una semplice lista di domande)</label>
+            <label for="questionFile">Carica un file JSON (formato: { "subjects": [ { "name": "Categoria", "questions": [ { "question": "Testo", "answers": ["A","B","C","D"], "correct": 0 } ] } ], "contestants": ["P01", "P02"] }) oppure una semplice lista di domande)</label>
             <input type="file" id="questionFile" accept="application/json">
           </div>
           <div class="admin-actions">
             <button id="loadQuestionFileBtn">Usa domande predefinite</button>
           </div>
         </div>
-        <p style="font-size:0.9rem; margin-top:8px;">Se il file contiene un array di domande senza materie, verrà creata una materia chiamata "Importate".</p>
+        <p style="font-size:0.9rem; margin-top:8px;">Una lista di domande senza categorie viene raccolta nella categoria «Importate».</p>
         <p style="font-size:0.9rem;">Il campo facoltativo <code>difficulty</code> accetta 1 (base), 2 (intermedia) o 3 (avanzata).</p>
       </div>
       <div class="admin-section">
@@ -484,7 +484,7 @@
       <div class="subject-buttons" id="subjectButtons"></div>
       <div class="admin-grid" style="margin-top:10px; text-align:left;">
         <div>
-          <label for="subjectChoice">Materia per le domande</label>
+          <label for="subjectChoice">Categoria del quiz</label>
           <select id="subjectChoice"></select>
         </div>
       </div>
@@ -577,9 +577,6 @@
       <button onclick="restartGame()">Ricomincia</button>
     </div>
   </main>
-  <footer>
-    <p>Gioco realizzato per LIM - Personalizzabile</p>
-  </footer>
   
   <!-- AUDIO -->
   <audio id="bgMusic">
@@ -1068,13 +1065,13 @@
     function renderContestantList() {
       const list = document.getElementById("contestantList");
       list.innerHTML = "";
-      students.forEach((name, index) => {
+      contestantCodes.forEach((name, index) => {
         const li = document.createElement("li");
         li.textContent = name;
         const removeBtn = document.createElement("button");
         removeBtn.textContent = "Rimuovi";
         removeBtn.onclick = () => {
-          students.splice(index, 1);
+          contestantCodes.splice(index, 1);
           initBalls();
           drawBalls();
           renderContestantList();
@@ -1319,7 +1316,7 @@
         renderSubjectsPreview();
       }
       if (Array.isArray(payload.contestants) && payload.contestants.length) {
-        students = [...payload.contestants];
+        contestantCodes = [...payload.contestants];
         initBalls();
         drawBalls();
         renderContestantList();
@@ -1398,7 +1395,7 @@
       document.getElementById("addContestantBtn").addEventListener("click", () => {
         const name = document.getElementById("adminContestant").value.trim();
         if (!name) { alert("Inserisci un nome valido."); return; }
-        students.push(name);
+        contestantCodes.push(name);
         document.getElementById("adminContestant").value = "";
         initBalls();
         drawBalls();
@@ -1474,9 +1471,8 @@
     const lastRoundBySubject = new Map();
     const questionDifficultyLevels = [1, 2, 3];
     let selectedSubject = MIXED_SUBJECT_NAME;
-    // Codici generici: non inserire nominativi o alias riconducibili a studenti nel repository.
-    const defaultStudents = Array.from({ length: 18 }, (_, index) => `P${String(index + 1).padStart(2, "0")}`);
-    let students = [...defaultStudents];
+    const defaultContestantCodes = Array.from({ length: 18 }, (_, index) => `P${String(index + 1).padStart(2, "0")}`);
+    let contestantCodes = [...defaultContestantCodes];
 
     let correctAnswersCount = 0;
     let leaderboard = [];
@@ -2057,7 +2053,7 @@
     
     function initBalls() {
       balls = [];
-      for (let i = 0; i < students.length; i++) {
+      for (let i = 0; i < contestantCodes.length; i++) {
         const hue = Math.floor(Math.random() * 360);
         const color = `hsl(${hue}, 80%, 50%)`;
         let r = Math.random() * (WASHER_RADIUS - BALL_RADIUS);
@@ -2066,7 +2062,7 @@
         let y = r * Math.sin(theta);
         let vx = (Math.random() - 0.5) * 120;
         let vy = (Math.random() - 0.5) * 120;
-        balls.push({ x, y, vx, vy, color, name: students[i] });
+        balls.push({ x, y, vx, vy, color, name: contestantCodes[i] });
       }
     }
     
