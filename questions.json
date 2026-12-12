@@ -411,6 +411,162 @@
       ]
     },
     {
+      "name": "Dialetto di Torre Orsaia",
+      "includeInMixed": false,
+      "questions": [
+        {
+          "question": "Che cosa significa «Lu miliddu»?",
+          "answers": [
+            "La pera",
+            "La mela",
+            "La prugna",
+            "La pesca"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "A quale ortaggio corrisponde «La Pimmarola»?",
+          "answers": [
+            "Il peperone",
+            "La melanzana",
+            "La zucca",
+            "Il pomodoro"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "Come si dice «il braccio» in turracchianu?",
+          "answers": [
+            "Lu vrazzu",
+            "Lu pedi",
+            "Lu Unucchiu",
+            "L’Iritu"
+          ],
+          "correct": 0
+        },
+        {
+          "question": "Quale parte del corpo indica «La nginaglia»?",
+          "answers": [
+            "La spalla",
+            "Il polso",
+            "L’anca",
+            "Il gomito"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "Qual è il significato di «Alluccà»?",
+          "answers": [
+            "Urlare o sgridare",
+            "Sussurrare",
+            "Chiamare per nome",
+            "Cantare"
+          ],
+          "correct": 0
+        },
+        {
+          "question": "Quale azione indica «Scarpisà»?",
+          "answers": [
+            "Inciampare",
+            "Calpestare",
+            "Arrampicarsi",
+            "Zoppicare"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "Quale attrezzo è «La taròcciula»?",
+          "answers": [
+            "Una cazzuola",
+            "Una sega",
+            "Una carrucola",
+            "Una zappa"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "A che cosa serviva «Lu vetti»?",
+          "answers": [
+            "A setacciare la farina",
+            "A misurare il grano",
+            "A macinare il grano",
+            "A battere il grano"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "Nel lessico degli attrezzi da muratore, che cos’è «Lu chiummu»?",
+          "answers": [
+            "Il filo a piombo",
+            "Il secchio di metallo",
+            "La cazzuola",
+            "Il cavalletto"
+          ],
+          "correct": 0
+        },
+        {
+          "question": "Chi è «vavu»?",
+          "answers": [
+            "Il fratello",
+            "Il nonno",
+            "Lo zio",
+            "Il nipote"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "Quale pianta si chiama «milica»?",
+          "answers": [
+            "L’orzo",
+            "L’avena",
+            "Il miglio",
+            "Il sorgo"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "Quale articolo è usato al plurale in «Li sori»?",
+          "answers": [
+            "Lu",
+            "La",
+            "Li",
+            "L’"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "Qual è il plurale di «Lu piriddu», la pera?",
+          "answers": [
+            "Li miliddi",
+            "Li pimmaroli",
+            "Li piriddi",
+            "Li pirneddi"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "Come si traduce «A la šquagliata di la nivi si vidi la pidata»?",
+          "answers": [
+            "Quando si scioglie la neve si vedono le impronte.",
+            "Quando cade la neve le impronte scompaiono.",
+            "Quando la neve è alta si segue il vento.",
+            "Quando il sentiero gela si torna a casa."
+          ],
+          "correct": 0
+        },
+        {
+          "question": "Che cosa suggerisce il proverbio «Lu sazio nun cridi a lu dighinu»?",
+          "answers": [
+            "Chi ha fame mangia in fretta.",
+            "Chi sta bene fatica a capire le difficoltà di chi stenta.",
+            "È meglio conservare qualcosa da mangiare per il giorno dopo.",
+            "Durante i pasti è meglio ascoltare che parlare."
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
       "name": "Diritto ed Economia 2",
       "questions": [
         {

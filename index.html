@@ -901,7 +901,7 @@
     }
 
     function getMixedQuestions() {
-      return subjects.flatMap(sub => sub.questions);
+      return subjects.filter(sub => sub.includeInMixed !== false).flatMap(sub => sub.questions);
     }
 
     function renderSubjectChoice() {
@@ -1061,6 +1061,7 @@
         .filter(entry => entry && entry.name && Array.isArray(entry.questions))
         .map(entry => ({
           name: entry.name,
+          includeInMixed: entry.includeInMixed !== false,
           questions: entry.questions
             .filter(q => q && q.question && Array.isArray(q.answers) && q.answers.length === 4 && Number.isInteger(q.correct))
             .map(q => ({ question: q.question, answers: q.answers, correct: q.correct }))
