@@ -649,7 +649,7 @@
     }
 
     let selectionAudio, startAudio, postAnswerAudio, afterConfirmAudio, phoneTimerAudio, correctAudio, wrongAudio, fourAnswersAudio, answerCueAudio, suspenseAudio;
-    let definitiveAudio, fiftyFiftyAudio, audienceAudio, switchAudio, questionAttentionAudio, answerAcceptedAudio, answerRevealAudio, phoneFriendEffectAudio;
+    let definitiveAudio, fiftyFiftyAudio, audienceAudio, switchAudio, questionAttentionAudio, answerAcceptedAudio, answerRevealAudio, phoneFriendEffectAudio, applauseAudio;
 
     function initializeAudioElements() {
       selectionAudio = registerEffectAudioById("selectionMusic");
@@ -661,6 +661,7 @@
       audienceAudio = registerEffectAudioById("audienceSound");
       switchAudio = registerEffectAudioById("switchSound");
       correctAudio = registerEffectAudioById("correctSound");
+      applauseAudio = registerEffectAudioById("applauseSound");
       wrongAudio = registerEffectAudioById("wrongSound");
       fourAnswersAudio = registerEffectAudioById("fourAnswersAudio");
       answerCueAudio = registerEffectAudioById("answerCueAudio");
@@ -706,6 +707,13 @@
   <audio id="correctSound">
     <source src="Who's Was Correct - Who Wants to Be a Millionaire_.mp3" type="audio/mpeg">
   </audio>
+  <!-- Applauso: Small applause, Breviceps (Freesound, CC0) https://freesound.org/people/Breviceps/sounds/462362/ -->
+  <audio id="applauseSound" src="audio-conduttore/applauso.mp3"></audio>
+  <audio id="narrationRules" src="audio-conduttore/regole.mp3"></audio>
+  <audio id="narrationStart" src="audio-conduttore/iniziamo.mp3"></audio>
+  <audio id="narrationConfirmation" src="audio-conduttore/conferma.mp3"></audio>
+  <audio id="narrationCorrect" src="audio-conduttore/esatta.mp3"></audio>
+  <audio id="narrationWrong" src="audio-conduttore/sbagliata.mp3"></audio>
   <audio id="wrongSound">
     <source src="Who Wants to be a Millionaire Suspense - Sound Effect (HD).mp3" type="audio/mpeg">
   </audio>
@@ -788,9 +796,37 @@
       cancelNarration();
       void speakAndWait(text);
     }
-    function presenterSpeakInterrogative(text) {
-      cancelNarration();
-      void speakAndWait(text, 1, 1.2);
+    function playNarratorRecording(audio, signal) {
+      if (!audio || audio.error || signal.aborted) return Promise.resolve(false);
+      return new Promise(resolve => {
+        let settled = false;
+        function finish(completed) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timeout);
+          audio.removeEventListener("ended", onEnded);
+          audio.removeEventListener("error", onFailure);
+          signal.removeEventListener("abort", onFailure);
+          if (!completed) audio.pause();
+          resolve(completed);
+        }
+        const onEnded = () => finish(true);
+        const onFailure = () => finish(false);
+        const waitMs = Number.isFinite(audio.duration) ? Math.max(8000, audio.duration * 1000 + 3000) : 20000;
+        const timeout = setTimeout(onFailure, waitMs);
+        audio.addEventListener("ended", onEnded);
+        audio.addEventListener("error", onFailure);
+        signal.addEventListener("abort", onFailure);
+        audio.currentTime = 0;
+        audio.play().catch(onFailure);
+      });
+    }
+
+    async function speakFixedLine(recordingId, text, pitch = 1) {
+      const { signal } = narration;
+      if (await playNarratorRecording(document.getElementById(recordingId), signal)) return !signal.aborted;
+      if (signal.aborted) return false;
+      return speakAndWait(text, 1, pitch);
     }
 
     function splitSpeech(text) {
@@ -947,7 +983,8 @@
   <!-- Prompt per doppia conferma -->
   <script>
     function playDefinitivePrompt() {
-      presenterSpeakInterrogative("È la tua risposta definitiva? La accendiamo?");
+      cancelNarration();
+      void speakFixedLine("narrationConfirmation", "È la tua risposta definitiva? La accendiamo?", 1.2);
     }
   </script>
   
@@ -1423,13 +1460,23 @@
         if (activeItem) activeItem.classList.add("active");
       }
     }
-    function announceCurrentPrize() {
-      let prize = prizeLevels[currentQuestionIndex];
-      let msg = "Hai raggiunto " + prize + ".";
-      if (currentQuestionIndex === 4) msg += " Traguardo garantito!";
-      if (currentQuestionIndex === 9) msg += " Traguardo garantito!";
-      if (currentQuestionIndex === prizeLevels.length - 1) msg = "Complimenti, hai vinto " + prize + "!";
-      presenterSpeak(msg);
+    async function celebrateCorrectAnswer(levels, questionIndex) {
+      const compliment = "Risposta esatta! Complimenti!";
+      document.getElementById("feedback").textContent = compliment;
+      cancelNarration();
+      const { signal } = narration;
+      playExclusiveEffect(correctAudio, { volume: 0.28 });
+      await speakFixedLine("narrationCorrect", compliment);
+      if (signal.aborted) return;
+      await playShortEffect(applauseAudio, 2400);
+      if (signal.aborted) return;
+      const prize = prizeForLevel(levels, questionIndex);
+      if (questionIndex === levels.length - 1) {
+        await speakAndWait(`Complimenti, hai vinto ${prize}!`);
+        return;
+      }
+      const milestone = questionIndex === 4 || questionIndex === 9 ? " Traguardo garantito!" : "";
+      await speakAndWait(`Hai raggiunto ${prize}.${milestone}`);
     }
     
     async function showQuestion() {
@@ -1512,26 +1559,25 @@
       for (let i = 0; i < 4; i++) {
         document.getElementById("answer" + i).disabled = true;
       }
-      setTimeout(() => {
+      setTimeout(async () => {
         if (answerIndex === currentQuestion.correct) {
           btn.classList.remove("confirmed");
           btn.classList.add("correct");
           correctAnswersCount++;
-          playExclusiveEffect(correctAudio, { volume: 0.4 });
-          presenterSpeak("Risposta corretta! Bravo, sei inarrestabile!");
-          document.getElementById("feedback").textContent = "Risposta corretta!";
+          const revealStarted = performance.now();
           currentPrizeLevel = currentQuestionIndex;
           updateScoreboard();
-          announceCurrentPrize();
+          await celebrateCorrectAnswer(prizeLevels, currentQuestionIndex);
           setTimeout(() => {
             currentQuestionIndex++;
             showQuestion();
-          }, 7000);
+          }, Math.max(0, 7000 - (performance.now() - revealStarted)));
         } else {
           btn.classList.remove("confirmed");
           btn.classList.add("wrong");
           playExclusiveEffect(wrongAudio, { volume: 0.4 });
-          presenterSpeak("Risposta sbagliata! Non ti abbattere, continua a provare!");
+          cancelNarration();
+          void speakFixedLine("narrationWrong", "Risposta sbagliata! Non ti abbattere, continua a provare!");
           document.getElementById("feedback").textContent = "Risposta sbagliata!";
           setTimeout(() => {
             let finalPrize = "0 €";
@@ -1555,7 +1601,7 @@
         document.getElementById("answer" + index).style.visibility = "hidden";
       }
       document.getElementById("feedback").textContent = "50:50. Restano due risposte.";
-      await playShortLifelineCue(fiftyFiftyAudio, 7000);
+      await playShortEffect(fiftyFiftyAudio, 7000);
       finishLifeline();
     }
 
@@ -1605,7 +1651,7 @@
       playExclusiveEffect(suspenseAudio, { volume: 0.4, loop: true });
     }
 
-    function playShortLifelineCue(audio, timeoutMs) {
+    function playShortEffect(audio, timeoutMs) {
       if (!audio || audio.error) return Promise.resolve();
       return new Promise(resolve => {
         function finish() {
@@ -1659,7 +1705,7 @@
       changeUsed = true;
       beginLifeline();
       document.getElementById("feedback").textContent = "Cambio domanda. Il valore della domanda resta lo stesso.";
-      await playShortLifelineCue(switchAudio, 2000);
+      await playShortEffect(switchAudio, 2000);
       const [replacement] = activeQuestions.splice(currentQuestionIndex + 1, 1);
       activeQuestions.push(activeQuestions[currentQuestionIndex]);
       activeQuestions[currentQuestionIndex] = replacement;
@@ -1810,15 +1856,6 @@
         if (activeItem) activeItem.classList.add("active");
       }
     }
-    function announceCurrentPrize2() {
-      let prize = prizeLevels2[currentQuestionIndex2];
-      let msg = "Hai raggiunto " + prize + ".";
-      if (currentQuestionIndex2 === 4) msg += " Traguardo garantito!";
-      if (currentQuestionIndex2 === 9) msg += " Traguardo garantito!";
-      if (currentQuestionIndex2 === prizeLevels2.length - 1) msg = "Complimenti, hai vinto " + prize + "!";
-      presenterSpeak(msg);
-    }
-    
     async function showQuestion2() {
       if (currentQuestionIndex2 >= questionsData2.length) {
         const finalPrize = prizeForLevel(prizeLevels2, currentPrizeLevel2);
@@ -1885,26 +1922,25 @@
       for (let i = 0; i < 4; i++) {
         document.getElementById("answer" + i).disabled = true;
       }
-      setTimeout(() => {
+      setTimeout(async () => {
         if (answerIndex === currentQuestion2.correct) {
           btn.classList.remove("confirmed");
           btn.classList.add("correct");
           correctAnswersCount++;
-          playExclusiveEffect(correctAudio, { volume: 0.4 });
-          presenterSpeak("Risposta corretta! Bravo, sei inarrestabile!");
-          document.getElementById("feedback").textContent = "Risposta corretta!";
+          const revealStarted = performance.now();
           currentPrizeLevel2 = currentQuestionIndex2;
           updateScoreboard2();
-          announceCurrentPrize2();
+          await celebrateCorrectAnswer(prizeLevels2, currentQuestionIndex2);
           setTimeout(() => {
             currentQuestionIndex2++;
             showQuestion2();
-          }, 7000);
+          }, Math.max(0, 7000 - (performance.now() - revealStarted)));
         } else {
           btn.classList.remove("confirmed");
           btn.classList.add("wrong");
           playExclusiveEffect(wrongAudio, { volume: 0.4 });
-          presenterSpeak("Risposta sbagliata! Non ti abbattere, continua a provare!");
+          cancelNarration();
+          void speakFixedLine("narrationWrong", "Risposta sbagliata! Non ti abbattere, continua a provare!");
           document.getElementById("feedback").textContent = "Risposta sbagliata!";
           setTimeout(() => {
             let finalPrize = "0 €";
@@ -2113,15 +2149,14 @@
       playExclusiveEffect(rulesAudio, { volume: 0.4 });
       const rulesText = "Le regole sono semplici: risponderai a 15 domande. Dopo che il conduttore avrà letto la domanda, verranno elencate le quattro possibili risposte.";
       cancelNarration();
-      const rulesSpoken = await speakAndWait(rulesText);
+      const rulesSpoken = await speakFixedLine("narrationRules", rulesText);
       if (rulesSpoken) await new Promise(resolve => setTimeout(resolve, 4000));
       if (rulesAudio) { rulesAudio.pause(); rulesAudio.currentTime = 0; }
       document.getElementById("quizContainer").style.display = "block";
       document.getElementById("playerInfo").textContent = `Concorrente: ${selectedPlayer}`;
       populateScoreboard();
-      if (rulesSpoken && await speakAndWait(`Concorrente: ${selectedPlayer}.`)) {
-        await speakAndWait("Iniziamo il quiz! Buona fortuna!");
-      }
+      if (rulesSpoken) await speakAndWait(`Concorrente: ${selectedPlayer}.`);
+      await speakFixedLine("narrationStart", "Iniziamo il quiz. Buona fortuna!");
       await showQuestion();
     }
   </script>
