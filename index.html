@@ -536,7 +536,7 @@
         <!-- Il testo della domanda viene ora visualizzato in un box con la grafica desiderata -->
         <div class="question-box" id="questionText"></div>
         <!-- Le risposte sono disposte in due righe; ciascun pulsante (answer-button) ha l'attributo data-option -->
-        <div class="answers">
+        <div class="answers" id="answerOptions">
           <div class="answer-row">
             <button class="answer-button" id="answer0" data-option="A" onclick="onAnswerClicked(0)" disabled></button>
             <button class="answer-button" id="answer1" data-option="B" onclick="onAnswerClicked(1)" disabled></button>
@@ -546,6 +546,7 @@
             <button class="answer-button" id="answer3" data-option="D" onclick="onAnswerClicked(3)" disabled></button>
           </div>
         </div>
+        <button id="skipQuestionReading" type="button" aria-controls="answerOptions" hidden>Mostra tutte le risposte</button>
       </div>
       <div id="feedback" role="status"></div>
       <p id="narratorStatus" role="status" hidden>Voce non disponibile. Puoi rispondere leggendo il testo.</p>
@@ -1056,15 +1057,15 @@
     }
   </script>
   
-  <!-- Mostra tutte le opzioni e leggi la domanda senza bloccare il gioco -->
+  <!-- Presentazione delle risposte -->
   <script>
-    function renderAnswers(answers) {
-      for (let i = 0; i < 4; i++) {
-        const btn = document.getElementById("answer" + i);
-        btn.textContent = answers[i] || "";
-        btn.style.visibility = "visible";
-        btn.className = "answer-button";
-      }
+    const skipQuestionReading = document.getElementById("skipQuestionReading");
+    let finishQuestionReading = null;
+
+    function showAnswer(index, answer) {
+      const button = document.getElementById("answer" + index);
+      button.textContent = answer;
+      button.style.visibility = answer ? "visible" : "hidden";
     }
 
     function startQuestionMusic() {
@@ -1074,47 +1075,79 @@
       }
     }
 
-    async function narrateQuestion(question, number, introduce = false) {
-      if (!voiceControl.checked) return;
+    function revealQuestionAnswers(question, number, enableAnswers, introduce = false) {
+      for (const index of question.answers.keys()) {
+        const button = document.getElementById("answer" + index);
+        button.className = "answer-button";
+        button.disabled = true;
+        showAnswer(index, "");
+      }
+      function finish(voiceFailed = false) {
+        if (finishQuestionReading !== finish) return;
+        finishQuestionReading = null;
+        skipQuestionReading.hidden = true;
+        question.answers.forEach((answer, index) => showAnswer(index, answer));
+        if (voiceFailed) document.getElementById("narratorStatus").hidden = false;
+        enableAnswers();
+        startQuestionMusic();
+      }
+      finishQuestionReading = finish;
+      if (!voiceControl.checked) {
+        finish();
+        return;
+      }
+      skipQuestionReading.hidden = false;
+      void narrateQuestion(question, number, introduce, finish);
+    }
+
+    async function narrateQuestion(question, number, introduce, finish) {
       const { signal } = narration;
+      let complete = false;
       try {
         if (introduce) {
           const rules = "Le regole sono semplici: risponderai a 15 domande. Dopo che il conduttore avrà letto la domanda, verranno elencate le quattro possibili risposte.";
-          await speakFixedLine("narrationRules", rules);
+          const rulesSpoken = await speakFixedLine("narrationRules", rules);
           if (signal.aborted) return;
-          await speakFixedLine("narrationStart", "Iniziamo il quiz. Buona fortuna!");
+          if (!rulesSpoken) { finish(true); return; }
+          const welcomeSpoken = await speakFixedLine("narrationStart", "Iniziamo il quiz. Buona fortuna!");
           if (signal.aborted) return;
+          if (!welcomeSpoken) { finish(true); return; }
           startQuestionMusic();
         }
-        if (await speakAndWait(`Domanda ${number}: ${question.question}`)) {
-          if (signal.aborted) return;
+        complete = await speakAndWait(`Domanda ${number}: ${question.question}`);
+        if (!signal.aborted && complete) {
           playExclusiveEffect(fourAnswersAudio, { volume: 0.55 });
-          let complete = true;
           for (const [index, answer] of question.answers.entries()) {
             if (signal.aborted) return;
-            if (!await speakAndWait(`${"ABCD"[index]}: ${answer}`, 0.95)) {
-              complete = false;
-              break;
+            showAnswer(index, answer);
+            const shownAt = performance.now();
+            complete = await speakAndWait(`${"ABCD"[index]}: ${answer}`, 0.95);
+            if (!complete || signal.aborted) break;
+            if (index < question.answers.length - 1) {
+              const delay = 3000 - (performance.now() - shownAt);
+              if (delay > 0) await new Promise(resolve => setTimeout(resolve, delay));
             }
           }
-          if (signal.aborted) return;
-          startQuestionMusic();
-          if (complete) return;
         }
       } catch (error) {
+        complete = false;
         console.warn("Lettura della domanda interrotta:", error);
       }
-      if (!signal.aborted) document.getElementById("narratorStatus").hidden = false;
+      if (!signal.aborted) finish(!complete);
     }
+
+    skipQuestionReading.addEventListener("click", () => {
+      if (!finishQuestionReading) return;
+      cancelNarration();
+      finishQuestionReading();
+      document.getElementById("answer0").focus();
+    });
 
     voiceControl.addEventListener("change", () => {
       cancelNarration();
       document.getElementById("narratorStatus").hidden = true;
       if (voiceControl.checked) prepareNarrator();
-      if (allowAnswer && !lifelineInProgress && pendingAnswer === null) {
-        startQuestionMusic();
-        void narrateQuestion(currentQuestion, currentQuestionIndex + 1);
-      }
+      else finishQuestionReading?.();
     });
   </script>
   
@@ -1700,22 +1733,24 @@
       document.getElementById("feedback").textContent = "";
       document.getElementById("narratorStatus").hidden = true;
       pendingAnswer = null;
+      allowAnswer = false;
       currentQuestion = shuffleQuestion(activeQuestions[currentQuestionIndex]);
       document.getElementById("questionText").textContent = currentQuestion.question;
       document.getElementById("questionProgress").textContent = `Domanda ${currentQuestionIndex + 1} di ${activeQuestions.length}`;
-      renderAnswers(currentQuestion.answers);
-      allowAnswer = true;
-      updateAnswerControls();
       updateLifelineControls();
       updateScoreboard();
       document.getElementById("bgMusic").pause();
       if (introduce && voiceControl.checked) {
         rulesAudio ??= createEffectAudio("Who Wants To Be a Millionaire - Lets Play (Sound Fx HQ).mp3");
         playExclusiveEffect(rulesAudio, { volume: 0.4 });
-      } else {
+      } else if (voiceControl.checked) {
         startQuestionMusic();
       }
-      void narrateQuestion(currentQuestion, currentQuestionIndex + 1, introduce);
+      revealQuestionAnswers(currentQuestion, currentQuestionIndex + 1, () => {
+        allowAnswer = true;
+        updateAnswerControls();
+        updateLifelineControls();
+      }, introduce);
     }
     
     function onAnswerClicked(answerIndex) {
@@ -2091,16 +2126,17 @@
       
       document.getElementById("questionText").textContent = currentQuestion2.question;
       document.getElementById("questionProgress").textContent = `Domanda ${currentQuestionIndex2 + 1} di ${questionsData2.length}`;
-      renderAnswers(currentQuestion2.answers);
       document.getElementById("bgMusic").pause();
       
-      allowAnswer2 = true;
-      for (let i = 0; i < 4; i++) {
-        document.getElementById("answer" + i).disabled = false;
-      }
       updateScoreboard2();
-      startQuestionMusic();
-      void narrateQuestion(currentQuestion2, currentQuestionIndex2 + 1);
+      if (voiceControl.checked) startQuestionMusic();
+      revealQuestionAnswers(currentQuestion2, currentQuestionIndex2 + 1, () => {
+        allowAnswer2 = true;
+        for (let i = 0; i < 4; i++) {
+          const button = document.getElementById("answer" + i);
+          button.disabled = !button.textContent.trim();
+        }
+      });
     }
     
     function onAnswerClicked2(answerIndex) {
