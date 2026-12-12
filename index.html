@@ -203,9 +203,10 @@
     
     /* --- SCHERMATA QUIZ (MODIFICATA) --- */
     #quizContainer {
+      --quiz-padding: 20px;
       display: none;
       background: rgba(0,0,0,0.6);
-      padding: 20px;
+      padding: var(--quiz-padding);
       border-radius: 10px;
       margin-bottom: 20px;
     }
@@ -237,8 +238,8 @@
       position: relative;
     }
     .answer-row {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
       position: relative;
     }
@@ -246,16 +247,15 @@
       content: "";
       position: absolute;
       top: 50%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
+      inset-inline: calc(0px - var(--quiz-padding));
+      transform: translateY(-50%);
       height: 2px;
       background: gold;
+      pointer-events: none;
       z-index: 0;
     }
     /* Stile per i pulsanti risposte */
     .answer-button {
-      flex: 1;
       min-width: 0;
       background-color: #003366;
       border: 2px solid gold;
@@ -269,6 +269,7 @@
       transition: background-color 0.3s ease;
       overflow-wrap: anywhere;
     }
+    .answer-button:disabled { opacity: 1; }
     /* Mostra la lettera dell’opzione (usando data-option) */
     .answer-button::before {
       content: attr(data-option);
@@ -344,8 +345,8 @@
     @media (max-width: 720px) {
       body { padding: 10px; }
       .quiz-layout { grid-template-columns: minmax(0, 1fr); }
-      .answer-row { flex-direction: column; gap: 4px; }
-      .answer-row::before { display: none; }
+      .answers, .answer-row { gap: 8px; }
+      .answer-button { padding: 12px 8px 12px 32px; font-size: clamp(0.95rem, 4vw, 1.15rem); }
       #leaderboardSection th, #leaderboardSection td { padding: 4px; overflow-wrap: anywhere; }
     }
 
