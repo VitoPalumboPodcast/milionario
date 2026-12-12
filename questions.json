@@ -425,12 +425,12 @@
           "correct": 1
         },
         {
-          "question": "A quale ortaggio corrisponde «La Pimmarola»?",
+          "question": "Che cosa significa «Sbutrià»?",
           "answers": [
-            "Il peperone",
-            "La melanzana",
-            "La zucca",
-            "Il pomodoro"
+            "Raccogliere o radunare",
+            "Ripiegare o arrotolare",
+            "Spazzare o ripulire",
+            "Rovesciare o scombussolare"
           ],
           "correct": 3
         },

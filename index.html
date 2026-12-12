@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>Chi Vuol Essere Milionario - Versione Integrata</title>
+  <script type="importmap">
+    {"imports":{"onnxruntime-web/wasm":"./narrator-onnx.js"}}
+  </script>
   <style>
     /* --- STILI GENERALI --- */
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -381,6 +384,7 @@
     <h1>Chi Vuol Essere Milionario</h1>
   </header>
   <main>
+    <p id="narratorStatus" role="status" hidden>Caricamento della voce del conduttore…</p>
     <div id="adminPanel">
       <div style="display:flex; justify-content: space-between; align-items: center; gap: 10px;">
         <h2 style="margin: 0;">Pannello di amministrazione</h2>
@@ -755,22 +759,38 @@
   
   <!-- Sintesi vocale -->
   <script>
+    let narratorContext;
+    let piperSession;
+    let narration = new AbortController();
+    let failedNativeVoice;
+
+    function prepareNarrator() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      narratorContext ??= new AudioContext();
+      if (narratorContext.state !== "running") narratorContext.resume().catch(() => {});
+    }
+
+    function getItalianMaleVoice() {
+      const voices = window.speechSynthesis?.getVoices() ?? [];
+      const knownMaleVoice = /\b(?:cosimo|diego|giuseppe|luca|matteo|riccardo|nicola|rinaldo)(?:multilingual)?(?:neural)?\b/i;
+      const italianMaleVoices = voices.filter(voice => voice.name !== failedNativeVoice && /^it(?:[-_]|$)/i.test(voice.lang) && knownMaleVoice.test(voice.name));
+      return italianMaleVoices.find(voice => voice.localService) ?? italianMaleVoices[0];
+    }
+
+    function cancelNarration() {
+      narration.abort();
+      narration = new AbortController();
+      window.speechSynthesis?.cancel();
+    }
+
     function presenterSpeak(text) {
-      if (!window.speechSynthesis) return;
-      speechSynthesis.cancel();
-      let utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "it-IT";
-      utterance.volume = 1;
-      speechSynthesis.speak(utterance);
+      cancelNarration();
+      void speakAndWait(text);
     }
     function presenterSpeakInterrogative(text) {
-      if (!window.speechSynthesis) return;
-      speechSynthesis.cancel();
-      let utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "it-IT";
-      utterance.volume = 1;
-      utterance.pitch = 1.2;
-      speechSynthesis.speak(utterance);
+      cancelNarration();
+      void speakAndWait(text, 1, 1.2);
     }
 
     function splitSpeech(text) {
@@ -792,14 +812,18 @@
       return chunks;
     }
 
-    function speakChunk(text, rate) {
+    function speakChunk(text, rate, pitch, voice, signal) {
       return new Promise(resolve => {
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = "it-IT";
+        utterance.voice = voice;
         utterance.volume = 1;
         utterance.rate = rate;
+        utterance.pitch = pitch;
+        const abort = () => finish(false);
         function finish(completed) {
           clearTimeout(timeout);
+          signal.removeEventListener("abort", abort);
           utterance.onend = null;
           utterance.onerror = null;
           resolve(completed);
@@ -810,6 +834,7 @@
         }, Math.max(10000, 5000 + text.length * 140 / rate));
         utterance.onend = () => finish(true);
         utterance.onerror = () => finish(false);
+        signal.addEventListener("abort", abort, { once: true });
         try {
           speechSynthesis.speak(utterance);
         } catch {
@@ -818,10 +843,87 @@
       });
     }
 
-    async function speakAndWait(text, rate = 1) {
-      if (!window.speechSynthesis || typeof SpeechSynthesisUtterance !== "function") return false;
+    async function narratorDeadline(operation, timeoutMs) {
+      let timeout;
+      try {
+        return await Promise.race([operation, new Promise((_, reject) => {
+          timeout = setTimeout(() => reject(new Error("Tempo di attesa della voce superato")), timeoutMs);
+        })]);
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    function getPiperSession() {
+      if (!piperSession) {
+        const status = document.getElementById("narratorStatus");
+        status.hidden = false;
+        const loadVoice = async () => {
+          const { TtsSession } = await import("https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/dist/piper-tts-web.js");
+          return TtsSession.create({ voiceId: "it_IT-riccardo-x_low" });
+        };
+        piperSession = narratorDeadline(loadVoice(), 40000).catch(error => {
+          console.warn("Voce Riccardo non disponibile:", error);
+          return null;
+        }).finally(() => { status.hidden = true; });
+      }
+      return piperSession;
+    }
+
+    async function speakPiperChunk(text, rate, signal) {
+      if (!narratorContext || narratorContext.state !== "running") return false;
+      try {
+        const engine = await getPiperSession();
+        if (!engine || signal.aborted) return false;
+        const spokenText = text.replace(/[^\S\n]+/gu, " ")
+          .replace(/[*`]/gu, "")
+          .replace(/[«»]/gu, "")
+          .replace(/[’‘]/gu, "'")
+          .replace(/[–—]/gu, ", ")
+          .replace(/€/gu, " euro")
+          .replace(/%/gu, " per cento")
+          .replace(/×/gu, " per ")
+          .replace(/\^/gu, " elevato a ")
+          .normalize("NFD").replace(/\p{M}/gu, mark => /[\u0300\u0301]/u.test(mark) ? mark : "").normalize("NFC");
+        const clip = await narratorDeadline(engine.predict(spokenText), 12000);
+        const buffer = await narratorContext.decodeAudioData(await clip.arrayBuffer());
+        if (signal.aborted || narratorContext.state !== "running") return false;
+        const source = narratorContext.createBufferSource();
+        source.buffer = buffer;
+        source.playbackRate.value = rate;
+        source.connect(narratorContext.destination);
+        return await new Promise(resolve => {
+          function finish(completed) {
+            clearTimeout(timeout);
+            signal.removeEventListener("abort", abort);
+            source.onended = null;
+            source.disconnect();
+            resolve(completed);
+          }
+          const abort = () => {
+            source.stop();
+            finish(false);
+          };
+          const timeout = setTimeout(abort, buffer.duration * 1000 / rate + 5000);
+          source.onended = () => finish(true);
+          source.start();
+          signal.addEventListener("abort", abort, { once: true });
+        });
+      } catch (error) {
+        console.warn("Riproduzione della voce Riccardo non riuscita:", error);
+        return false;
+      }
+    }
+
+    async function speakAndWait(text, rate = 1, pitch = 1) {
+      const signal = narration.signal;
+      let voice = typeof SpeechSynthesisUtterance === "function" ? getItalianMaleVoice() : undefined;
       for (const chunk of splitSpeech(text)) {
-        if (!await speakChunk(chunk, rate)) return false;
+        if (signal.aborted) return false;
+        if (voice && await speakChunk(chunk, rate, pitch, voice, signal)) continue;
+        if (voice && !signal.aborted) failedNativeVoice = voice.name;
+        voice = undefined;
+        if (signal.aborted || !await speakPiperChunk(chunk, rate, signal)) return false;
       }
       return true;
     }
@@ -832,6 +934,7 @@
     document.getElementById("startManualBtn").addEventListener("click", function() {
       let inputName = document.getElementById("playerNameInput").value.trim();
       if (inputName !== "") {
+        prepareNarrator();
         selectedPlayer = inputName;
         document.getElementById("selectedName").textContent = `Concorrente scelto: ${selectedPlayer}`;
         autoStartGame();
@@ -1133,7 +1236,7 @@
 
     async function loadDefaultSubjects() {
       try {
-        const response = await fetch("questions.json?v=2", { cache: "no-cache" });
+        const response = await fetch("questions.json?v=3", { cache: "no-cache" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const payload = await response.json();
         // Il file pubblico delle domande non deve impostare nominativi dei concorrenti.
@@ -1492,7 +1595,7 @@
       resetAnswerStyles();
       updateAnswerControls();
       updateLifelineControls();
-      window.speechSynthesis?.cancel();
+      cancelNarration();
     }
 
     function finishLifeline() {
@@ -1975,6 +2078,7 @@
     }
     
     startStopBtn.addEventListener("click", () => {
+      prepareNarrator();
       running = true;
       startTime = performance.now();
       lastTimestamp2 = startTime;
@@ -2008,7 +2112,7 @@
       }
       playExclusiveEffect(rulesAudio, { volume: 0.4 });
       const rulesText = "Le regole sono semplici: risponderai a 15 domande. Dopo che il conduttore avrà letto la domanda, verranno elencate le quattro possibili risposte.";
-      window.speechSynthesis?.cancel();
+      cancelNarration();
       const rulesSpoken = await speakAndWait(rulesText);
       if (rulesSpoken) await new Promise(resolve => setTimeout(resolve, 4000));
       if (rulesAudio) { rulesAudio.pause(); rulesAudio.currentTime = 0; }
