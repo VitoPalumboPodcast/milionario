@@ -1092,7 +1092,7 @@
 
     async function loadDefaultSubjects() {
       try {
-        const response = await fetch("questions.json");
+        const response = await fetch("questions.json?v=2", { cache: "no-cache" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const payload = await response.json();
         // Il file pubblico delle domande non deve impostare nominativi dei concorrenti.
