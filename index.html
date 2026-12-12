@@ -441,6 +441,14 @@
               <option value="3">D</option>
             </select>
           </div>
+          <div>
+            <label for="questionDifficulty">Difficoltà della domanda</label>
+            <select id="questionDifficulty">
+              <option value="1">Base</option>
+              <option value="2" selected>Intermedia</option>
+              <option value="3">Avanzata</option>
+            </select>
+          </div>
           <div class="admin-actions">
             <button id="addQuestionBtn">Salva domanda</button>
           </div>
@@ -459,6 +467,7 @@
           </div>
         </div>
         <p style="font-size:0.9rem; margin-top:8px;">Se il file contiene un array di domande senza materie, verrà creata una materia chiamata "Importate".</p>
+        <p style="font-size:0.9rem;">Il campo facoltativo <code>difficulty</code> accetta 1 (base), 2 (intermedia) o 3 (avanzata).</p>
       </div>
       <div class="admin-section">
         <h3>Classifica</h3>
@@ -1129,6 +1138,13 @@
         const summary = document.createElement("summary");
         summary.textContent = `${sub.name} (${sub.questions.length} domande)`;
         detail.appendChild(summary);
+        const [basic, intermediate, advanced] = questionDifficultyLevels.map(band =>
+          sub.questions.filter(question => questionBand(question) === band).length);
+        if (basic + intermediate + advanced > 0) {
+          const breakdown = document.createElement("p");
+          breakdown.textContent = `Base ${basic} · Intermedie ${intermediate} · Avanzate ${advanced}`;
+          detail.appendChild(breakdown);
+        }
         const ul = document.createElement("ul");
         ul.style.marginLeft = "16px";
         sub.questions.forEach(q => {
@@ -1151,8 +1167,40 @@
         selectedSubject = subject.name;
         questionsData = [...subject.questions];
       }
-      currentQuestionIndex = 0;
       renderSubjectChoice();
+    }
+
+    function questionKey(question) {
+      return question.question.normalize("NFC").toLocaleLowerCase("it")
+        .replace(/−/g, "-").replace(/[^\p{L}\p{N}+×÷=\-]+/gu, " ").trim();
+    }
+
+    function questionBand(question) {
+      return questionDifficultyLevels.includes(question.difficulty) ? question.difficulty : 0;
+    }
+
+    function buildRound(questions, previousQuestions = new Set()) {
+      const unique = [...new Map(questions.map(question => [questionKey(question), question])).values()];
+      const fresh = shuffleArray(unique.filter(question => !previousQuestions.has(questionKey(question))));
+      const previous = shuffleArray(unique.filter(question => previousQuestions.has(questionKey(question))));
+      const remaining = [...fresh, ...previous];
+      const questionsPerBand = prizeLevels.length / questionDifficultyLevels.length;
+      const groups = questionDifficultyLevels.map(band => {
+        const group = remaining.filter(question => questionBand(question) === band).slice(0, questionsPerBand);
+        for (const question of group) remaining.splice(remaining.indexOf(question), 1);
+        return group;
+      });
+      groups.forEach((group, index) => {
+        while (group.length < questionsPerBand && remaining.length) {
+          // Gli archivi precedenti possono avere domande senza difficoltà.
+          const band = questionDifficultyLevels[index];
+          const unclassified = remaining.findIndex(question => questionBand(question) === 0);
+          const nearestBand = remaining.reduce((nearest, question, candidate) =>
+            Math.abs(questionBand(question) - band) < Math.abs(questionBand(remaining[nearest]) - band) ? candidate : nearest, 0);
+          group.push(...remaining.splice(unclassified >= 0 ? unclassified : nearestBand, 1));
+        }
+      });
+      return { questions: groups.flatMap(shuffleArray), reserves: remaining };
     }
 
     function loadLeaderboard() {
@@ -1217,6 +1265,7 @@
       document.getElementById("answerC").value = "";
       document.getElementById("answerD").value = "";
       document.getElementById("correctAnswer").value = "0";
+      document.getElementById("questionDifficulty").value = "2";
     }
 
     function handleAddQuestion() {
@@ -1229,12 +1278,13 @@
         document.getElementById("answerD").value.trim()
       ];
       const correct = parseInt(document.getElementById("correctAnswer").value, 10);
+      const difficulty = Number(document.getElementById("questionDifficulty").value);
       if (!subjectName || !questionText || answers.some(a => !a)) {
         alert("Compila tutti i campi per salvare la domanda.");
         return;
       }
       const subject = upsertSubject(subjectName);
-      subject.questions.push({ question: questionText, answers, correct });
+      subject.questions.push({ question: questionText, answers, correct, difficulty });
       setSelectedSubject(subject.name);
       renderSubjectsPreview();
       clearQuestionForm();
@@ -1247,8 +1297,10 @@
           name: entry.name,
           includeInMixed: entry.includeInMixed !== false,
           questions: entry.questions
-            .filter(q => q && q.question && Array.isArray(q.answers) && q.answers.length === 4 && Number.isInteger(q.correct))
-            .map(q => ({ question: q.question, answers: q.answers, correct: q.correct }))
+            .filter(q => q && typeof q.question === "string" && q.question.trim() &&
+              Array.isArray(q.answers) && q.answers.length === 4 &&
+              Number.isInteger(q.correct) && q.correct >= 0 && q.correct < q.answers.length)
+            .map(q => ({ question: q.question, answers: q.answers, correct: q.correct, difficulty: questionBand(q) }))
         }))
         .filter(entry => entry.questions.length);
     }
@@ -1276,7 +1328,7 @@
 
     async function loadDefaultSubjects() {
       try {
-        const response = await fetch("questions.json?v=3", { cache: "no-cache" });
+        const response = await fetch("questions.json?v=4", { cache: "no-cache" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const payload = await response.json();
         // Il file pubblico delle domande non deve impostare nominativi dei concorrenti.
@@ -1415,6 +1467,10 @@
     let subjects = [{ name: "Scienze Umane 1", questions: [...defaultQuestions] }];
     let questionsData = [...defaultQuestions];
     let activeQuestions = [];
+    let reserveQuestions = [];
+    let activeRoundKeys = new Set();
+    const lastRoundBySubject = new Map();
+    const questionDifficultyLevels = [1, 2, 3];
     let selectedSubject = MIXED_SUBJECT_NAME;
     // Codici generici: non inserire nominativi o alias riconducibili a studenti nel repository.
     const defaultStudents = Array.from({ length: 18 }, (_, index) => `P${String(index + 1).padStart(2, "0")}`);
@@ -1634,7 +1690,7 @@
       document.getElementById("btn50").disabled = locked || fiftyFiftyUsed;
       document.getElementById("btnHome").disabled = locked || homeUsed;
       document.getElementById("btnAudience").disabled = locked || audienceUsed;
-      document.getElementById("btnChange").disabled = locked || changeUsed || currentQuestionIndex + 1 >= activeQuestions.length;
+      document.getElementById("btnChange").disabled = locked || changeUsed || replacementQuestionIndex() === -1;
       document.getElementById("btnRetire").disabled = locked;
     }
 
@@ -1703,15 +1759,22 @@
       finishLifeline();
     }
 
+    function replacementQuestionIndex() {
+      const question = activeQuestions[currentQuestionIndex];
+      return question ? reserveQuestions.findIndex(candidate => questionBand(candidate) === questionBand(question)) : -1;
+    }
+
     async function changeQuestion() {
-      if (!allowAnswer || lifelineInProgress || changeUsed || currentQuestionIndex + 1 >= activeQuestions.length) return;
+      if (!allowAnswer || lifelineInProgress || changeUsed) return;
+      const index = replacementQuestionIndex();
+      if (index === -1) return;
       changeUsed = true;
       beginLifeline();
       document.getElementById("feedback").textContent = "Cambio domanda. Il valore della domanda resta lo stesso.";
       await playShortEffect(switchAudio, 2000);
-      const [replacement] = activeQuestions.splice(currentQuestionIndex + 1, 1);
-      activeQuestions.push(activeQuestions[currentQuestionIndex]);
+      const [replacement] = reserveQuestions.splice(index, 1);
       activeQuestions[currentQuestionIndex] = replacement;
+      activeRoundKeys.add(questionKey(replacement));
       lifelineInProgress = false;
       await showQuestion();
     }
@@ -1771,6 +1834,7 @@
       currentQuestionIndex = 0;
       correctAnswersCount = 0;
       activeQuestions = [];
+      reserveQuestions = [];
       selectedPlayer = null;
       resetLifelines();
       document.getElementById("endGameScreen").style.display = "none";
@@ -2135,12 +2199,16 @@
       stopSelectionMusic();
       document.getElementById("nameOverlay").classList.remove("show");
       clearTimeout(nameOverlayTimeout);
-      if (!questionsData.length) {
-        alert("Aggiungi almeno una domanda nella materia selezionata prima di iniziare.");
+      const round = buildRound(questionsData, lastRoundBySubject.get(selectedSubject));
+      if (round.questions.length < prizeLevels.length) {
+        alert(`«${selectedSubject}» contiene ${round.questions.length} domande distinte. Per iniziare una scalata completa ne servono almeno ${prizeLevels.length}.`);
         return;
       }
       resetLifelines();
-      activeQuestions = shuffleArray(questionsData);
+      activeQuestions = round.questions;
+      reserveQuestions = round.reserves;
+      activeRoundKeys = new Set(activeQuestions.map(questionKey));
+      lastRoundBySubject.set(selectedSubject, activeRoundKeys);
       currentQuestionIndex = 0;
       currentPrizeLevel = -1;
       correctAnswersCount = 0;

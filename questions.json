@@ -11,7 +11,8 @@
             "Publio Ovidio Nasone",
             "Marco Ovidio Marziale"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "Qual è il tema centrale e unificante dell'opera Le Metamorfosi di Ovidio?",
@@ -21,7 +22,8 @@
             "La trasformazione o mutazione",
             "L'amore non corrisposto"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "In quale città nacque Publio Ovidio Nasone?",
@@ -31,57 +33,19 @@
             "Mantova",
             "Sulmona"
           ],
-          "correct": 3
+          "correct": 3,
+          "difficulty": 1
         },
         {
-          "question": "Qual è il termine giuridico latino utilizzato per definire l'allontanamento di Ovidio da Roma, che gli permise di mantenere i suoi beni?",
+          "question": "Quale opera di Ovidio è dedicata all’arte della seduzione?",
           "answers": [
-            "Exilium",
-            "Mos Maiorum",
-            "Caput Mundi",
-            "Relegatio"
+            "Ars amatoria",
+            "Fasti",
+            "Tristia",
+            "Metamorfosi"
           ],
-          "correct": 3
-        },
-        {
-          "question": "Qual è la località remota sul Mar Nero dove Ovidio fu esiliato?",
-          "answers": [
-            "Frigia",
-            "Parnaso",
-            "Tomi",
-            "Ventotene"
-          ],
-          "correct": 2
-        },
-        {
-          "question": "Quale opera di Ovidio fu considerata 'scandalosa' in quanto trattava dell'arte della seduzione, tematica contraria alla politica moralizzatrice di Augusto?",
-          "answers": [
-            "Le Metamorfosi",
-            "Amores",
-            "Eroides",
-            "Ars amatoria"
-          ],
-          "correct": 3
-        },
-        {
-          "question": "Quali due celebri autori sono citati come parte del Circolo di Mecenate, insieme a Ovidio?",
-          "answers": [
-            "Manzoni e Leopardi",
-            "Dante e D'Annunzio",
-            "Virgilio e Orazio",
-            "Giovenale e Marziale"
-          ],
-          "correct": 2
-        },
-        {
-          "question": "Da quanti libri è costituito il poema Le Metamorfosi di Ovidio?",
-          "answers": [
-            "10",
-            "15",
-            "20",
-            "38"
-          ],
-          "correct": 1
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Quale autore italiano successivo è citato come influenzato dalle opere di Ovidio, in particolare per la tematica e lo stile?",
@@ -91,7 +55,8 @@
             "Dante Alighieri",
             "Vincenzo Cardarelli"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "A quale secolo fa riferimento Alessandro Manzoni ne I Promessi Sposi attraverso la menzione delle 'Grida' e della dominazione spagnola?",
@@ -101,27 +66,8 @@
             "Il Cinquecento (1500)",
             "L'Ottocento (1800)"
           ],
-          "correct": 1
-        },
-        {
-          "question": "Quale termine dispregiativo è applicato al luogotenente di Don Rodrigo ne I Promessi Sposi?",
-          "answers": [
-            "Bravo",
-            "Scagnozzo",
-            "Manigoldo",
-            "Caporalaccio"
-          ],
-          "correct": 3
-        },
-        {
-          "question": "Come viene descritta l'abitazione di Filemone e Bauci nel racconto ovidiano, prima della trasformazione in tempio?",
-          "answers": [
-            "Ricca e sontuosa",
-            "Trasandata e cadente",
-            "Povera ma decorosa",
-            "Spaziosa e confortevole"
-          ],
-          "correct": 2
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Quale mito ovidiano spiega l'origine di una pianta sempreverde (alloro), simbolo di gloria eterna per la poesia?",
@@ -131,37 +77,8 @@
             "Orfeo ed Euridice",
             "Dedalo e Icaro"
           ],
-          "correct": 1
-        },
-        {
-          "question": "In quale modo Don Rodrigo si presenta all'Innominato per chiedere il suo aiuto nel rapire Lucia?",
-          "answers": [
-            "Con tono minaccioso per dimostrare la sua forza",
-            "Con tono scherzoso per non svelare il piano",
-            "Con tono garbato e mansueto, perché aveva bisogno del suo aiuto",
-            "Con grande disprezzo, data la cattiva fama dell'Innominato"
-          ],
-          "correct": 2
-        },
-        {
-          "question": "Nel contesto del racconto di Filemone e Bauci, la frugalità del pasto offerto agli dei è sinonimo di:",
-          "answers": [
-            "Piatto molto elaborato",
-            "Qualcosa di insipido",
-            "Umiltà e preparazione poco elaborata",
-            "Eccessiva abbondanza"
-          ],
-          "correct": 2
-        },
-        {
-          "question": "Quale figura retorica viene utilizzata da Manzoni per sottolineare il contrasto tra il nome 'Malannotte' e il simbolo (un 'sole raggiante') dell'insegna della taverna?",
-          "answers": [
-            "Ironia",
-            "Climax",
-            "Similitudine",
-            "Metafora"
-          ],
-          "correct": 0
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Qual è l'ordine cronologico degli eventi rispettato nella narrazione, in opposizione all'intreccio (che può alterare tale ordine)?",
@@ -171,27 +88,8 @@
             "Prosa",
             "Epistole"
           ],
-          "correct": 0
-        },
-        {
-          "question": "Come si chiama il fenomeno metrico per cui due vocali, una alla fine di una parola e l'altra all'inizio della successiva, vengono pronunciate insieme, formando un'unica sillaba?",
-          "answers": [
-            "Iato",
-            "Dieresi",
-            "Sinalefe",
-            "Sincope"
-          ],
-          "correct": 2
-        },
-        {
-          "question": "La descrizione del territorio in cui sorge il castello dell'Innominato (erte, schegge, macigni) anticipa simbolicamente:",
-          "answers": [
-            "La bellezza della natura lombarda",
-            "La conversione dell'Innominato",
-            "La natura fosca e misteriosa del personaggio",
-            "L'origine umile della sua famiglia"
-          ],
-          "correct": 2
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Qual è il tema centrale dell'opera L'Infinito di Giacomo Leopardi, discussa come 'chiave delle emozioni'?",
@@ -201,33 +99,278 @@
             "La dolcezza del perdersi nell'immensità",
             "La rabbia verso il destino"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Chi narra in prima persona le proprie avventure davanti ai Feaci nell’Odissea?",
+          "answers": [
+            "Ulisse",
+            "Achille",
+            "Telemaco",
+            "Agamennone"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "In quale cantica della Commedia Dante incontra i dannati?",
+          "answers": [
+            "Inferno",
+            "Purgatorio",
+            "Paradiso",
+            "Vita nuova"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Qual è la località remota sul Mar Nero dove Ovidio fu esiliato?",
+          "answers": [
+            "Frigia",
+            "Parnaso",
+            "Tomi",
+            "Ventotene"
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale termine dispregiativo è applicato al luogotenente di Don Rodrigo ne I Promessi Sposi?",
+          "answers": [
+            "Bravo",
+            "Scagnozzo",
+            "Manigoldo",
+            "Caporalaccio"
+          ],
+          "correct": 3,
+          "difficulty": 2
+        },
+        {
+          "question": "Come viene descritta l'abitazione di Filemone e Bauci nel racconto ovidiano, prima della trasformazione in tempio?",
+          "answers": [
+            "Ricca e sontuosa",
+            "Trasandata e cadente",
+            "Povera ma decorosa",
+            "Spaziosa e confortevole"
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "In quale modo Don Rodrigo si presenta all'Innominato per chiedere il suo aiuto nel rapire Lucia?",
+          "answers": [
+            "Con tono minaccioso per dimostrare la sua forza",
+            "Con tono scherzoso per non svelare il piano",
+            "Con tono garbato e mansueto, perché aveva bisogno del suo aiuto",
+            "Con grande disprezzo, data la cattiva fama dell'Innominato"
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Nel contesto del racconto di Filemone e Bauci, la frugalità del pasto offerto agli dei è sinonimo di:",
+          "answers": [
+            "Piatto molto elaborato",
+            "Qualcosa di insipido",
+            "Umiltà e preparazione poco elaborata",
+            "Eccessiva abbondanza"
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "La descrizione del territorio in cui sorge il castello dell'Innominato (erte, schegge, macigni) anticipa simbolicamente:",
+          "answers": [
+            "La bellezza della natura lombarda",
+            "La conversione dell'Innominato",
+            "La natura fosca e misteriosa del personaggio",
+            "L'origine umile della sua famiglia"
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Che cosa distingue una similitudine da una metafora?",
+          "answers": [
+            "La similitudine segnala esplicitamente il paragone",
+            "La similitudine mette sempre in rima due parole",
+            "La similitudine elimina ogni immagine",
+            "La similitudine ordina i fatti cronologicamente"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale forma poetica italiana tradizionale comprende due quartine e due terzine?",
+          "answers": [
+            "Il sonetto",
+            "La ballata",
+            "La lauda",
+            "L’ottava"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "A chi Renzo si rivolge per un primo parere legale nei Promessi sposi?",
+          "answers": [
+            "All’avvocato Azzeccagarbugli",
+            "Al dottor Ferrer",
+            "A fra Cristoforo",
+            "A don Abbondio"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Come si chiama il ritorno narrativo a un evento precedente rispetto al punto raggiunto dal racconto?",
+          "answers": [
+            "Analessi",
+            "Prolessi",
+            "Ellissi",
+            "Sommario"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Chi pronuncia il racconto d’apertura della prima giornata del Decameron?",
+          "answers": [
+            "Panfilo",
+            "Dioneo",
+            "Pampinea",
+            "Fiammetta"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Qual è il termine giuridico latino utilizzato per definire l'allontanamento di Ovidio da Roma, che gli permise di mantenere i suoi beni?",
+          "answers": [
+            "Exilium",
+            "Mos Maiorum",
+            "Caput Mundi",
+            "Relegatio"
+          ],
+          "correct": 3,
+          "difficulty": 3
+        },
+        {
+          "question": "Da quanti libri è costituito il poema Le Metamorfosi di Ovidio?",
+          "answers": [
+            "10",
+            "15",
+            "20",
+            "38"
+          ],
+          "correct": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale figura retorica viene utilizzata da Manzoni per sottolineare il contrasto tra il nome 'Malannotte' e il simbolo (un 'sole raggiante') dell'insegna della taverna?",
+          "answers": [
+            "Ironia",
+            "Climax",
+            "Similitudine",
+            "Metafora"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Come si chiama il fenomeno metrico per cui due vocali, una alla fine di una parola e l'altra all'inizio della successiva, vengono pronunciate insieme, formando un'unica sillaba?",
+          "answers": [
+            "Iato",
+            "Dieresi",
+            "Sinalefe",
+            "Sincope"
+          ],
+          "correct": 2,
+          "difficulty": 3
+        },
+        {
+          "question": "In quale episodio delle Metamorfosi la voce sopravvive alla scomparsa del corpo di una ninfa?",
+          "answers": [
+            "Eco e Narciso",
+            "Apollo e Dafne",
+            "Piramo e Tisbe",
+            "Orfeo ed Euridice"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale figura retorica fa iniziare più versi consecutivi con la stessa parola?",
+          "answers": [
+            "Anafora",
+            "Epifora",
+            "Chiasmo",
+            "Anastrofe"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale effetto produce di solito l’enjambement tra due versi?",
+          "answers": [
+            "Separa col confine del verso parole legate sintatticamente",
+            "Ripete la stessa parola alla fine dei versi",
+            "Trasforma due vocali in una sola sillaba",
+            "Fa coincidere sempre ogni verso con una frase"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Che cosa definisce un endecasillabo italiano anche quando il verso termina con una parola tronca?",
+          "answers": [
+            "L’ultimo accento principale cade sulla decima sillaba",
+            "L’ultimo accento principale cade sull’undicesima sillaba",
+            "La prima sillaba è sempre accentata",
+            "Ogni verso termina con una parola piana"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Nei Sepolcri di Foscolo quale provvedimento sulle sepolture è lo sfondo storico della riflessione?",
+          "answers": [
+            "L’editto di Saint-Cloud",
+            "Il concordato del 1801",
+            "Lo Statuto Albertino",
+            "Il trattato di Campoformio"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale poetessa antica è al centro dell’Ultimo canto di Saffo di Leopardi?",
+          "answers": [
+            "Saffo",
+            "Corinna",
+            "Erinna",
+            "Nosside"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale procedimento affida il racconto a un narratore che sa meno del personaggio osservato?",
+          "answers": [
+            "Focalizzazione esterna",
+            "Focalizzazione zero",
+            "Focalizzazione interna fissa",
+            "Discorso diretto libero"
+          ],
+          "correct": 0,
+          "difficulty": 3
         }
       ]
     },
     {
       "name": "Storia di Torre Orsaia",
       "questions": [
-        {
-          "question": "In quale secolo le fonti medievali attestano per la prima volta il toponimo \"Turris Ursaja\", considerato l'antenato di Torre Orsaia?",
-          "answers": [
-            "X",
-            "XIII",
-            "XV",
-            "XVII"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Quale funzione di controllo strategico esercitava la torre che diede origine al nome di Torre Orsaia?",
-          "answers": [
-            "Osservatorio astronomico borbonico",
-            "Avamposto per la riscossione dei pedaggi doganali interni",
-            "Posto di avvistamento contro le incursioni saracene lungo il Bussento",
-            "Campanile collegato al monastero di San Michele"
-          ],
-          "correct": 2
-        },
         {
           "question": "Secondo la tradizione etimologica locale, a quale animale si richiama il termine \"Orsaia\" presente nel nome del paese?",
           "answers": [
@@ -236,97 +379,19 @@
             "Orso",
             "Falco"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
-          "question": "Quale ordine monastico di rito bizantino è ritenuto aver promosso la colonizzazione agricola altomedievale nell'area di Torre Orsaia?",
-          "answers": [
-            "Certosini",
-            "Basiliani",
-            "Cistercensi",
-            "Agostiniani"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Quale grande casata feudale cilentana detenne il controllo di Torre Orsaia durante il dominio aragonese del Regno di Napoli?",
-          "answers": [
-            "Sforza",
-            "Sanseverino di Laurino",
-            "Colonna",
-            "Orsini del Balzo"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Con quale provvedimento del 1806 fu abolita la feudalità nel Regno di Napoli, liberando anche Torre Orsaia dai vincoli baronali?",
-          "answers": [
-            "Statuto Albertino",
-            "Patto di Cassibile",
-            "Legge eversiva di Giuseppe Bonaparte",
-            "Risanamento giolittiano"
-          ],
-          "correct": 2
-        },
-        {
-          "question": "In quale provincia amministrativa fu inserita Torre Orsaia dopo la riforma murattiana del 1811?",
-          "answers": [
-            "Principato Ulteriore",
-            "Principato Citeriore (Provincia di Salerno)",
-            "Capitanata",
-            "Terra di Bari"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Quale capoluogo distrettuale del Regno delle Due Sicilie esercitava la giurisdizione amministrativa su Torre Orsaia in età borbonica?",
-          "answers": [
-            "Sala Consilina",
-            "Vallo (poi Vallo della Lucania)",
-            "Potenza",
-            "Avellino"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Con quale consultazione popolare Torre Orsaia sancì l'adesione al Regno d'Italia nel 1860?",
-          "answers": [
-            "Plebiscito per l'Unione al Regno d'Italia",
-            "Referendum istituzionale tra monarchia e repubblica",
-            "Elezione dell'Assemblea Costituente",
-            "Voto amministrativo comunale"
-          ],
-          "correct": 0
-        },
-        {
-          "question": "Quale fase di conflittualità interna del decennio postunitario vide pattugliamenti di Guardia Nazionale nei boschi attorno a Torre Orsaia?",
-          "answers": [
-            "Moti carbonari del 1820",
-            "Insurrezione repubblicana del 1848",
-            "Brigantaggio meridionale degli anni 1860",
-            "Biennio rosso del 1919-1920"
-          ],
-          "correct": 2
-        },
-        {
-          "question": "Quale frazione, storicamente nota come avamposto difensivo sul crinale, fu comune autonomo fino al riordinamento amministrativo fascista del 1928?",
+          "question": "Quale borgo oggi appartenente a Torre Orsaia fu in passato un comune autonomo?",
           "answers": [
             "Castel Ruggero",
+            "Policastro Bussentino",
             "Bosco",
-            "Sapri",
-            "Tortorella"
+            "Sicilì"
           ],
-          "correct": 0
-        },
-        {
-          "question": "Quale linea ferroviaria, completata nel 1894, migliorò le comunicazioni di Torre Orsaia con la costa tirrenica?",
-          "answers": [
-            "Roma–Formia–Napoli",
-            "Battipaglia–Reggio Calabria (Tirrenica Meridionale)",
-            "Napoli–Cancello–Benevento",
-            "Adriatica Ancona–Lecce"
-          ],
-          "correct": 1
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Quale grande terremoto del XX secolo colpì il comprensorio cilentano nel 1980, richiedendo interventi di consolidamento anche a Torre Orsaia?",
@@ -336,7 +401,8 @@
             "Terremoto del Friuli",
             "Terremoto di Messina"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "In quale anno venne istituito il Parco nazionale del Cilento, Vallo di Diano e Alburni, che include il territorio di Torre Orsaia?",
@@ -346,37 +412,19 @@
             "1991",
             "2002"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
-          "question": "Quale riconoscimento UNESCO del 1998 coinvolse indirettamente Torre Orsaia come parte del territorio del Parco nazionale del Cilento?",
+          "question": "A quale santo è dedicata la chiesa madre di Torre Orsaia?",
           "answers": [
-            "Inserimento nel Patrimonio orale e immateriale",
-            "Iscrizione nella Lista del Patrimonio Mondiale come paesaggio culturale",
-            "Dichiarazione di Riserva della Biosfera transfrontaliera",
-            "Candidatura a Geoparco globale"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Qual è il santo titolare della chiesa madre settecentesca che rappresenta il fulcro religioso storico di Torre Orsaia?",
-          "answers": [
+            "San Lorenzo Martire",
             "San Giovanni Battista",
-            "San Francesco di Paola",
-            "Sant'Antonio Abate",
-            "San Vito"
+            "San Michele Arcangelo",
+            "San Francesco d’Assisi"
           ],
-          "correct": 0
-        },
-        {
-          "question": "In quale secolo si diffuse a Torre Orsaia la costruzione di palazzi signorili con portali in pietra lavorata che ancora caratterizzano il centro storico?",
-          "answers": [
-            "XIV",
-            "XVI",
-            "XVIII",
-            "XX"
-          ],
-          "correct": 2
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Quale valle fluviale, controllata fin dall'età normanna, determinò la funzione di punto di vedetta svolta storicamente da Torre Orsaia?",
@@ -386,17 +434,239 @@
             "Bussento",
             "Ofanto"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
-          "question": "Quale episodio insurrezionale liberale del 1828 nel Cilento ebbe ripercussioni repressive anche nel comprensorio di Torre Orsaia?",
+          "question": "Come si chiama la piazza principale di Torre Orsaia, dove si trova la torre campanaria?",
           "answers": [
-            "Rivolta di Bronte",
-            "Moti di Bosco e del Cilento",
-            "Rivolta di Potenza del 1806",
-            "Repubblica Napoletana del 1799"
+            "Piazza Lorenzo Padulo",
+            "Piazza Vittoria",
+            "Piazza dei Martiri",
+            "Piazza della Concordia"
           ],
-          "correct": 1
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale nome locale ha la fontana cinquecentesca nella piazza principale di Torre Orsaia?",
+          "answers": [
+            "Lu zampillu",
+            "Lu castieddu",
+            "Lu mulinu",
+            "Lu pontu"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "In quale regione si trova Torre Orsaia?",
+          "answers": [
+            "Campania",
+            "Basilicata",
+            "Calabria",
+            "Puglia"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale invocazione dà il nome alla chiesa parrocchiale di Castel Ruggero?",
+          "answers": [
+            "Santa Maria delle Nevi",
+            "Santa Maria del Carmine",
+            "Santa Maria del Rosario",
+            "Santa Maria del Soccorso"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "In quale provincia ricadono Torre Orsaia e Castel Ruggero?",
+          "answers": [
+            "Salerno",
+            "Potenza",
+            "Avellino",
+            "Cosenza"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Con quale nome era nota Torre Orsaia ai tempi del decreto del 1479, secondo la storia comunale?",
+          "answers": [
+            "Torre Pulsaria",
+            "Torre del Greco",
+            "Castro Bussentino",
+            "Torre Normanna"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "In quale borgo si trova il portale con gli stemmi vescovili della torre campanaria?",
+          "answers": [
+            "Nel capoluogo di Torre Orsaia",
+            "A Castel Ruggero",
+            "A Policastro Bussentino",
+            "A Bosco"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale malattia favorì lo spostamento delle popolazioni dalla costa verso l’interno, secondo la ricostruzione del Comune?",
+          "answers": [
+            "Malaria",
+            "Scorbuto",
+            "Vaiolo",
+            "Rabbia"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Con quale provvedimento del 1806 fu abolita la feudalità nel Regno di Napoli, liberando anche Torre Orsaia dai vincoli baronali?",
+          "answers": [
+            "Statuto Albertino",
+            "Patto di Cassibile",
+            "Legge eversiva di Giuseppe Bonaparte",
+            "Risanamento giolittiano"
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Con quale strumento si espressero sui progetti di unificazione politica i territori del Regno delle Due Sicilie nel 1860?",
+          "answers": [
+            "Plebiscito",
+            "Elezione del Senato",
+            "Referendum costituzionale del 1946",
+            "Elezione comunale"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "A quale condottiero la storia comunale associa l’accampamento medievale nell’area di Castel Ruggero?",
+          "answers": [
+            "Ruggero II il Normanno",
+            "Guglielmo il Conquistatore",
+            "Federico II di Svevia",
+            "Carlo I d’Angiò"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale riconoscimento UNESCO del 1998 coinvolse indirettamente Torre Orsaia come parte del territorio del Parco nazionale del Cilento?",
+          "answers": [
+            "Inserimento nel Patrimonio orale e immateriale",
+            "Iscrizione nella Lista del Patrimonio Mondiale come paesaggio culturale",
+            "Dichiarazione di Riserva della Biosfera transfrontaliera",
+            "Candidatura a Geoparco globale"
+          ],
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale vescovo ordinò nel 1301 la costruzione di una sede estiva dell’episcopio a Torre Orsaia secondo la storia comunale?",
+          "answers": [
+            "Monsignor Pagano",
+            "Andrea de Robertis",
+            "Sant’Alfonso de’ Liguori",
+            "San Carlo Borromeo"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "In quale piazza di Castel Ruggero sorge Santa Maria delle Nevi?",
+          "answers": [
+            "Piazza Vittoria",
+            "Piazza Lorenzo Padulo",
+            "Piazza del Municipio",
+            "Piazza San Lorenzo"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale elemento adorna il portale della corte della torre campanaria di Torre Orsaia?",
+          "answers": [
+            "Stemmi vescovili",
+            "Mosaici marini",
+            "Ritratti dei sindaci",
+            "Meridiane dipinte"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale abitato costiero è citato nella storia comunale per la distruzione che contribuì allo spostamento della popolazione verso l’interno?",
+          "answers": [
+            "Policastro",
+            "Sapri",
+            "Agropoli",
+            "Palinuro"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Chi esercitava prerogative feudali sul nucleo originario di Torre Orsaia, secondo la storia comunale?",
+          "answers": [
+            "I vescovi di Policastro",
+            "I duchi di Amalfi",
+            "I principi di Taranto",
+            "I vescovi di Sorrento"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Come si chiamava l’imposta citata nel bando rivolto a chi voleva abitare presso il palazzo vescovile?",
+          "answers": [
+            "Pregata",
+            "Gabella del sale",
+            "Pedaggio",
+            "Focatico"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale famiglia deteneva il titolo comitale di Policastro ed è citata dal Comune tra gli avversari della Mensa Vescovile?",
+          "answers": [
+            "Carafa della Spina",
+            "Colonna",
+            "Medici",
+            "Gonzaga"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "In quale anno Castel Ruggero tornò a essere una frazione di Torre Orsaia?",
+          "answers": [
+            "1929",
+            "1808",
+            "1861",
+            "1946"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale nome portava l’organismo che rappresentava gli abitanti di Torre Orsaia nei rapporti con la Mensa Vescovile?",
+          "answers": [
+            "Università",
+            "Parlamento",
+            "Congregazione",
+            "Curia episcopale"
+          ],
+          "correct": 0,
+          "difficulty": 3
         },
         {
           "question": "Quale diocesi ha esercitato storicamente la giurisdizione ecclesiastica su Torre Orsaia prima dell'istituzione della diocesi di Teggiano-Policastro?",
@@ -406,7 +676,63 @@
             "Diocesi di Policastro",
             "Diocesi di Salerno-Campagna-Acerno"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 3
+        },
+        {
+          "question": "A quale anno risale, secondo il Comune, la torre campanaria in piazza Lorenzo Padulo?",
+          "answers": [
+            "1576",
+            "1479",
+            "1676",
+            "1776"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale sovrano diede nel 1479 il permesso di edificare nell’area di Castel Ruggero?",
+          "answers": [
+            "Ferrante d’Aragona",
+            "Roberto il Guiscardo",
+            "Carlo III di Borbone",
+            "Giuseppe Bonaparte"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "A quale secolo risalgono i palazzi Mariosa, Imbriaco e De Siervi secondo il Comune?",
+          "answers": [
+            "XVII secolo",
+            "XIV secolo",
+            "XV secolo",
+            "XIX secolo"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "A quale periodo è datata la sepoltura rinvenuta in piazza Sant’Antonio a Castel Ruggero?",
+          "answers": [
+            "IV secolo a.C.",
+            "I secolo d.C.",
+            "VIII secolo d.C.",
+            "XIII secolo d.C."
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "A quale centro apparteneva come casale Torre Pulsaria prima di diventare comune, secondo la storia comunale?",
+          "answers": [
+            "Policastro",
+            "Vallo della Lucania",
+            "Sapri",
+            "Padula"
+          ],
+          "correct": 0,
+          "difficulty": 3
         }
       ]
     },
@@ -422,17 +748,8 @@
             "La prugna",
             "La pesca"
           ],
-          "correct": 1
-        },
-        {
-          "question": "Che cosa significa «Sbutrià»?",
-          "answers": [
-            "Raccogliere o radunare",
-            "Ripiegare o arrotolare",
-            "Spazzare o ripulire",
-            "Rovesciare o scombussolare"
-          ],
-          "correct": 3
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Come si dice «il braccio» in turracchianu?",
@@ -442,17 +759,8 @@
             "Lu Unucchiu",
             "L’Iritu"
           ],
-          "correct": 0
-        },
-        {
-          "question": "Quale parte del corpo indica «La nginaglia»?",
-          "answers": [
-            "La spalla",
-            "Il polso",
-            "L’anca",
-            "Il gomito"
-          ],
-          "correct": 2
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Qual è il significato di «Alluccà»?",
@@ -462,47 +770,8 @@
             "Chiamare per nome",
             "Cantare"
           ],
-          "correct": 0
-        },
-        {
-          "question": "Quale azione indica «Scarpisà»?",
-          "answers": [
-            "Inciampare",
-            "Calpestare",
-            "Arrampicarsi",
-            "Zoppicare"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Quale attrezzo è «La taròcciula»?",
-          "answers": [
-            "Una cazzuola",
-            "Una sega",
-            "Una carrucola",
-            "Una zappa"
-          ],
-          "correct": 2
-        },
-        {
-          "question": "A che cosa serviva «Lu vetti»?",
-          "answers": [
-            "A setacciare la farina",
-            "A misurare il grano",
-            "A macinare il grano",
-            "A battere il grano"
-          ],
-          "correct": 3
-        },
-        {
-          "question": "Nel lessico degli attrezzi da muratore, che cos’è «Lu chiummu»?",
-          "answers": [
-            "Il filo a piombo",
-            "Il secchio di metallo",
-            "La cazzuola",
-            "Il cavalletto"
-          ],
-          "correct": 0
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Chi è «vavu»?",
@@ -512,17 +781,8 @@
             "Lo zio",
             "Il nipote"
           ],
-          "correct": 1
-        },
-        {
-          "question": "Quale pianta si chiama «milica»?",
-          "answers": [
-            "L’orzo",
-            "L’avena",
-            "Il miglio",
-            "Il sorgo"
-          ],
-          "correct": 3
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Quale articolo è usato al plurale in «Li sori»?",
@@ -532,7 +792,129 @@
             "Li",
             "L’"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale indumento è «La Cammisa»?",
+          "answers": [
+            "La camicia",
+            "La sciarpa",
+            "La cintura",
+            "La gonna"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale termine indica i capelli?",
+          "answers": [
+            "Li capiddi",
+            "Li cauzetti",
+            "Li linticchia",
+            "Li fasuli"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Che cosa indica «La capu»?",
+          "answers": [
+            "La testa",
+            "Il piede",
+            "Il ginocchio",
+            "L’orecchio"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale indumento sono «Li Cauzuni»?",
+          "answers": [
+            "I pantaloni",
+            "I guanti",
+            "I calzini",
+            "I cappelli"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale parte del corpo è «L’uocchiu»?",
+          "answers": [
+            "L’occhio",
+            "L’orecchio",
+            "L’unghia",
+            "L’anca"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Che cosa sono «Li fasuli»?",
+          "answers": [
+            "I fagioli",
+            "I ceci",
+            "I piselli",
+            "Le lenticchie"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Che cosa significa «Sbutrià»?",
+          "answers": [
+            "Raccogliere o radunare",
+            "Ripiegare o arrotolare",
+            "Spazzare o ripulire",
+            "Rovesciare o scombussolare"
+          ],
+          "correct": 3,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale parte del corpo indica «La nginaglia»?",
+          "answers": [
+            "La spalla",
+            "Il polso",
+            "L’anca",
+            "Il gomito"
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale azione indica «Scarpisà»?",
+          "answers": [
+            "Inciampare",
+            "Calpestare",
+            "Arrampicarsi",
+            "Zoppicare"
+          ],
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale attrezzo è «La taròcciula»?",
+          "answers": [
+            "Una cazzuola",
+            "Una sega",
+            "Una carrucola",
+            "Una zappa"
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Nel lessico degli attrezzi da muratore, che cos’è «Lu chiummu»?",
+          "answers": [
+            "Il filo a piombo",
+            "Il secchio di metallo",
+            "La cazzuola",
+            "Il cavalletto"
+          ],
+          "correct": 0,
+          "difficulty": 2
         },
         {
           "question": "Qual è il plurale di «Lu piriddu», la pera?",
@@ -542,7 +924,85 @@
             "Li piriddi",
             "Li pirneddi"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale accessorio indica «La currìa»?",
+          "answers": [
+            "La cintura",
+            "Il cappello",
+            "La sciarpa",
+            "Il calzino"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale frutto è «La Pirnedda»?",
+          "answers": [
+            "La prugna",
+            "La ciliegia",
+            "La mela",
+            "L’albicocca"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale parte del corpo indica «Lu Unucchiu»?",
+          "answers": [
+            "Il ginocchio",
+            "Il gomito",
+            "Il polso",
+            "La caviglia"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Che cosa indica «Lu Tuozzu»?",
+          "answers": [
+            "Un pezzo di pane",
+            "Un sacco di grano",
+            "Un piatto di fagioli",
+            "Un pezzo di formaggio"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale recipiente è «La Ciarla»?",
+          "answers": [
+            "L’anfora",
+            "La padella",
+            "Il cestino",
+            "Il bicchiere"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "A che cosa serviva «Lu vetti»?",
+          "answers": [
+            "A setacciare la farina",
+            "A misurare il grano",
+            "A macinare il grano",
+            "A battere il grano"
+          ],
+          "correct": 3,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale pianta si chiama «milica»?",
+          "answers": [
+            "L’orzo",
+            "L’avena",
+            "Il miglio",
+            "Il sorgo"
+          ],
+          "correct": 3,
+          "difficulty": 3
         },
         {
           "question": "Come si traduce «A la šquagliata di la nivi si vidi la pidata»?",
@@ -552,7 +1012,8 @@
             "Quando la neve è alta si segue il vento.",
             "Quando il sentiero gela si torna a casa."
           ],
-          "correct": 0
+          "correct": 0,
+          "difficulty": 3
         },
         {
           "question": "Che cosa suggerisce il proverbio «Lu sazio nun cridi a lu dighinu»?",
@@ -562,7 +1023,85 @@
             "È meglio conservare qualcosa da mangiare per il giorno dopo.",
             "Durante i pasti è meglio ascoltare che parlare."
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "Nel lessico degli attrezzi da muratore, che cos’è «L’ànnitu»?",
+          "answers": [
+            "L’impalcatura",
+            "La cazzuola",
+            "Il filo a piombo",
+            "Il secchio"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "In cantiere, che cosa indica «La jàttula»?",
+          "answers": [
+            "Un listello per soffitti",
+            "Un cuneo da spacco",
+            "Una scala a pioli",
+            "Una corda per carrucole"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "A che cosa serviva «Lu Casciuni»?",
+          "answers": [
+            "A riporre il grano",
+            "A stendere la farina",
+            "A conservare l’olio",
+            "A portare l’acqua"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "In quale rapporto stanno «Lu Stuppieddu» e «Lu Tummulu» nel glossario di Lu Turracchianu?",
+          "answers": [
+            "Uno stoppello è un ottavo di tomolo",
+            "Uno stoppello è un quarto di tomolo",
+            "Uno stoppello è un terzo di tomolo",
+            "Uno stoppello è mezzo tomolo"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Come si dice «le dita» partendo dal singolare «L’Iritu»?",
+          "answers": [
+            "L’irita",
+            "L’uricchi",
+            "L’uassi",
+            "Li unucchi"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Che quantità descrive «La Iummedda»?",
+          "answers": [
+            "Una manciata presa con due mani",
+            "Un pugno di una sola mano",
+            "Un cesto colmo fino al bordo",
+            "Un piccolo secchio di grano"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Nel contesto della cucina, quale forma ha «Lu Croccu» secondo il glossario?",
+          "answers": [
+            "È un arnese a due punte",
+            "È un recipiente con coperchio",
+            "È un coltello a lama tonda",
+            "È un setaccio di rame"
+          ],
+          "correct": 0,
+          "difficulty": 3
         }
       ]
     },
@@ -577,17 +1116,8 @@
             "Votata",
             "Rigida"
           ],
-          "correct": 3
-        },
-        {
-          "question": "Secondo l'Articolo 138 della Costituzione, se una legge di revisione costituzionale viene approvata da entrambe le Camere con una maggioranza di due terzi dei componenti:",
-          "answers": [
-            "Deve essere obbligatoriamente sottoposta a referendum popolare.",
-            "Non può mai essere promulgata.",
-            "Non si fa luogo a referendum popolare.",
-            "Entra in vigore dopo un anno dalla pubblicazione."
-          ],
-          "correct": 2
+          "correct": 3,
+          "difficulty": 1
         },
         {
           "question": "Quale fra questi era un elemento che caratterizzava lo Statuto Albertino e ne permise lo 'stravolgimento' durante la dittatura fascista?",
@@ -597,7 +1127,8 @@
             "La flessibilità, che ne permetteva la modifica con legge ordinaria.",
             "Il riconoscimento dei diritti inviolabili dell'uomo."
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "Come viene definita la democrazia esercitata dal popolo attraverso il referendum, la petizione e l'iniziativa legislativa popolare?",
@@ -607,47 +1138,19 @@
             "Democrazia diretta",
             "Democrazia censitaria"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
-          "question": "Secondo l'Articolo 71 della Costituzione, in che modo il popolo può esercitare l’iniziativa delle leggi (iniziativa legislativa popolare)?",
+          "question": "In quale data le donne parteciparono al referendum tra monarchia e repubblica e alle elezioni per la Costituente?",
           "answers": [
-            "Mediante la richiesta di almeno cinque Consigli regionali.",
-            "Con la petizione al Parlamento firmata da almeno 500.000 elettori.",
-            "Mediante la proposta di un progetto redatto in articoli, da parte di almeno cinquantamila elettori.",
-            "Per approvazione di una mozione da parte di un quinto dei componenti di una Camera."
-          ],
-          "correct": 2
-        },
-        {
-          "question": "Quale data è considerata fondamentale, in quanto segnò la prima volta in cui le donne poterono esercitare il diritto di votare e di essere elette, oltre a scegliere tra Monarchia e Repubblica?",
-          "answers": [
-            "25 aprile 1945 (Festa della Liberazione)",
-            "1° gennaio 1948 (Entrata in vigore della Costituzione)",
             "2 giugno 1946",
-            "28 ottobre 1922 (Marcia su Roma)"
+            "25 aprile 1945",
+            "1º gennaio 1948",
+            "17 marzo 1861"
           ],
-          "correct": 2
-        },
-        {
-          "question": "Qual era la condizione giuridica ed economica delle donne ai tempi del primo voto (1946)?",
-          "answers": [
-            "Godevano già di uguaglianza giuridica e parità salariale con gli uomini.",
-            "Erano esonerate dal voto perché considerate principalmente casalinghe.",
-            "Erano sottoposte alla potestà maritale e ricevevano salari che erano la metà di quelli degli uomini.",
-            "Erano elette in numero pari a quello degli uomini nell'Assemblea Costituente."
-          ],
-          "correct": 2
-        },
-        {
-          "question": "Quante donne furono elette (su 556 deputati totali) per far parte dell’Assemblea Costituente che redasse la Costituzione del 1948?",
-          "answers": [
-            "15",
-            "46",
-            "75",
-            "21"
-          ],
-          "correct": 3
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Quale principio è sancito dall'Articolo 1, secondo comma, della Costituzione?",
@@ -657,7 +1160,8 @@
             "La sovranità appartiene al popolo, che la esercita nelle forme e nei limiti della Costituzione.",
             "L'Italia ripudia la guerra."
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "L'Articolo 2 stabilisce che la Repubblica riconosce i 'diritti inviolabili dell'uomo'. Cosa significa il termine 'riconosce' in questo contesto?",
@@ -667,97 +1171,8 @@
             "Che i diritti devono essere attuati solo nelle formazioni sociali.",
             "Che tali diritti non possono essere oggetto di revisione costituzionale."
           ],
-          "correct": 1
-        },
-        {
-          "question": "Qual è il compito specifico della Repubblica sancito dal secondo comma dell'Articolo 3 (uguaglianza sostanziale)?",
-          "answers": [
-            "Promuovere lo sviluppo della cultura e della ricerca scientifica.",
-            "Garantire la parità di retribuzione a tutti i cittadini, a prescindere dal lavoro svolto.",
-            "Rimuovere gli ostacoli di ordine economico e sociale che impediscono il pieno sviluppo della persona umana e l'effettiva partecipazione di tutti.",
-            "Assicurare l'equilibrio tra entrate e spese del proprio bilancio."
-          ],
-          "correct": 2
-        },
-        {
-          "question": "Secondo l'Articolo 4 della Costituzione, perché il lavoro è considerato uno strumento di realizzazione della persona e non solo un mezzo per avere un reddito?",
-          "answers": [
-            "Perché assicura l'autonomia finanziaria del Parlamento.",
-            "Perché permette l'espressione, la socialità e la crescita della persona, realizzando i valori di dignità e uguaglianza.",
-            "Perché lo Stato ha il dovere di pagare le tasse per tutti i cittadini.",
-            "Perché concorre solo al progresso materiale della società."
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Quali accordi regolano i rapporti tra lo Stato e la Chiesa cattolica, in base all'Articolo 7 della Costituzione?",
-          "answers": [
-            "Le Leggi di Intesa, che hanno rango ordinario.",
-            "I Patti Lateranensi, le cui modificazioni accettate da entrambe le parti non richiedono revisione costituzionale.",
-            "La legislazione concorrente.",
-            "Le norme del Diritto Internazionale generalmente riconosciute."
-          ],
-          "correct": 1
-        },
-        {
-          "question": "In base all'Articolo 8, le confessioni religiose diverse dalla cattolica hanno il diritto di organizzarsi, a quale condizione?",
-          "answers": [
-            "Che stipulino i Patti Lateranensi con lo Stato.",
-            "Che le loro Intese siano approvate a maggioranza qualificata in Parlamento.",
-            "Che i loro statuti interni non contrastino con l’ordinamento giuridico italiano.",
-            "Che prevedano la religione cattolica come obbligatoria nelle scuole private."
-          ],
-          "correct": 2
-        },
-        {
-          "question": "Quale elemento è stato aggiunto all'Articolo 9 della Costituzione nel 2022, rendendo esplicito l'impegno della Repubblica?",
-          "answers": [
-            "La tutela del patrimonio storico e artistico.",
-            "La promozione della ricerca scientifica e tecnica.",
-            "La tutela dell’ambiente, della biodiversità e degli ecosistemi, anche nell’interesse delle future generazioni.",
-            "Il diritto-dovere di pagare le tasse."
-          ],
-          "correct": 2
-        },
-        {
-          "question": "Qual è la garanzia che l'Articolo 10 offre allo straniero perseguitato nel suo Paese, secondo la Costituzione italiana?",
-          "answers": [
-            "Il diritto a richiedere la cittadinanza immediata.",
-            "Il diritto a un indennizzo immediato.",
-            "Il diritto d’asilo nel territorio della Repubblica.",
-            "La possibilità di estradizione per reati politici."
-          ],
-          "correct": 2
-        },
-        {
-          "question": "Qual è l'unico caso in cui, secondo il principio di pacifismo sancito dall'Articolo 11, l'Italia potrebbe ricorrere alla guerra?",
-          "answers": [
-            "Come mezzo di risoluzione delle controversie internazionali.",
-            "In caso di autodifesa, cioè se venisse attaccata da un altro Paese.",
-            "Come strumento di offesa alla libertà degli altri popoli.",
-            "Per ottenere la modifica dei trattati internazionali."
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Cosa si intende con l'espressione 'limitazioni di sovranità' prevista dall'Articolo 11?",
-          "answers": [
-            "Il trasferimento del potere legislativo al Presidente della Repubblica.",
-            "La riduzione del numero dei parlamentari per ragioni economiche.",
-            "L'adesione a organismi sovranazionali, come l'ONU o l'Unione Europea, per assicurare la pace e la giustizia.",
-            "La possibilità per il popolo di votare direttamente sulle leggi tributarie."
-          ],
-          "correct": 2
-        },
-        {
-          "question": "Quali sono state le tre principali culture politiche che, accomunate dall'antifascismo, si sono accordate per la stesura della Costituzione ('Compromissoria')?",
-          "answers": [
-            "Liberale, Monarchica, Nazionalista.",
-            "Cattolica, Socialista, Liberale.",
-            "Comunista, Fascista, Monarchica.",
-            "Repubblicana, Federalista, Monarchica."
-          ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Nello Statuto Albertino, la possibilità di voto era limitata ai soli cittadini maschi in base a quale criterio?",
@@ -767,33 +1182,300 @@
             "Al censo (ricchezza posseduta), istituendo un voto censitario.",
             "All'appartenenza alla classe operaia."
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale istituzione è formata dalla Camera dei deputati e dal Senato della Repubblica?",
+          "answers": [
+            "Il Parlamento",
+            "La Corte costituzionale",
+            "Il Governo",
+            "Il Consiglio superiore della magistratura"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Come si chiama lo scambio diretto di beni o servizi senza usare moneta?",
+          "answers": [
+            "Baratto",
+            "Prestito",
+            "Risparmio",
+            "Assicurazione"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Che cosa indica l’inflazione?",
+          "answers": [
+            "Un aumento generalizzato dei prezzi",
+            "Un aumento dei soli salari",
+            "Una diminuzione del numero dei consumatori",
+            "Una tassa sui depositi bancari"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Che cosa rappresenta il prezzo pagato da chi prende denaro in prestito?",
+          "answers": [
+            "L’interesse",
+            "Il dividendo",
+            "La cauzione",
+            "Il capitale sociale"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quante donne furono elette (su 556 deputati totali) per far parte dell’Assemblea Costituente che redasse la Costituzione del 1948?",
+          "answers": [
+            "15",
+            "46",
+            "75",
+            "21"
+          ],
+          "correct": 3,
+          "difficulty": 2
+        },
+        {
+          "question": "Qual è il compito specifico della Repubblica sancito dal secondo comma dell'Articolo 3 (uguaglianza sostanziale)?",
+          "answers": [
+            "Promuovere lo sviluppo della cultura e della ricerca scientifica.",
+            "Garantire la parità di retribuzione a tutti i cittadini, a prescindere dal lavoro svolto.",
+            "Rimuovere gli ostacoli di ordine economico e sociale che impediscono il pieno sviluppo della persona umana e l'effettiva partecipazione di tutti.",
+            "Assicurare l'equilibrio tra entrate e spese del proprio bilancio."
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Secondo l'Articolo 4 della Costituzione, perché il lavoro è considerato uno strumento di realizzazione della persona e non solo un mezzo per avere un reddito?",
+          "answers": [
+            "Perché assicura l'autonomia finanziaria del Parlamento.",
+            "Perché permette l'espressione, la socialità e la crescita della persona, realizzando i valori di dignità e uguaglianza.",
+            "Perché lo Stato ha il dovere di pagare le tasse per tutti i cittadini.",
+            "Perché concorre solo al progresso materiale della società."
+          ],
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale elemento è stato aggiunto all'Articolo 9 della Costituzione nel 2022, rendendo esplicito l'impegno della Repubblica?",
+          "answers": [
+            "La tutela del patrimonio storico e artistico.",
+            "La promozione della ricerca scientifica e tecnica.",
+            "La tutela dell’ambiente, della biodiversità e degli ecosistemi, anche nell’interesse delle future generazioni.",
+            "Il diritto-dovere di pagare le tasse."
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale tutela prevede l’articolo 10 per lo straniero cui sia impedito nel suo Paese l’effettivo esercizio delle libertà democratiche?",
+          "answers": [
+            "Il diritto d’asilo in Italia",
+            "L’elezione alla Camera",
+            "La cittadinanza automatica",
+            "La residenza in una città di sua scelta"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Cosa si intende con l'espressione 'limitazioni di sovranità' prevista dall'Articolo 11?",
+          "answers": [
+            "Il trasferimento del potere legislativo al Presidente della Repubblica.",
+            "La riduzione del numero dei parlamentari per ragioni economiche.",
+            "L'adesione a organismi sovranazionali, come l'ONU o l'Unione Europea, per assicurare la pace e la giustizia.",
+            "La possibilità per il popolo di votare direttamente sulle leggi tributarie."
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Quali sono state le tre principali culture politiche che, accomunate dall'antifascismo, si sono accordate per la stesura della Costituzione ('Compromissoria')?",
+          "answers": [
+            "Liberale, Monarchica, Nazionalista.",
+            "Cattolica, Socialista, Liberale.",
+            "Comunista, Fascista, Monarchica.",
+            "Repubblicana, Federalista, Monarchica."
+          ],
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale diritto tutela l’articolo 21 della Costituzione?",
+          "answers": [
+            "La libertà di manifestare il proprio pensiero",
+            "La scelta della propria residenza all’estero",
+            "La facoltà di eleggere direttamente il Governo",
+            "L’accesso gratuito a ogni servizio pubblico"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Che cosa comporta un’imposta progressiva al crescere del reddito, in termini di aliquota media?",
+          "answers": [
+            "L’aliquota media cresce",
+            "L’aliquota media resta uguale",
+            "L’aliquota media diminuisce",
+            "L’aliquota media si azzera"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Se il prezzo nominale del pane sale del 10% e il reddito resta uguale, che cosa succede al pane acquistabile con lo stesso reddito?",
+          "answers": [
+            "Diminuisce",
+            "Aumenta",
+            "Resta uguale",
+            "Raddoppia"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "In che cosa consiste il costo-opportunità di una scelta?",
+          "answers": [
+            "Nel valore della migliore alternativa a cui si rinuncia",
+            "Nel costo di tutte le alternative sommate",
+            "Nel prezzo più basso trovato sul mercato",
+            "Nel guadagno già ottenuto prima di scegliere"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Secondo l'Articolo 138 della Costituzione, se una legge di revisione costituzionale viene approvata da entrambe le Camere con una maggioranza di due terzi dei componenti:",
+          "answers": [
+            "Deve essere obbligatoriamente sottoposta a referendum popolare.",
+            "Non può mai essere promulgata.",
+            "Non si fa luogo a referendum popolare.",
+            "Entra in vigore dopo un anno dalla pubblicazione."
+          ],
+          "correct": 2,
+          "difficulty": 3
+        },
+        {
+          "question": "Secondo l'Articolo 71 della Costituzione, in che modo il popolo può esercitare l’iniziativa delle leggi (iniziativa legislativa popolare)?",
+          "answers": [
+            "Mediante la richiesta di almeno cinque Consigli regionali.",
+            "Con la petizione al Parlamento firmata da almeno 500.000 elettori.",
+            "Mediante la proposta di un progetto redatto in articoli, da parte di almeno cinquantamila elettori.",
+            "Per approvazione di una mozione da parte di un quinto dei componenti di una Camera."
+          ],
+          "correct": 2,
+          "difficulty": 3
+        },
+        {
+          "question": "Quali accordi regolano i rapporti tra lo Stato e la Chiesa cattolica, in base all'Articolo 7 della Costituzione?",
+          "answers": [
+            "Le Leggi di Intesa, che hanno rango ordinario.",
+            "I Patti Lateranensi, le cui modificazioni accettate da entrambe le parti non richiedono revisione costituzionale.",
+            "La legislazione concorrente.",
+            "Le norme del Diritto Internazionale generalmente riconosciute."
+          ],
+          "correct": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "In base all'Articolo 8, le confessioni religiose diverse dalla cattolica hanno il diritto di organizzarsi, a quale condizione?",
+          "answers": [
+            "Che stipulino i Patti Lateranensi con lo Stato.",
+            "Che le loro Intese siano approvate a maggioranza qualificata in Parlamento.",
+            "Che i loro statuti interni non contrastino con l’ordinamento giuridico italiano.",
+            "Che prevedano la religione cattolica come obbligatoria nelle scuole private."
+          ],
+          "correct": 2,
+          "difficulty": 3
+        },
+        {
+          "question": "Quanti Consigli regionali possono chiedere un referendum abrogativo secondo l’articolo 75?",
+          "answers": [
+            "Cinque",
+            "Due",
+            "Tre",
+            "Dieci"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale di queste materie è esclusa dal referendum abrogativo dall’articolo 75?",
+          "answers": [
+            "Le leggi di bilancio",
+            "Le leggi sulla scuola",
+            "Le leggi sulla tutela del paesaggio",
+            "Le leggi sulla circolazione stradale"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Chi giudica sulla legittimità costituzionale delle leggi dello Stato?",
+          "answers": [
+            "La Corte costituzionale",
+            "Il Consiglio di Stato",
+            "La Corte dei conti",
+            "Il Consiglio dei ministri"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "In un mercato concorrenziale, se aumenta l’offerta e la domanda non cambia, quale esito ci si attende a parità delle altre condizioni?",
+          "answers": [
+            "Prezzo di equilibrio più basso e quantità scambiata maggiore",
+            "Prezzo di equilibrio più alto e quantità maggiore",
+            "Prezzo di equilibrio più basso e quantità minore",
+            "Prezzo invariato e quantità minore"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Qual è il saldo di bilancio pubblico prima di considerare gli interessi sul debito?",
+          "answers": [
+            "Il saldo primario",
+            "Il debito pubblico",
+            "La base monetaria",
+            "La bilancia commerciale"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Se il reddito nominale cresce del 2% e i prezzi del 5%, come cambia il potere d’acquisto?",
+          "answers": [
+            "Diminuisce",
+            "Aumenta esattamente del 3%",
+            "Resta invariato",
+            "Aumenta esattamente del 7%"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale condizione stabilisce l’articolo 32 per imporre un trattamento sanitario obbligatorio?",
+          "answers": [
+            "Deve esserci una disposizione di legge che rispetti la persona umana",
+            "È sufficiente una circolare amministrativa",
+            "Basta un semplice ordine del datore di lavoro",
+            "Serve un referendum per ogni singolo caso"
+          ],
+          "correct": 0,
+          "difficulty": 3
         }
       ]
     },
     {
       "name": "Scienze Umane 1",
       "questions": [
-        {
-          "question": "Quale delle seguenti azioni è indicata come un'attività che non aiuta la memorizzazione?",
-          "answers": [
-            "Ripetere ad alta voce",
-            "Studiare la sera",
-            "Distribuire lo studio",
-            "Pianificare il tempo"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "La memoria a breve termine ha una durata massima di circa:",
-          "answers": [
-            "1 minuto",
-            "10 secondi",
-            "1 ora",
-            "1 giorno"
-          ],
-          "correct": 1
-        },
         {
           "question": "Qual è un sinonimo di attenzione sostenuta?",
           "answers": [
@@ -802,7 +1484,8 @@
             "Attenzione divisa",
             "Attenzione esogena"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Cosa si intende per \"parole chiave\" in un testo?",
@@ -812,7 +1495,8 @@
             "Esempi nel testo",
             "Parole che si ripetono spesso"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Quale tipo di attenzione ci porta a selezionare le informazioni?",
@@ -822,7 +1506,8 @@
             "Selettiva",
             "Endogena"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "Qual è un metodo utile per studiare un testo?",
@@ -832,7 +1517,8 @@
             "Non prendere appunti",
             "Leggere una sola volta"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Cosa si intende per 'apprendimento distribuito'?",
@@ -842,17 +1528,8 @@
             "Studiare per ore senza pausa",
             "Non studiare affatto"
           ],
-          "correct": 1
-        },
-        {
-          "question": "Uno studente non riesce a ricordare le informazioni studiate, nonostante utilizzi sottolineature, ripetizione e schemi. Considerando le strategie di memoria e i tipi di memoria, quale delle seguenti è la causa più probabile?",
-          "answers": [
-            "**Strategie di studio inefficaci:** L'eccessiva ripetizione meccanica senza rielaborazione del materiale.",
-            "Un problema di **memoria a lungo termine** che impedisce la ritenzione delle informazioni.",
-            "Troppo tempo dedicato allo studio, causando un sovraccarico di informazioni.",
-            "Una **memoria sensoriale** carente che ostacola la codifica iniziale delle informazioni."
-          ],
-          "correct": 0
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Per migliorare l'attenzione, è utile:",
@@ -862,17 +1539,8 @@
             "Non fare pause",
             "Studiare in un ambiente caotico"
           ],
-          "correct": 1
-        },
-        {
-          "question": "Quale memoria è utile per operazioni mentali come scrivere o fare calcoli?",
-          "answers": [
-            "Sensoriale",
-            "Di lavoro",
-            "A lungo termine",
-            "Prospectiva"
-          ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "L'attenzione può essere paragonata a:",
@@ -882,17 +1550,8 @@
             "Un imbuto",
             "Una bussola"
           ],
-          "correct": 2
-        },
-        {
-          "question": "La memoria prospettica si riferisce a:",
-          "answers": [
-            "Ricordare eventi del passato",
-            "Ricordare informazioni apprese a scuola",
-            "Ricordare ciò che si deve fare in futuro",
-            "Ricordare sequenze di numeri"
-          ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "Per gestire il tempo di studio, è utile:",
@@ -902,7 +1561,63 @@
             "Pianificare il tempo",
             "Studiare senza pause"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Come si chiama il processo con cui una persona acquisisce nuove conoscenze o abilità attraverso l’esperienza?",
+          "answers": [
+            "Apprendimento",
+            "Percezione",
+            "Dimenticanza",
+            "Traspirazione"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Come si chiama il processo con cui una persona apprende norme e abitudini della comunità in cui vive?",
+          "answers": [
+            "Socializzazione",
+            "Isolamento",
+            "Assuefazione",
+            "Selezione naturale"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Come si chiama il processo che organizza e interpreta le informazioni ricevute dai sensi?",
+          "answers": [
+            "Percezione",
+            "Memorizzazione",
+            "Riproduzione",
+            "Condizionamento operante"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale memoria è utile per operazioni mentali come scrivere o fare calcoli?",
+          "answers": [
+            "Sensoriale",
+            "Di lavoro",
+            "A lungo termine",
+            "Prospectiva"
+          ],
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "La memoria prospettica si riferisce a:",
+          "answers": [
+            "Ricordare eventi del passato",
+            "Ricordare informazioni apprese a scuola",
+            "Ricordare ciò che si deve fare in futuro",
+            "Ricordare sequenze di numeri"
+          ],
+          "correct": 2,
+          "difficulty": 2
         },
         {
           "question": "Quale delle seguenti affermazioni descrive meglio il condizionamento operante?",
@@ -912,7 +1627,8 @@
             "Risposta automatica a uno stimolo neutro",
             "Comprensione improvvisa del problema"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 2
         },
         {
           "question": "Quale delle seguenti affermazioni descrive meglio l'apprendimento per insight?",
@@ -922,7 +1638,206 @@
             "Comprensione improvvisa della soluzione",
             "Rinforzo continuo"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Ricordare il giorno del proprio primo viaggio è un esempio di quale memoria?",
+          "answers": [
+            "Episodica",
+            "Procedurale",
+            "Semantica",
+            "Sensoriale"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Saper allacciarsi le scarpe è un esempio di quale memoria?",
+          "answers": [
+            "Procedurale",
+            "Prospettica",
+            "Episodica",
+            "Semantica"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Sapere che una settimana ha sette giorni riguarda soprattutto quale memoria?",
+          "answers": [
+            "Semantica",
+            "Episodica",
+            "Procedurale",
+            "Prospettica"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Come si chiama la capacità di notare che una strategia di studio non funziona e passare a un’altra?",
+          "answers": [
+            "Metacognizione",
+            "Percezione subliminale",
+            "Assuefazione",
+            "Generalizzazione dello stimolo"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale tecnica consiste nel raggruppare una sequenza lunga in unità più gestibili?",
+          "answers": [
+            "Chunking",
+            "Imitazione",
+            "Estinzione",
+            "Ripetizione distribuita"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale termine indica il calo di risposta a uno stimolo ripetuto e innocuo, come il rumore costante di un ventilatore?",
+          "answers": [
+            "Abituazione",
+            "Rinforzo",
+            "Condizionamento operante",
+            "Apprendimento per insight"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Qual è un esempio di apprendimento per osservazione?",
+          "answers": [
+            "Un bambino imita il modo in cui un adulto piega un foglio",
+            "Un alunno trova per caso una moneta",
+            "Una persona sussulta a uno schianto improvviso",
+            "Un neonato deglutisce durante la poppata"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Uno studente rilegge una pagina finché gli sembra familiare, ma fatica a ricordarla a libro chiuso. Quale strategia gli permette di verificare meglio che cosa ricorda?",
+          "answers": [
+            "Richiamare i concetti a libro chiuso e controllarli sul testo",
+            "Continuare a rileggere finché tutto sembra noto",
+            "Copiare le parole senza ripensare al loro significato",
+            "Sottolineare le righe già sottolineate"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quando un nuovo numero di telefono rende difficile ricordare quello vecchio, di quale interferenza si tratta?",
+          "answers": [
+            "Retroattiva",
+            "Proattiva",
+            "Sensoriale",
+            "Percettiva"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quando ripeti per errore una vecchia password invece di quella appena imparata, quale interferenza si manifesta?",
+          "answers": [
+            "Proattiva",
+            "Retroattiva",
+            "Sensoriale",
+            "Percettiva"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Se una cintura allacciata fa cessare un segnale fastidioso e il gesto diventa più frequente, di quale meccanismo si tratta?",
+          "answers": [
+            "Rinforzo negativo",
+            "Punizione negativa",
+            "Estinzione",
+            "Abituazione"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Una bambina impara a salutare perché ogni volta che lo fa riceve un sorriso e il comportamento aumenta. Quale processo è in gioco?",
+          "answers": [
+            "Rinforzo positivo",
+            "Rinforzo negativo",
+            "Punizione positiva",
+            "Condizionamento classico"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Nel condizionamento classico, che cosa accade di solito se lo stimolo condizionato è presentato ripetutamente da solo?",
+          "answers": [
+            "La risposta condizionata tende a indebolirsi",
+            "La risposta innata diventa più forte",
+            "Lo stimolo condizionato diventa innato",
+            "La risposta condizionata si estende a ogni stimolo"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Nel ricordare una lista subito dopo averla sentita, come si chiama il vantaggio degli ultimi elementi?",
+          "answers": [
+            "Effetto di recenza",
+            "Effetto di priorità",
+            "Interferenza proattiva",
+            "Generalizzazione"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Se due variabili crescono insieme in uno studio osservazionale, che cosa si può affermare dai soli dati?",
+          "answers": [
+            "Esiste un’associazione tra le variabili",
+            "La prima causa certamente la seconda",
+            "La seconda causa certamente la prima",
+            "È esclusa l’influenza di una terza variabile"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "In un esperimento sullo studio, il ricercatore assegna diverse durate di ripasso e poi misura i risultati al test. Qual è la variabile indipendente?",
+          "answers": [
+            "La durata del ripasso",
+            "Il punteggio al test",
+            "La media dei punteggi",
+            "Il risultato del singolo alunno"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale scelta riduce il rischio che i gruppi di un esperimento differiscano già prima dell’intervento?",
+          "answers": [
+            "Assegnare casualmente i partecipanti ai gruppi",
+            "Far scegliere a ciascuno il proprio gruppo",
+            "Raggruppare gli alunni in base al risultato atteso",
+            "Osservare soltanto il gruppo che ottiene il risultato migliore"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Un bambino vede un nuovo cane e lo riconosce usando la categoria di cane che possiede già. Come chiama Piaget questo processo?",
+          "answers": [
+            "Assimilazione",
+            "Accomodamento",
+            "Decentramento",
+            "Reversibilità"
+          ],
+          "correct": 0,
+          "difficulty": 3
         }
       ]
     },
@@ -937,17 +1852,8 @@
             "Parigi",
             "Berlino"
           ],
-          "correct": 2
-        },
-        {
-          "question": "Chi ha dipinto \"La Gioconda\"?",
-          "answers": [
-            "Leonardo da Vinci",
-            "Michelangelo",
-            "Raffaello",
-            "Caravaggio"
-          ],
-          "correct": 0
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "Quale pianeta è noto come \"pianeta rosso\"?",
@@ -957,57 +1863,19 @@
             "Giove",
             "Saturno"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
-          "question": "In che continente scorre il fiume Nilo?",
+          "question": "Qual è la formula chimica dell’acqua?",
           "answers": [
-            "Asia",
-            "Africa",
-            "Europa",
-            "America"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Qual è il simbolo chimico dell'acqua?",
-          "answers": [
-            "H2O",
-            "CO2",
-            "O2",
+            "H₂O",
+            "CO₂",
+            "O₂",
             "NaCl"
           ],
-          "correct": 0
-        },
-        {
-          "question": "Quanti giorni ha un anno bisestile?",
-          "answers": [
-            "364",
-            "365",
-            "366",
-            "367"
-          ],
-          "correct": 2
-        },
-        {
-          "question": "Qual è l'animale terrestre più veloce?",
-          "answers": [
-            "Ghepardo",
-            "Leopardo",
-            "Cavallo",
-            "Leone"
-          ],
-          "correct": 0
-        },
-        {
-          "question": "Chi ha scritto \"Il piccolo principe\"?",
-          "answers": [
-            "Jules Verne",
-            "Antoine de Saint-Exupéry",
-            "Victor Hugo",
-            "Charles Dickens"
-          ],
-          "correct": 1
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Qual è la moneta ufficiale utilizzata in Italia?",
@@ -1017,17 +1885,327 @@
             "Dollaro",
             "Sterlina"
           ],
-          "correct": 0
+          "correct": 0,
+          "difficulty": 1
         },
         {
-          "question": "In quale mare si affaccia l'Italia?",
+          "question": "In quale grande bacino marino si trovano l’Adriatico e il Tirreno, che bagnano l’Italia?",
           "answers": [
-            "Mar Nero",
-            "Mar Baltico",
             "Mar Mediterraneo",
-            "Oceano Atlantico"
+            "Mar Baltico",
+            "Mar Nero",
+            "Mar del Nord"
           ],
-          "correct": 2
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quanti minuti ci sono in un’ora e mezza?",
+          "answers": [
+            "90",
+            "60",
+            "75",
+            "120"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "In quale città italiana si trova la celebre torre pendente di piazza dei Miracoli?",
+          "answers": [
+            "Pisa",
+            "Siena",
+            "Lucca",
+            "Arezzo"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale strumento musicale ha normalmente tasti bianchi e neri e tre pedali nei modelli a coda?",
+          "answers": [
+            "Pianoforte",
+            "Arpa",
+            "Violino",
+            "Clarinetto"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quante zampe ha un ragno adulto?",
+          "answers": [
+            "Otto",
+            "Sei",
+            "Quattro",
+            "Dieci"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale organo pompa il sangue nel corpo umano?",
+          "answers": [
+            "Cuore",
+            "Fegato",
+            "Polmone",
+            "Stomaco"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale oceano separa l’Europa dall’America settentrionale?",
+          "answers": [
+            "Atlantico",
+            "Pacifico",
+            "Indiano",
+            "Antartico"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Chi ha dipinto \"La Gioconda\"?",
+          "answers": [
+            "Leonardo da Vinci",
+            "Michelangelo",
+            "Raffaello",
+            "Caravaggio"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "In che continente scorre il fiume Nilo?",
+          "answers": [
+            "Asia",
+            "Africa",
+            "Europa",
+            "America"
+          ],
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Quanti giorni ha un anno bisestile?",
+          "answers": [
+            "364",
+            "365",
+            "366",
+            "367"
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Qual è l'animale terrestre più veloce?",
+          "answers": [
+            "Ghepardo",
+            "Leopardo",
+            "Cavallo",
+            "Leone"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "In quale regione italiana si trova l’Etna?",
+          "answers": [
+            "Sicilia",
+            "Sardegna",
+            "Calabria",
+            "Campania"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale numero romano rappresenta 50?",
+          "answers": [
+            "L",
+            "X",
+            "C",
+            "D"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Come si chiama il passaggio da vapore acqueo ad acqua liquida?",
+          "answers": [
+            "Condensazione",
+            "Evaporazione",
+            "Fusione",
+            "Solidificazione"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale metallo ha il simbolo chimico Ag?",
+          "answers": [
+            "Argento",
+            "Oro",
+            "Alluminio",
+            "Rame"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Come si chiama il percorso compiuto dalla Terra intorno al Sole?",
+          "answers": [
+            "Orbita",
+            "Asse",
+            "Equatore",
+            "Meridiano"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale catena montuosa segna gran parte del confine tra Spagna e Francia?",
+          "answers": [
+            "Pirenei",
+            "Alpi",
+            "Carpazi",
+            "Appennini"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Come si chiama la divisione di un’opera teatrale che comprende più scene?",
+          "answers": [
+            "Atto",
+            "Verso",
+            "Prologo",
+            "Strofa"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Chi ha scritto \"Il piccolo principe\"?",
+          "answers": [
+            "Jules Verne",
+            "Antoine de Saint-Exupéry",
+            "Victor Hugo",
+            "Charles Dickens"
+          ],
+          "correct": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "Qual è la capitale del Portogallo?",
+          "answers": [
+            "Lisbona",
+            "Porto",
+            "Coimbra",
+            "Faro"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale fiume attraversa Firenze?",
+          "answers": [
+            "Arno",
+            "Tevere",
+            "Brenta",
+            "Adige"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale artista ha dipinto la Notte stellata del 1889 conservata al MoMA di New York?",
+          "answers": [
+            "Vincent van Gogh",
+            "Claude Monet",
+            "Paul Cézanne",
+            "Henri Matisse"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Se il prezzo di 40 euro scende del 25%, quanto si paga?",
+          "answers": [
+            "30 euro",
+            "25 euro",
+            "32 euro",
+            "35 euro"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Come si chiama la prima parte dell’intestino tenue?",
+          "answers": [
+            "Duodeno",
+            "Colon",
+            "Esofago",
+            "Retto"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale frazione corrisponde al numero decimale 0,75?",
+          "answers": [
+            "Tre quarti",
+            "Due terzi",
+            "Quattro quinti",
+            "Un quarto"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "In quale continente si trova il lago Titicaca?",
+          "answers": [
+            "America meridionale",
+            "Asia",
+            "Africa",
+            "Oceania"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale pianeta completa un giro intorno al Sole nel minor tempo?",
+          "answers": [
+            "Mercurio",
+            "Venere",
+            "Terra",
+            "Marte"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale antico popolo fondò Cartagine secondo la tradizione storica?",
+          "answers": [
+            "Fenici",
+            "Etruschi",
+            "Persiani",
+            "Micenei"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale unità si usa per esprimere la frequenza di un’onda?",
+          "answers": [
+            "Hertz",
+            "Volt",
+            "Watt",
+            "Joule"
+          ],
+          "correct": 0,
+          "difficulty": 3
         }
       ]
     },
@@ -1042,17 +2220,8 @@
             "Yuri Gagarin",
             "Michael Collins"
           ],
-          "correct": 0
-        },
-        {
-          "question": "Quale città è attraversata dal fiume Danubio?",
-          "answers": [
-            "Parigi",
-            "Vienna",
-            "Londra",
-            "Madrid"
-          ],
-          "correct": 1
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Chi ha scritto \"I Promessi Sposi\"?",
@@ -1062,7 +2231,8 @@
             "Italo Calvino",
             "Giovanni Verga"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "In quale anno cadde il Muro di Berlino?",
@@ -1072,57 +2242,8 @@
             "1989",
             "1995"
           ],
-          "correct": 2
-        },
-        {
-          "question": "Qual è il gas più abbondante nell'atmosfera terrestre?",
-          "answers": [
-            "Ossigeno",
-            "Azoto",
-            "Argon",
-            "Anidride carbonica"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Quale scienziato ha formulato la teoria della relatività?",
-          "answers": [
-            "Isaac Newton",
-            "Albert Einstein",
-            "Galileo Galilei",
-            "Niels Bohr"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "In quale Paese si trova Machu Picchu?",
-          "answers": [
-            "Perù",
-            "Messico",
-            "Cile",
-            "Guatemala"
-          ],
-          "correct": 0
-        },
-        {
-          "question": "Quale compositore è autore della \"Nona Sinfonia\"?",
-          "answers": [
-            "Wolfgang Amadeus Mozart",
-            "Ludwig van Beethoven",
-            "Johann Sebastian Bach",
-            "Frédéric Chopin"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Chi ha affrescato la volta della Cappella Sistina in Vaticano?",
-          "answers": [
-            "Leonardo da Vinci",
-            "Raffaello Sanzio",
-            "Caravaggio",
-            "Michelangelo Buonarroti"
-          ],
-          "correct": 3
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "Qual è la lingua ufficiale del Brasile?",
@@ -1132,33 +2253,333 @@
             "Francese",
             "Inglese"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale autore scrisse la Divina Commedia?",
+          "answers": [
+            "Dante Alighieri",
+            "Giovanni Boccaccio",
+            "Ludovico Ariosto",
+            "Torquato Tasso"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale stato europeo ha Dublino come capitale?",
+          "answers": [
+            "Irlanda",
+            "Islanda",
+            "Norvegia",
+            "Danimarca"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale organo del corpo filtra il sangue e produce l’urina?",
+          "answers": [
+            "Il rene",
+            "Il pancreas",
+            "La milza",
+            "Il cuore"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale pianeta è particolarmente noto per il suo sistema di anelli ben visibile al telescopio?",
+          "answers": [
+            "Saturno",
+            "Marte",
+            "Venere",
+            "Mercurio"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale mare separa in gran parte la penisola italiana da quella balcanica?",
+          "answers": [
+            "Adriatico",
+            "Tirreno",
+            "Ligure",
+            "Mar di Sardegna"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale scrittore creò il personaggio di Don Chisciotte?",
+          "answers": [
+            "Miguel de Cervantes",
+            "Federico García Lorca",
+            "Lope de Vega",
+            "Pablo Neruda"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quanti semitoni contiene un’ottava nella divisione temperata più usata nella musica occidentale?",
+          "answers": [
+            "Dodici",
+            "Otto",
+            "Dieci",
+            "Sedici"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale capitale dell’Austria è attraversata dal Danubio?",
+          "answers": [
+            "Vienna",
+            "Salisburgo",
+            "Graz",
+            "Innsbruck"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Qual è il gas più abbondante nell'atmosfera terrestre?",
+          "answers": [
+            "Ossigeno",
+            "Azoto",
+            "Argon",
+            "Anidride carbonica"
+          ],
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale scienziato ha formulato la teoria della relatività?",
+          "answers": [
+            "Isaac Newton",
+            "Albert Einstein",
+            "Galileo Galilei",
+            "Niels Bohr"
+          ],
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "In quale Paese si trova Machu Picchu?",
+          "answers": [
+            "Perù",
+            "Messico",
+            "Cile",
+            "Guatemala"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Chi ha affrescato la volta della Cappella Sistina in Vaticano?",
+          "answers": [
+            "Leonardo da Vinci",
+            "Raffaello Sanzio",
+            "Caravaggio",
+            "Michelangelo Buonarroti"
+          ],
+          "correct": 3,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale elemento chimico ha simbolo K?",
+          "answers": [
+            "Potassio",
+            "Kripton",
+            "Calcio",
+            "Sodio"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale civiltà usava un sistema di annotazione a corde annodate chiamato quipu?",
+          "answers": [
+            "Inca",
+            "Azteca",
+            "Maya",
+            "Olmeca"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale processo permette a una pianta di disperdere acqua sotto forma di vapore dalle foglie?",
+          "answers": [
+            "Traspirazione",
+            "Germinazione",
+            "Impollinazione",
+            "Fermentazione"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale filosofo fu il maestro di Alessandro Magno?",
+          "answers": [
+            "Aristotele",
+            "Socrate",
+            "Epicuro",
+            "Zenone di Cizio"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale architetto progettò e diresse la costruzione della cupola di Santa Maria del Fiore a Firenze?",
+          "answers": [
+            "Filippo Brunelleschi",
+            "Leon Battista Alberti",
+            "Andrea Palladio",
+            "Donato Bramante"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale strumento registra le vibrazioni del terreno durante un terremoto?",
+          "answers": [
+            "Sismografo",
+            "Barometro",
+            "Anemometro",
+            "Igrometro"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale compositore ha incluso l’Inno alla gioia nella sua Nona Sinfonia?",
+          "answers": [
+            "Ludwig van Beethoven",
+            "Wolfgang Amadeus Mozart",
+            "Johannes Brahms",
+            "Franz Schubert"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale imperatore romano inaugurò il Colosseo nell’80 d.C.?",
+          "answers": [
+            "Tito",
+            "Vespasiano",
+            "Traiano",
+            "Adriano"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale unità del Sistema internazionale misura la resistenza elettrica?",
+          "answers": [
+            "Ohm",
+            "Tesla",
+            "Weber",
+            "Henry"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale opera musicale di Mussorgskij ritrae una visita a una mostra e fu poi orchestrata da Ravel?",
+          "answers": [
+            "Quadri di un’esposizione",
+            "Una notte sul Monte Calvo",
+            "Boris Godunov",
+            "Il principe Igor"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale città africana fu fondata da Alessandro Magno nel 331 a.C.?",
+          "answers": [
+            "Alessandria d’Egitto",
+            "Cartagine",
+            "Cirene",
+            "Menfi"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "In quale opera Pirandello mette in scena personaggi che chiedono a una compagnia teatrale di rappresentare la loro storia?",
+          "answers": [
+            "Sei personaggi in cerca d’autore",
+            "Enrico IV",
+            "Il berretto a sonagli",
+            "Così è, se vi pare"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Qual è il nome della corrente oceanica calda che ha origine nel Golfo del Messico?",
+          "answers": [
+            "Corrente del Golfo",
+            "Corrente del Labrador",
+            "Corrente delle Canarie",
+            "Corrente di Humboldt"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale dipinto di Picasso commemora il bombardamento di una città basca nel 1937?",
+          "answers": [
+            "Guernica",
+            "Les Demoiselles d’Avignon",
+            "Le tre musiciste",
+            "La vita"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale divisione cellulare produce l’assetto cromosomico aploide a partire da una cellula diploide?",
+          "answers": [
+            "Meiosi",
+            "Mitosi",
+            "Scissione binaria",
+            "Geminazione"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale pace del 1648 concluse la guerra dei Trent’anni?",
+          "answers": [
+            "Pace di Vestfalia",
+            "Pace di Utrecht",
+            "Pace di Augusta",
+            "Pace di Lodi"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale satellite di Saturno ha un’atmosfera densa composta principalmente da azoto?",
+          "answers": [
+            "Titano",
+            "Encelado",
+            "Mimas",
+            "Giapeto"
+          ],
+          "correct": 0,
+          "difficulty": 3
         }
       ]
     },
     {
       "name": "Cultura Generale - Difficile",
       "questions": [
-        {
-          "question": "Quale fisico formulò il principio di indeterminazione?",
-          "answers": [
-            "Werner Heisenberg",
-            "Max Planck",
-            "Erwin Schrödinger",
-            "Paul Dirac"
-          ],
-          "correct": 0
-        },
-        {
-          "question": "In quale anno venne firmato il Trattato di Maastricht che istituì l'Unione Europea?",
-          "answers": [
-            "1984",
-            "1992",
-            "1999",
-            "2004"
-          ],
-          "correct": 1
-        },
         {
           "question": "Chi è l'autore de \"Il nome della rosa\"?",
           "answers": [
@@ -1167,7 +2588,8 @@
             "Umberto Eco",
             "Dino Buzzati"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "Quale elemento chimico ha numero atomico 79?",
@@ -1177,27 +2599,8 @@
             "Platino",
             "Oro"
           ],
-          "correct": 3
-        },
-        {
-          "question": "In quale città si trova il Palazzo d'Inverno, teatro della Rivoluzione d'Ottobre del 1917?",
-          "answers": [
-            "Mosca",
-            "San Pietroburgo",
-            "Kiev",
-            "Minsk"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Chi scoprì i raggi X nel 1895?",
-          "answers": [
-            "Henri Becquerel",
-            "Wilhelm Conrad Röntgen",
-            "Marie Curie",
-            "Ernest Rutherford"
-          ],
-          "correct": 1
+          "correct": 3,
+          "difficulty": 1
         },
         {
           "question": "Chi compose l'opera \"La Traviata\"?",
@@ -1207,7 +2610,107 @@
             "Gaetano Donizetti",
             "Vincenzo Bellini"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale chimico pubblicò nel 1869 una tavola periodica prevedendo le proprietà di elementi ancora sconosciuti?",
+          "answers": [
+            "Dmitrij Mendeleev",
+            "Antoine Lavoisier",
+            "John Dalton",
+            "Jöns Jacob Berzelius"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale filosofo è l’autore della Critica della ragion pura?",
+          "answers": [
+            "Immanuel Kant",
+            "Georg Hegel",
+            "David Hume",
+            "Friedrich Nietzsche"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale città fu sommersa insieme a Pompei dall’eruzione del Vesuvio del 79 d.C.?",
+          "answers": [
+            "Ercolano",
+            "Nola",
+            "Benevento",
+            "Cuma"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale stretta via d’acqua separa la Sicilia dalla Calabria?",
+          "answers": [
+            "Stretto di Messina",
+            "Canale di Sicilia",
+            "Canale d’Otranto",
+            "Bocche di Bonifacio"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale compositore ha scritto le Variazioni Goldberg?",
+          "answers": [
+            "Johann Sebastian Bach",
+            "Georg Friedrich Händel",
+            "Joseph Haydn",
+            "Franz Liszt"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale pittore è l’autore del quadro La persistenza della memoria, noto per gli orologi molli?",
+          "answers": [
+            "Salvador Dalí",
+            "René Magritte",
+            "Joan Miró",
+            "Max Ernst"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale letterata italiana scrisse il romanzo Canne al vento?",
+          "answers": [
+            "Grazia Deledda",
+            "Elsa Morante",
+            "Natalia Ginzburg",
+            "Matilde Serao"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "In quale anno l’India ottenne l’indipendenza dal Regno Unito?",
+          "answers": [
+            "1947",
+            "1935",
+            "1950",
+            "1962"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "In quale città si trova il Palazzo d'Inverno, teatro della Rivoluzione d'Ottobre del 1917?",
+          "answers": [
+            "Mosca",
+            "San Pietroburgo",
+            "Kiev",
+            "Minsk"
+          ],
+          "correct": 1,
+          "difficulty": 2
         },
         {
           "question": "Quale antica civiltà costruì la città di Petra, oggi in Giordania?",
@@ -1217,7 +2720,8 @@
             "Nabatei",
             "Assiri"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 2
         },
         {
           "question": "Quale matematico medievale rese celebre la sequenza che porta il suo nome studiando la crescita di una popolazione di conigli?",
@@ -1227,7 +2731,8 @@
             "Fibonacci",
             "Eulero"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 2
         },
         {
           "question": "Qual è il più grande satellite naturale del Sistema Solare?",
@@ -1237,7 +2742,206 @@
             "Europa",
             "Callisto"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale fisico coniò il termine entropia nel contesto della termodinamica?",
+          "answers": [
+            "Rudolf Clausius",
+            "James Clerk Maxwell",
+            "Ludwig Boltzmann",
+            "Sadi Carnot"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale architetto progettò la casa sulla cascata, nota come Fallingwater?",
+          "answers": [
+            "Frank Lloyd Wright",
+            "Walter Gropius",
+            "Le Corbusier",
+            "Ludwig Mies van der Rohe"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale autore immaginò la biblioteca di Babele nel racconto omonimo?",
+          "answers": [
+            "Jorge Luis Borges",
+            "Gabriel García Márquez",
+            "Julio Cortázar",
+            "Mario Vargas Llosa"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Chi guidò la prima circumnavigazione terrestre dopo la morte di Magellano?",
+          "answers": [
+            "Juan Sebastián Elcano",
+            "Vasco da Gama",
+            "Francis Drake",
+            "Bartolomeo Diaz"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale matematico è associato al metodo dei minimi quadrati presentato nella Théorie du mouvement des corps célestes del 1809?",
+          "answers": [
+            "Carl Friedrich Gauss",
+            "Leonhard Euler",
+            "Joseph Fourier",
+            "Bernhard Riemann"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale compositore scrisse il balletto La sagra della primavera?",
+          "answers": [
+            "Igor Stravinskij",
+            "Sergej Prokof’ev",
+            "Dmitrij Šostakovič",
+            "Nikolaj Rimskij-Korsakov"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale neurologo descrisse nel 1861 un’area cerebrale legata alla produzione del linguaggio?",
+          "answers": [
+            "Paul Broca",
+            "Carl Wernicke",
+            "Santiago Ramón y Cajal",
+            "Alois Alzheimer"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale fisico formulò il principio di indeterminazione?",
+          "answers": [
+            "Werner Heisenberg",
+            "Max Planck",
+            "Erwin Schrödinger",
+            "Paul Dirac"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "In quale anno venne firmato il Trattato di Maastricht che istituì l'Unione Europea?",
+          "answers": [
+            "1984",
+            "1992",
+            "1999",
+            "2004"
+          ],
+          "correct": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "Chi scoprì i raggi X nel 1895?",
+          "answers": [
+            "Henri Becquerel",
+            "Wilhelm Conrad Röntgen",
+            "Marie Curie",
+            "Ernest Rutherford"
+          ],
+          "correct": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale corrente oceanica fredda scorre lungo le coste occidentali del Sud America?",
+          "answers": [
+            "Corrente di Humboldt",
+            "Corrente di Kuroshio",
+            "Corrente delle Agulhas",
+            "Corrente del Brasile"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale fenomeno quantistico spiega il passaggio di una particella attraverso una barriera oltre il limite consentito dalla meccanica classica?",
+          "answers": [
+            "Effetto tunnel",
+            "Effetto Doppler",
+            "Effetto Hall",
+            "Effetto Joule"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale città greca fondò la colonia di Siracusa secondo il racconto di Tucidide?",
+          "answers": [
+            "Corinto",
+            "Atene",
+            "Sparta",
+            "Tebe"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale concilio dell’VIII secolo ristabilì la venerazione delle immagini sacre nel mondo bizantino?",
+          "answers": [
+            "Secondo concilio di Nicea",
+            "Concilio di Calcedonia",
+            "Primo concilio di Nicea",
+            "Concilio di Efeso"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Su quale satellite naturale si posò nel 2005 la sonda Huygens?",
+          "answers": [
+            "Titano",
+            "Europa",
+            "Io",
+            "Tritone"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale principio matematico rende impossibile pettinare una sfera con un campo tangente continuo non nullo ovunque?",
+          "answers": [
+            "Teorema della palla pelosa",
+            "Teorema di Pitagora",
+            "Teorema di Bayes",
+            "Ultimo teorema di Fermat"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale manoscritto miniato irlandese dei Vangeli è conservato al Trinity College di Dublino?",
+          "answers": [
+            "Libro di Kells",
+            "Evangeliario di Lindisfarne",
+            "Codice di Leningrado",
+            "Libro di Durrow"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale elemento fu identificato nello spettro solare prima di essere isolato sulla Terra?",
+          "answers": [
+            "Elio",
+            "Neon",
+            "Argon",
+            "Xeno"
+          ],
+          "correct": 0,
+          "difficulty": 3
         }
       ]
     },
@@ -1252,7 +2956,8 @@
             "13",
             "14"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Quale pianeta è chiamato \"Pianeta Blu\"?",
@@ -1262,7 +2967,8 @@
             "Giove",
             "Venere"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Quale stagione viene dopo la primavera?",
@@ -1272,17 +2978,8 @@
             "Inverno",
             "Primavera"
           ],
-          "correct": 0
-        },
-        {
-          "question": "Qual è il fiume più lungo d'Italia?",
-          "answers": [
-            "Arno",
-            "Po",
-            "Tevere",
-            "Adige"
-          ],
-          "correct": 1
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Quanti lati ha un triangolo?",
@@ -1292,7 +2989,8 @@
             "4",
             "5"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Quale animale fa le fusa quando è felice?",
@@ -1302,7 +3000,8 @@
             "Mucca",
             "Cavallo"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Quale strumento usi per tracciare una linea dritta sul quaderno?",
@@ -1312,7 +3011,8 @@
             "Goniometro",
             "Forbici"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "In quale continente si trova l'Italia?",
@@ -1322,17 +3022,8 @@
             "Africa",
             "America"
           ],
-          "correct": 1
-        },
-        {
-          "question": "Chi ha scritto la storia di Pinocchio?",
-          "answers": [
-            "Carlo Collodi",
-            "Gianni Rodari",
-            "Italo Calvino",
-            "Luigi Pirandello"
-          ],
-          "correct": 0
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Quale sport si gioca con un pallone arancione e un canestro?",
@@ -1342,7 +3033,8 @@
             "Pallavolo",
             "Rugby"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Quale di questi alimenti è una verdura?",
@@ -1352,7 +3044,8 @@
             "Biscotto",
             "Latte"
           ],
-          "correct": 0
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Cosa fai di solito per spegnere le candeline di una torta?",
@@ -1362,7 +3055,261 @@
             "Accendi altre candeline",
             "Le lasci bruciare"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Quanti centimetri ci sono in un metro?",
+          "answers": [
+            "100",
+            "10",
+            "50",
+            "1.000"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Qual è il fiume più lungo d'Italia?",
+          "answers": [
+            "Arno",
+            "Po",
+            "Tevere",
+            "Adige"
+          ],
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Chi ha scritto la storia di Pinocchio?",
+          "answers": [
+            "Carlo Collodi",
+            "Gianni Rodari",
+            "Italo Calvino",
+            "Luigi Pirandello"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quante zampe hanno di solito gli insetti adulti?",
+          "answers": [
+            "Sei",
+            "Quattro",
+            "Otto",
+            "Dieci"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale frazione indica una parte su quattro uguali?",
+          "answers": [
+            "Un quarto",
+            "Un mezzo",
+            "Un terzo",
+            "Un quinto"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale parola è un aggettivo nella frase «La bicicletta rossa corre»?",
+          "answers": [
+            "Rossa",
+            "Bicicletta",
+            "Corre",
+            "La"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quanti secondi ci sono in due minuti?",
+          "answers": [
+            "120",
+            "60",
+            "90",
+            "200"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale punto cardinale si trova dalla parte opposta rispetto all’est?",
+          "answers": [
+            "Ovest",
+            "Nord",
+            "Sud",
+            "Nord-est"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale di questi animali è un mammifero?",
+          "answers": [
+            "Delfino",
+            "Trota",
+            "Squalo",
+            "Polpo"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Che cosa succede all’ombra di un palo quando il Sole sale più in alto nel cielo?",
+          "answers": [
+            "Si accorcia",
+            "Si allunga sempre",
+            "Si fissa a nord",
+            "Diventa una seconda ombra"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Come si chiama il risultato di una moltiplicazione?",
+          "answers": [
+            "Prodotto",
+            "Somma",
+            "Quoziente",
+            "Differenza"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale materiale è normalmente attratto da una calamita?",
+          "answers": [
+            "Ferro",
+            "Legno",
+            "Vetro",
+            "Carta"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Se tre quaderni costano 2 euro ciascuno e paghi con 10 euro, quale resto ricevi?",
+          "answers": [
+            "4 euro",
+            "3 euro",
+            "5 euro",
+            "6 euro"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Un quadrato ha il lato lungo 7 centimetri. Quanto misura il suo perimetro?",
+          "answers": [
+            "28 centimetri",
+            "14 centimetri",
+            "21 centimetri",
+            "49 centimetri"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Qual è il soggetto nella frase «Sul ramo si posano tre passeri»?",
+          "answers": [
+            "Tre passeri",
+            "Sul ramo",
+            "Si posano",
+            "Il ramo"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Che cosa permette di vedere la Luna dalla Terra quando è illuminata?",
+          "answers": [
+            "La Luna riflette la luce del Sole",
+            "La Luna brucia come una stella",
+            "La Terra accende la Luna ogni notte",
+            "La Luna riflette solo la luce dei lampioni"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Perché compaiono goccioline sull’esterno di un bicchiere con acqua molto fredda?",
+          "answers": [
+            "Il vapore dell’aria si trasforma in gocce a contatto col vetro freddo",
+            "L’acqua liquida attraversa sempre il vetro",
+            "Il vetro si scioglie quando è freddo",
+            "L’acqua diventa ghiaccio prima di uscire"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale numero continua la sequenza 3, 6, 12, 24, se ogni numero è il doppio del precedente?",
+          "answers": [
+            "48",
+            "36",
+            "42",
+            "50"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Se oggi è martedì, che giorno sarà tra dieci giorni?",
+          "answers": [
+            "Venerdì",
+            "Giovedì",
+            "Sabato",
+            "Domenica"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Su una mappa, un centimetro rappresenta 2 chilometri. Quale distanza rappresentano quattro centimetri?",
+          "answers": [
+            "8 chilometri",
+            "2 chilometri",
+            "4 chilometri",
+            "6 chilometri"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale orario indica due ore e un quarto dopo le 14:30?",
+          "answers": [
+            "16:45",
+            "16:15",
+            "15:45",
+            "17:00"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale numero è divisibile sia per 2 sia per 5?",
+          "answers": [
+            "30",
+            "25",
+            "32",
+            "35"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quante facce di un cubo hanno un lato in comune con la faccia superiore?",
+          "answers": [
+            "Quattro",
+            "Due",
+            "Tre",
+            "Cinque"
+          ],
+          "correct": 0,
+          "difficulty": 3
         }
       ]
     },
@@ -1370,24 +3317,15 @@
       "name": "Domande per ragazzi di 17 anni",
       "questions": [
         {
-          "question": "In quale anno cadde il Muro di Berlino, segnando la fine simbolica della Guerra Fredda?",
+          "question": "Quale città tedesca fu divisa da un muro durante la Guerra fredda?",
           "answers": [
-            "1979",
-            "1989",
-            "1999",
-            "2001"
+            "Berlino",
+            "Amburgo",
+            "Monaco",
+            "Francoforte"
           ],
-          "correct": 1
-        },
-        {
-          "question": "Un'equazione di secondo grado con discriminante maggiore di zero ha:",
-          "answers": [
-            "Una sola soluzione reale doppia",
-            "Nessuna soluzione reale",
-            "Due soluzioni reali distinte",
-            "Infinità di soluzioni complesse"
-          ],
-          "correct": 2
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Chi è l'autore del romanzo \"La coscienza di Zeno\"?",
@@ -1397,37 +3335,8 @@
             "Giovanni Verga",
             "Gabriele D'Annunzio"
           ],
-          "correct": 0
-        },
-        {
-          "question": "Quale legge della fisica descrive il principio di inerzia?",
-          "answers": [
-            "Prima legge di Newton",
-            "Seconda legge di Keplero",
-            "Terza legge della termodinamica",
-            "Legge di Coulomb"
-          ],
-          "correct": 0
-        },
-        {
-          "question": "Che cosa significa la sigla IPCC riguardo al clima?",
-          "answers": [
-            "International Program for Climate Control",
-            "Intergovernmental Panel on Climate Change",
-            "Industrial Plan for Carbon Capture",
-            "Institutional Protocol for Climate Cooperation"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Che cosa descrive il Prodotto Interno Lordo (PIL) di un Paese?",
-          "answers": [
-            "La somma delle importazioni annuali",
-            "Il valore totale dei beni e servizi prodotti internamente in un anno",
-            "La ricchezza personale media dei cittadini",
-            "Il totale delle esportazioni al netto delle tasse"
-          ],
-          "correct": 1
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Quale molecola porta l'informazione genetica nelle cellule?",
@@ -1437,7 +3346,8 @@
             "DNA",
             "ATP"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "Chi è l'autore de \"Il Gattopardo\"?",
@@ -1447,7 +3357,8 @@
             "Elsa Morante",
             "Carlo Levi"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Quale rivoluzione ha introdotto in modo massiccio le fabbriche e le macchine a vapore nel XVIII secolo?",
@@ -1457,7 +3368,8 @@
             "Rivoluzione industriale",
             "Rivoluzione russa"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "In una democrazia rappresentativa i cittadini:",
@@ -1467,27 +3379,8 @@
             "Non hanno diritto di voto",
             "Elegono il capo dello Stato direttamente a sorteggio"
           ],
-          "correct": 1
-        },
-        {
-          "question": "Qual è il valore di log10(1)?",
-          "answers": [
-            "1",
-            "0",
-            "10",
-            "-1"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Quale corrente filosofica afferma che \"l'esistenza precede l'essenza\"?",
-          "answers": [
-            "Positivismo",
-            "Esistenzialismo",
-            "Stoicismo",
-            "Idealismo"
-          ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Qual è la capitale del Canada?",
@@ -1497,7 +3390,85 @@
             "Vancouver",
             "Ottawa"
           ],
-          "correct": 3
+          "correct": 3,
+          "difficulty": 1
+        },
+        {
+          "question": "Quante coordinate servono per individuare un punto sul piano cartesiano?",
+          "answers": [
+            "Due",
+            "Una",
+            "Tre",
+            "Quattro"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale opera fu scritta da Giovanni Verga?",
+          "answers": [
+            "I Malavoglia",
+            "I promessi sposi",
+            "Il fu Mattia Pascal",
+            "La coscienza di Zeno"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Come si chiama il passaggio diretto dallo stato solido allo stato aeriforme?",
+          "answers": [
+            "Sublimazione",
+            "Fusione",
+            "Condensazione",
+            "Liquefazione"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale organo produce l’insulina?",
+          "answers": [
+            "Il pancreas",
+            "La milza",
+            "Lo stomaco",
+            "Il polmone"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale legge della fisica descrive il principio di inerzia?",
+          "answers": [
+            "Prima legge di Newton",
+            "Seconda legge di Keplero",
+            "Terza legge della termodinamica",
+            "Legge di Coulomb"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Che cosa descrive il Prodotto Interno Lordo (PIL) di un Paese?",
+          "answers": [
+            "La somma delle importazioni annuali",
+            "Il valore totale dei beni e servizi prodotti internamente in un anno",
+            "La ricchezza personale media dei cittadini",
+            "Il totale delle esportazioni al netto delle tasse"
+          ],
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Qual è il valore di log10(1)?",
+          "answers": [
+            "1",
+            "0",
+            "10",
+            "-1"
+          ],
+          "correct": 1,
+          "difficulty": 2
         },
         {
           "question": "Che cosa misura il coefficiente di attrito?",
@@ -1507,27 +3478,19 @@
             "La pressione di un gas ideale",
             "La velocità di un moto circolare uniforme"
           ],
-          "correct": 0
+          "correct": 0,
+          "difficulty": 2
         },
         {
-          "question": "Qual è l'isotopo più abbondante del carbonio presente in natura?",
+          "question": "In quale città italiana furono firmati nel 1957 i trattati istitutivi della CEE e dell’Euratom?",
           "answers": [
-            "Carbonio-12",
-            "Carbonio-13",
-            "Carbonio-14",
-            "Carbonio-15"
+            "Roma",
+            "Milano",
+            "Torino",
+            "Firenze"
           ],
-          "correct": 0
-        },
-        {
-          "question": "Quale trattato istituì formalmente l'Unione Europea nel 1992?",
-          "answers": [
-            "Trattato di Parigi",
-            "Trattato di Roma",
-            "Trattato di Maastricht",
-            "Trattato di Lisbona"
-          ],
-          "correct": 2
+          "correct": 0,
+          "difficulty": 2
         },
         {
           "question": "Come viene chiamato lo schema di rime ABAB in poesia?",
@@ -1537,17 +3500,19 @@
             "Rima alternata",
             "Rima invertita"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 2
         },
         {
-          "question": "A quale corrente artistica è associato Caravaggio?",
+          "question": "Quale caratteristica è particolarmente riconoscibile nelle opere di Caravaggio?",
           "answers": [
-            "Neoclassicismo",
-            "Barocco",
-            "Impressionismo",
-            "Cubismo"
+            "Il contrasto marcato tra luce e ombra",
+            "La pittura composta di puntini regolari",
+            "La scomposizione in piani cubisti",
+            "La stesura a campiture prive di figure"
           ],
-          "correct": 1
+          "correct": 0,
+          "difficulty": 2
         },
         {
           "question": "Che cos'è l'effetto serra?",
@@ -1557,7 +3522,8 @@
             "Il riscaldamento dovuto ai gas che intrappolano il calore nell'atmosfera",
             "L'assorbimento totale di CO2 da parte degli oceani"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 2
         },
         {
           "question": "Qual è la velocità della luce nel vuoto approssimata a due cifre significative?",
@@ -1567,7 +3533,151 @@
             "3,0 × 10^8 m/s",
             "1,0 × 10^5 m/s"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Una temperatura passa da −3 °C a 8 °C. Di quanto è aumentata?",
+          "answers": [
+            "11 °C",
+            "5 °C",
+            "8 °C",
+            "13 °C"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Come si chiama il movimento letterario di Verga che rappresenta situazioni sociali e linguaggi vicini alla vita quotidiana?",
+          "answers": [
+            "Verismo",
+            "Ermetismo",
+            "Futurismo",
+            "Simbolismo"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Un'equazione di secondo grado con discriminante maggiore di zero ha:",
+          "answers": [
+            "Una sola soluzione reale doppia",
+            "Nessuna soluzione reale",
+            "Due soluzioni reali distinte",
+            "Infinità di soluzioni complesse"
+          ],
+          "correct": 2,
+          "difficulty": 3
+        },
+        {
+          "question": "Che cosa significa la sigla IPCC riguardo al clima?",
+          "answers": [
+            "International Program for Climate Control",
+            "Intergovernmental Panel on Climate Change",
+            "Industrial Plan for Carbon Capture",
+            "Institutional Protocol for Climate Cooperation"
+          ],
+          "correct": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale corrente filosofica afferma che \"l'esistenza precede l'essenza\"?",
+          "answers": [
+            "Positivismo",
+            "Esistenzialismo",
+            "Stoicismo",
+            "Idealismo"
+          ],
+          "correct": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "Qual è l'isotopo più abbondante del carbonio presente in natura?",
+          "answers": [
+            "Carbonio-12",
+            "Carbonio-13",
+            "Carbonio-14",
+            "Carbonio-15"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Se f(x) è uguale a x², qual è il valore della derivata prima nel punto x uguale a 3?",
+          "answers": [
+            "6",
+            "3",
+            "9",
+            "12"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Qual è la probabilità di ottenere almeno una testa in due lanci indipendenti di una moneta equilibrata?",
+          "answers": [
+            "Tre quarti",
+            "Un quarto",
+            "Un mezzo",
+            "Due terzi"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale grandezza si conserva durante un urto perfettamente anelastico in un sistema isolato?",
+          "answers": [
+            "La quantità di moto totale",
+            "L’energia cinetica totale",
+            "La velocità di ogni corpo",
+            "La forza esercitata su ogni corpo"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale processo produce più combinazioni di alleli grazie allo scambio tra cromosomi omologhi?",
+          "answers": [
+            "Il crossing-over",
+            "La mitosi",
+            "La traduzione",
+            "La duplicazione identica delle cellule"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Nel sistema periodico, a parità di gruppo, come varia in generale il raggio atomico scendendo dall’alto verso il basso?",
+          "answers": [
+            "Aumenta",
+            "Diminuisce",
+            "Resta costante",
+            "Si dimezza sempre"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale trattato del 1919 stabilì le condizioni di pace con la Germania dopo la Prima guerra mondiale?",
+          "answers": [
+            "Trattato di Versailles",
+            "Trattato di Brest-Litovsk",
+            "Trattato di Locarno",
+            "Trattato di Rapallo"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Se x e y sono direttamente proporzionali e x triplica, come cambia y?",
+          "answers": [
+            "Triplica",
+            "Si riduce a un terzo",
+            "Cresce del 3%",
+            "Resta costante"
+          ],
+          "correct": 0,
+          "difficulty": 3
         }
       ]
     },
@@ -1582,17 +3692,8 @@
             "Venere",
             "Saturno"
           ],
-          "correct": 1
-        },
-        {
-          "question": "Chi ha creato il personaggio di Sherlock Holmes?",
-          "answers": [
-            "J.R.R. Tolkien",
-            "Arthur Conan Doyle",
-            "Agatha Christie",
-            "J.K. Rowling"
-          ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Quale strumento usi per misurare la temperatura?",
@@ -1602,7 +3703,8 @@
             "Igrometro",
             "Altimetro"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Su quale continente si estende il deserto del Sahara?",
@@ -1612,7 +3714,8 @@
             "Europa",
             "Australia"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Quale animale marino è noto per i suoi canti e le grandi dimensioni?",
@@ -1622,7 +3725,8 @@
             "Squalo",
             "Medusa"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Quale parte della pianta è principalmente responsabile della fotosintesi?",
@@ -1632,17 +3736,8 @@
             "Foglie",
             "Semi"
           ],
-          "correct": 2
-        },
-        {
-          "question": "Quale dei seguenti numeri è un numero primo?",
-          "answers": [
-            "12",
-            "15",
-            "17",
-            "21"
-          ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "Che cosa significa la parola \"download\"?",
@@ -1652,7 +3747,8 @@
             "Scaricare un file da Internet",
             "Copiare un file su una penna USB"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "Chi ha scritto la serie di libri di Harry Potter?",
@@ -1662,37 +3758,19 @@
             "J.K. Rowling",
             "Roald Dahl"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
-          "question": "Quale sport si gioca con una racchetta e una rete bassa?",
+          "question": "Quanti euro corrispondono a 350 centesimi?",
           "answers": [
-            "Pallamano",
-            "Badminton",
-            "Tennis",
-            "Ping pong"
+            "3,50 euro",
+            "0,35 euro",
+            "35 euro",
+            "350 euro"
           ],
-          "correct": 2
-        },
-        {
-          "question": "Cosa succede all'acqua quando supera i 100 °C al livello del mare?",
-          "answers": [
-            "Congela",
-            "Evapora e bolle",
-            "Diventa più densa",
-            "Si trasforma in ghiaccio secco"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Qual è la moneta usata in molti Paesi dell'Unione Europea?",
-          "answers": [
-            "Sterlina",
-            "Dollaro",
-            "Euro",
-            "Franco svizzero"
-          ],
-          "correct": 2
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Quale strumento aiuta a orientarsi indicando il nord?",
@@ -1702,7 +3780,8 @@
             "Cronometro",
             "GPS satellitare"
           ],
-          "correct": 0
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Quale gas dell'aria respiriamo per vivere?",
@@ -1712,27 +3791,8 @@
             "Ossigeno",
             "Azoto liquido"
           ],
-          "correct": 2
-        },
-        {
-          "question": "Qual è la montagna più alta d'Italia?",
-          "answers": [
-            "Gran Sasso",
-            "Monte Bianco",
-            "Monte Rosa",
-            "Monte Cervino"
-          ],
-          "correct": 1
-        },
-        {
-          "question": "Quale elemento chimico ha il simbolo Fe?",
-          "answers": [
-            "Ferro",
-            "Fluoro",
-            "Fosforo",
-            "Francio"
-          ],
-          "correct": 0
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "In quale città si trova il Colosseo?",
@@ -1742,7 +3802,63 @@
             "Milano",
             "Firenze"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Chi ha creato il personaggio di Sherlock Holmes?",
+          "answers": [
+            "J.R.R. Tolkien",
+            "Arthur Conan Doyle",
+            "Agatha Christie",
+            "J.K. Rowling"
+          ],
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale dei seguenti numeri è un numero primo?",
+          "answers": [
+            "12",
+            "15",
+            "17",
+            "21"
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale sport si gioca con una racchetta e una rete bassa?",
+          "answers": [
+            "Pallamano",
+            "Badminton",
+            "Tennis",
+            "Ping pong"
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "A quale temperatura bolle l’acqua pura al livello del mare?",
+          "answers": [
+            "100 °C",
+            "0 °C",
+            "50 °C",
+            "200 °C"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale elemento chimico ha il simbolo Fe?",
+          "answers": [
+            "Ferro",
+            "Fluoro",
+            "Fosforo",
+            "Francio"
+          ],
+          "correct": 0,
+          "difficulty": 2
         },
         {
           "question": "Che cos'è un fumetto?",
@@ -1752,7 +3868,8 @@
             "Un romanzo storico con poche illustrazioni",
             "Un telegiornale in diretta"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 2
         },
         {
           "question": "Quale strumento usi per osservare le stelle da vicino?",
@@ -1762,7 +3879,8 @@
             "Telescopio",
             "Binocolo subacqueo"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 2
         },
         {
           "question": "Che forma ha il cartello stradale di stop in Italia?",
@@ -1772,7 +3890,8 @@
             "Ottagonale",
             "Circolare"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 2
         },
         {
           "question": "Quanti gradi misura un angolo retto?",
@@ -1782,7 +3901,8 @@
             "90°",
             "120°"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 2
         },
         {
           "question": "Come si chiama un gruppo di stelle che forma un disegno nel cielo?",
@@ -1792,7 +3912,140 @@
             "Galassia",
             "Meteorite"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale apparato comprende esofago, stomaco e intestino?",
+          "answers": [
+            "Digerente",
+            "Respiratorio",
+            "Circolatorio",
+            "Nervoso"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quali sono i tre quarti di 36?",
+          "answers": [
+            "27",
+            "24",
+            "30",
+            "32"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale parte del sangue trasporta la maggior parte dell’ossigeno?",
+          "answers": [
+            "Globuli rossi",
+            "Globuli bianchi",
+            "Piastrine",
+            "Plasma"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "A quale classe di vertebrati appartiene la salamandra?",
+          "answers": [
+            "Anfibi",
+            "Rettili",
+            "Mammiferi",
+            "Uccelli"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "In un triangolo due angoli misurano 40 e 65 gradi. Quanto misura il terzo?",
+          "answers": [
+            "75 gradi",
+            "65 gradi",
+            "85 gradi",
+            "105 gradi"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Per quale motivo si alternano le stagioni sulla Terra?",
+          "answers": [
+            "L’asse terrestre è inclinato e la Terra gira intorno al Sole",
+            "Il Sole cambia la propria forma ogni tre mesi",
+            "La Terra smette di ruotare in inverno",
+            "La distanza dalla Luna cambia ogni giorno"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Qual è il predicato verbale nella frase «La delegazione ha raggiunto la vetta»?",
+          "answers": [
+            "Ha raggiunto",
+            "La delegazione",
+            "La vetta",
+            "Delegazione"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale di queste equazioni ha come soluzione x uguale a 5?",
+          "answers": [
+            "Tre x meno due uguale a tredici",
+            "Due x più due uguale a nove",
+            "Quattro x meno uno uguale a quindici",
+            "Tre x più uno uguale a tredici"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "In una carta con scala uno a centomila, quale distanza reale corrisponde a un centimetro?",
+          "answers": [
+            "Un chilometro",
+            "Cento metri",
+            "Dieci chilometri",
+            "Un metro"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Se un oggetto ha massa di 60 grammi e volume di 20 centimetri cubi, qual è la sua densità?",
+          "answers": [
+            "3 grammi per centimetro cubo",
+            "0,3 grammi per centimetro cubo",
+            "40 grammi per centimetro cubo",
+            "80 grammi per centimetro cubo"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale documento inglese del 1215 limitò il potere del re Giovanni?",
+          "answers": [
+            "Magna Carta",
+            "Bill of Rights",
+            "Atto di supremazia",
+            "Dichiarazione d’indipendenza"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale processo consente all’acqua di attraversare una membrana semipermeabile verso una soluzione più concentrata?",
+          "answers": [
+            "Osmosi",
+            "Combustione",
+            "Condensazione",
+            "Sedimentazione"
+          ],
+          "correct": 0,
+          "difficulty": 3
         }
       ]
     },
@@ -1807,17 +4060,8 @@
             "Eiichiro Oda",
             "Yoshihiro Togashi"
           ],
-          "correct": 2
-        },
-        {
-          "question": "In quale rivista ha debuttato \"Naruto\"?",
-          "answers": [
-            "Weekly Shōnen Jump",
-            "Monthly Afternoon",
-            "Weekly Shōnen Sunday",
-            "Bessatsu Shōnen Magazine"
-          ],
-          "correct": 0
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "Qual è il potere che i personaggi ottengono mangiando un Frutto del Diavolo in \"One Piece\"?",
@@ -1827,17 +4071,8 @@
             "Immortalità assoluta",
             "Controllo sulle emozioni altrui"
           ],
-          "correct": 1
-        },
-        {
-          "question": "Come si chiama l'organizzazione investigativa in cui lavora Conan Edogawa in \"Detective Conan\"?",
-          "answers": [
-            "Polizia Metropolitana di Tokyo",
-            "Agenzia Investigativa Mori",
-            "Interpol",
-            "Squadra Speciale di Osaka"
-          ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Qual è l'oggetto che permette a Light Yagami di uccidere scrivendo un nome in \"Death Note\"?",
@@ -1847,27 +4082,8 @@
             "Una fotografia",
             "Un anello"
           ],
-          "correct": 0
-        },
-        {
-          "question": "In \"Fullmetal Alchemist\", quale principio regola l'alchimia e impone un prezzo equivalente per ogni scambio?",
-          "answers": [
-            "Cerchio di Trasmutazione",
-            "Legge della Conservazione",
-            "Equivalenza di scambio",
-            "Principio di Amestris"
-          ],
-          "correct": 2
-        },
-        {
-          "question": "Come si chiama la scuola frequentata da Izuku Midoriya in \"My Hero Academia\"?",
-          "answers": [
-            "U.A. High School",
-            "Shuchi'in Academy",
-            "Karakura High School",
-            "Ashford Academy"
-          ],
-          "correct": 0
+          "correct": 0,
+          "difficulty": 1
         },
         {
           "question": "Quale manga segue le avventure di un ragazzino orfano che sogna di diventare Hokage?",
@@ -1877,17 +4093,8 @@
             "Bleach",
             "Gintama"
           ],
-          "correct": 1
-        },
-        {
-          "question": "In \"Attack on Titan\", come si chiama il corpo militare dedicato all'esplorazione oltre le mura?",
-          "answers": [
-            "Gendarmeria Militare",
-            "Squadra di Guarnigione",
-            "Corpo di Ricerca",
-            "Milizia Civile"
-          ],
-          "correct": 2
+          "correct": 1,
+          "difficulty": 1
         },
         {
           "question": "Qual è il manga in cui un ragazzo viene reincarnato in un altro mondo come uno slime?",
@@ -1897,7 +4104,8 @@
             "That Time I Got Reincarnated as a Slime",
             "The Rising of the Shield Hero"
           ],
-          "correct": 2
+          "correct": 2,
+          "difficulty": 1
         },
         {
           "question": "Chi è l'autrice di \"Sailor Moon\"?",
@@ -1907,7 +4115,107 @@
             "Rumiko Takahashi",
             "Ai Yazawa"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Chi è l’autore di Dragon Ball?",
+          "answers": [
+            "Akira Toriyama",
+            "Eiichiro Oda",
+            "Masashi Kishimoto",
+            "Yoshihiro Togashi"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "In Demon Slayer, come si chiama la sorella di Tanjiro?",
+          "answers": [
+            "Nezuko",
+            "Shinobu",
+            "Kanao",
+            "Mitsuri"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "In Spy x Family, quale potere ha Anya Forger?",
+          "answers": [
+            "Legge i pensieri",
+            "Vede il futuro",
+            "Può diventare invisibile",
+            "Può cambiare forma"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Come si chiama la bambina amica di Doraemon e Nobita?",
+          "answers": [
+            "Shizuka",
+            "Chichi",
+            "Bulma",
+            "Nami"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale sport è al centro di Haikyu!!?",
+          "answers": [
+            "Pallavolo",
+            "Basket",
+            "Calcio",
+            "Tennis"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "In Detective Conan, in quale agenzia vive Conan con Ran e suo padre Kogoro?",
+          "answers": [
+            "Agenzia investigativa Mori",
+            "Agenzia investigativa Kudo",
+            "Agenzia investigativa Hattori",
+            "Agenzia investigativa Agasa"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "In \"Fullmetal Alchemist\", quale principio regola l'alchimia e impone un prezzo equivalente per ogni scambio?",
+          "answers": [
+            "Cerchio di Trasmutazione",
+            "Legge della Conservazione",
+            "Equivalenza di scambio",
+            "Principio di Amestris"
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Come si chiama la scuola frequentata da Izuku Midoriya in \"My Hero Academia\"?",
+          "answers": [
+            "U.A. High School",
+            "Shuchi'in Academy",
+            "Karakura High School",
+            "Ashford Academy"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "In \"Attack on Titan\", come si chiama il corpo militare dedicato all'esplorazione oltre le mura?",
+          "answers": [
+            "Gendarmeria Militare",
+            "Squadra di Guarnigione",
+            "Corpo di Ricerca",
+            "Milizia Civile"
+          ],
+          "correct": 2,
+          "difficulty": 2
         },
         {
           "question": "In \"Hunter x Hunter\", come si chiama l'esame che Gon intende superare all'inizio della storia?",
@@ -1917,7 +4225,195 @@
             "Esame del Brigade Rouge",
             "Torneo del Re dei Maghi"
           ],
-          "correct": 1
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale personaggio degli Uchiha è compagno di squadra di Naruto e Sakura all’inizio della serie?",
+          "answers": [
+            "Sasuke",
+            "Itachi",
+            "Obito",
+            "Madara"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "In Hunter x Hunter, chi diventa il miglior amico di Gon durante l’Esame Hunter?",
+          "answers": [
+            "Killua",
+            "Hisoka",
+            "Illumi",
+            "Netero"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale nome in codice usa Loid Forger come spia in Spy x Family?",
+          "answers": [
+            "Twilight",
+            "Daybreak",
+            "Nightfall",
+            "Thorn Princess"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "In Slam Dunk, in quale squadra scolastica gioca Hanamichi Sakuragi?",
+          "answers": [
+            "Shohoku",
+            "Ryonan",
+            "Kainan",
+            "Sannoh"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Come si chiama il protagonista appassionato di scienza in Dr. Stone?",
+          "answers": [
+            "Senku Ishigami",
+            "Taiju Oki",
+            "Tsukasa Shishio",
+            "Gen Asagiri"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "In Fullmetal Alchemist, quale rapporto di parentela unisce Edward e Alphonse Elric?",
+          "answers": [
+            "Sono fratelli",
+            "Sono cugini",
+            "Sono padre e figlio",
+            "Sono zio e nipote"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "In quale rivista ha debuttato \"Naruto\"?",
+          "answers": [
+            "Weekly Shōnen Jump",
+            "Monthly Afternoon",
+            "Weekly Shōnen Sunday",
+            "Bessatsu Shōnen Magazine"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale identità in codice usa Crocodile nell’organizzazione Baroque Works di One Piece?",
+          "answers": [
+            "Mr. 0",
+            "Mr. 1",
+            "Mr. 2",
+            "Mr. 3"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "In Hunter x Hunter, quale gioco viene creato per utilizzare le abilità Nen dei partecipanti?",
+          "answers": [
+            "Greed Island",
+            "Gun Gale Online",
+            "World Trigger",
+            "Duel Monsters"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale personaggio lavora come disegnatore di manga in Diamond Is Unbreakable, quarta parte di Le bizzarre avventure di JoJo?",
+          "answers": [
+            "Rohan Kishibe",
+            "Josuke Higashikata",
+            "Koichi Hirose",
+            "Jotaro Kujo"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale androide dell’esercito del Fiocco Rosso fa amicizia con Goku nella Torre Muscle?",
+          "answers": [
+            "Androide 8",
+            "Androide 16",
+            "Androide 17",
+            "Androide 19"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "In quale sport gareggia il protagonista del manga Eyeshield 21?",
+          "answers": [
+            "Football americano",
+            "Baseball",
+            "Rugby",
+            "Hockey su ghiaccio"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "In Frieren, quale membro del gruppo è l’eroe di cui la protagonista ripercorre il viaggio dopo la sua morte?",
+          "answers": [
+            "Himmel",
+            "Heiter",
+            "Eisen",
+            "Fern"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "In Naruto, quale dōjutsu è associato da generazioni al clan Hyūga?",
+          "answers": [
+            "Byakugan",
+            "Sharingan",
+            "Rinnegan",
+            "Ketsuryūgan"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale mangaka ha creato Monster, il thriller con il dottor Kenzo Tenma?",
+          "answers": [
+            "Naoki Urasawa",
+            "Takehiko Inoue",
+            "Kentaro Miura",
+            "Osamu Tezuka"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Quale mangaka ha scritto e disegnato Vinland Saga?",
+          "answers": [
+            "Makoto Yukimura",
+            "Hirohiko Araki",
+            "Tite Kubo",
+            "Yana Toboso"
+          ],
+          "correct": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "In quale arcipelago di One Piece si trova la casa d’aste in cui viene portata la sirena Camie?",
+          "answers": [
+            "Arcipelago Sabaody",
+            "Arcipelago delle Sette Acque",
+            "Arcipelago Boin",
+            "Arcipelago di Totto Land"
+          ],
+          "correct": 0,
+          "difficulty": 3
         }
       ]
     }
