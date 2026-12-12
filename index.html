@@ -384,10 +384,11 @@
       <p>Gestisci la lista dei concorrenti che finiscono nella lavatrice e crea le materie con le relative domande e risposte.</p>
       <div class="admin-section">
         <h3>Concorrenti</h3>
+        <p>Per tutelare la riservatezza, usa codici generici non riconducibili agli studenti. Non pubblicare elenchi di nominativi o file con dati personali.</p>
         <div class="admin-grid">
           <div>
-            <label for="adminContestant">Nome concorrente</label>
-            <input type="text" id="adminContestant" placeholder="Es. Giulia Rossi">
+            <label for="adminContestant">Codice concorrente</label>
+            <input type="text" id="adminContestant" placeholder="Es. P19" autocomplete="off">
           </div>
           <div class="admin-actions">
             <button id="addContestantBtn">Aggiungi concorrente</button>
@@ -441,7 +442,7 @@
         <h3>Domande predefinite da file</h3>
         <div class="admin-grid">
           <div>
-            <label for="questionFile">Carica un file JSON (formato: { "subjects": [ { "name": "Materia", "questions": [ { "question": "Testo", "answers": ["A","B","C","D"], "correct": 0 } ] } ], "contestants": ["Nome1", "Nome2"] }) oppure una semplice lista di domande)</label>
+            <label for="questionFile">Carica un file JSON (formato: { "subjects": [ { "name": "Materia", "questions": [ { "question": "Testo", "answers": ["A","B","C","D"], "correct": 0 } ] } ], "contestants": ["P01", "P02"] }) oppure una semplice lista di domande)</label>
             <input type="file" id="questionFile" accept="application/json">
           </div>
           <div class="admin-actions">
@@ -452,7 +453,7 @@
       </div>
       <div class="admin-section">
         <h3>Classifica</h3>
-        <p>Gestisci le voci salvate localmente nella classifica dei partecipanti.</p>
+        <p>La classifica resta salvata in questo browser. Usa soltanto codici non identificativi e azzera la classifica al termine dell’attività su dispositivi condivisi.</p>
         <div class="admin-actions" style="text-align:right;">
           <button id="resetLeaderboardBtn">Azzera classifica</button>
         </div>
@@ -461,7 +462,7 @@
     <!-- SCHERMATA DI SELEZIONE -->
     <div id="selectionScreen">
       <h2>Seleziona il concorrente</h2>
-      <p>Avvia l’estrazione oppure inserisci manualmente il nome</p>
+      <p>Avvia l’estrazione oppure inserisci manualmente un codice non identificativo</p>
       <div class="subject-buttons" id="subjectButtons"></div>
       <div class="admin-grid" style="margin-top:10px; text-align:left;">
         <div>
@@ -471,7 +472,7 @@
       </div>
       <!-- Selezione manuale -->
       <div id="manualSelection">
-        <input type="text" id="playerNameInput" placeholder="Inserisci il nome del concorrente">
+        <input type="text" id="playerNameInput" placeholder="Inserisci un codice (es. P19)" autocomplete="off">
         <button id="startManualBtn">Avvia Gioco</button>
       </div>
       <section id="leaderboardSection">
@@ -1083,7 +1084,8 @@
         const response = await fetch("questions.json");
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const payload = await response.json();
-        applyImportedData(payload, MIXED_SUBJECT_NAME);
+        // Il file pubblico delle domande non deve impostare nominativi dei concorrenti.
+        applyImportedData({ subjects: payload.subjects }, MIXED_SUBJECT_NAME);
       } catch (error) {
         console.error("Impossibile caricare le domande predefinite:", error);
         setSelectedSubject(selectedSubject);
@@ -1219,11 +1221,8 @@
     let questionsData = [...defaultQuestions];
     let activeQuestions = [];
     let selectedSubject = MIXED_SUBJECT_NAME;
-    const defaultStudents = [
-      "Mart", "Moha", "Giad", "Emil", "Rick", "Max",
-      "Matt", "Ila P", "Ila B", "Ste", "Ludo A", "Ant",
-      "Kar", "Soph", "Simo", "Marit", "Ludo U", "Giar"
-    ];
+    // Codici generici: non inserire nominativi o alias riconducibili a studenti nel repository.
+    const defaultStudents = Array.from({ length: 18 }, (_, index) => `P${String(index + 1).padStart(2, "0")}`);
     let students = [...defaultStudents];
 
     let correctAnswersCount = 0;
