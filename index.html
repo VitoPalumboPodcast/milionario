@@ -571,6 +571,8 @@
   </audio>
   <script>
     const effectAudios = new Set();
+    let audioScene = 0;
+    const audioDelay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
     function registerEffectAudio(element) {
       if (element) effectAudios.add(element);
@@ -599,6 +601,38 @@
       audio.play().catch(err => console.log("Riproduzione audio bloccata:", err));
     }
 
+    // Attende la fine reale della traccia; errore, pausa o limite di sicurezza non bloccano il quiz.
+    function playEffectAndWait(audio, { volume = 0.4, maxMs = 45000 } = {}) {
+      if (!audio) return Promise.resolve("missing");
+      stopAllEffects(audio);
+      audio.loop = false;
+      audio.volume = volume;
+      audio.currentTime = 0;
+      return new Promise(resolve => {
+        let done = false;
+        let timer;
+        const finish = reason => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          audio.removeEventListener("ended", onEnd);
+          audio.removeEventListener("error", onError);
+          audio.removeEventListener("pause", onPause);
+          if (reason === "timeout") audio.pause();
+          resolve(reason);
+        };
+        const onEnd = () => finish("ended");
+        const onError = () => finish("error");
+        const onPause = () => finish("paused");
+        audio.addEventListener("ended", onEnd);
+        audio.addEventListener("error", onError);
+        audio.addEventListener("pause", onPause);
+        timer = setTimeout(() => finish("timeout"), maxMs);
+        try { Promise.resolve(audio.play()).catch(() => finish("blocked")); }
+        catch (_) { finish("blocked"); }
+      });
+    }
+
     function playOverlayEffect(audio, { volume, resetTime = true, loop } = {}) {
       if (!audio) return;
       if (typeof loop === "boolean") audio.loop = loop;
@@ -617,6 +651,7 @@
     let definitiveAudio, fastestFingerAudio, audienceAudio, questionAttentionAudio, answerAcceptedAudio, answerRevealAudio, phoneFriendEffectAudio;
 
     function initializeAudioElements() {
+      registerEffectAudioById("bgMusic");
       selectionAudio = registerEffectAudioById("selectionMusic");
       startAudio = registerEffectAudioById("startSound");
       postAnswerAudio = registerEffectAudioById("postAnswerSound");
@@ -641,11 +676,7 @@
   <script>
     window.addEventListener("load", async () => {
       initializeAudioElements();
-      const bg = document.getElementById("bgMusic");
-      bg.volume = 0.4;
-      bg.play().catch(e => console.log("Interazione richiesta per il sottofondo."));
-      playExclusiveEffect(startAudio, { volume: 0.6 });
-      startSelectionMusic();
+      // La musica parte da un gesto esplicito dell’utente, non da tre avvii concorrenti.
       initBalls();
       drawBalls();
       await loadDefaultSubjects();
@@ -662,7 +693,7 @@
     <source src="Who's Was Correct - Who Wants to Be a Millionaire_.mp3" type="audio/mpeg">
   </audio>
   <audio id="wrongSound">
-    <source src="Who Wants to be a Millionaire Suspense - Sound Effect (HD).mp3" type="audio/mpeg">
+    <source src="_en_sound_who-wants-to-be-a-millionaire-wrong_.mp3" type="audio/mpeg">
   </audio>
   <audio id="fourAnswersAudio">
     <source src="Four Answers in Order -12 seconds- Who Wants to Be a Millionaire_.mp3" type="audio/mpeg">
@@ -674,12 +705,10 @@
   <audio id="suspenseAudio" loop></audio>
   <script>
     if (suspenseAudio) suspenseAudio.volume = 0.4;
-    function getSuspenseTrack() {
-      if (currentQuestionIndex >= 13) {
-        return "$1,000,000 Final Answer - Who Wants to Be a Millionaire_.mp3";
-      } else if (currentQuestionIndex >= 10) {
+    function getSuspenseTrack(index = currentQuestionIndex) {
+      if (index >= 10) {
         return "$500,000 Question - Who Wants to Be a Millionaire_.mp3";
-      } else if (currentQuestionIndex >= 6) {
+      } else if (index >= 6) {
         return "$2,000 Question - Who Wants to Be a Millionaire_.mp3";
       } else {
         return "$100-$1000 Questions - Who Wants to Be a Millionaire_.mp3";
@@ -730,14 +759,19 @@
       speechSynthesis.speak(utterance);
     }
 
-    function speakAndWait(text) {
+    function speakAndWait(text, rate = 1) {
       return new Promise(resolve => {
-        speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = "it-IT";
         utterance.volume = 1;
-        utterance.onend = resolve;
-        speechSynthesis.speak(utterance);
+        utterance.rate = rate;
+        let timer;
+        let done = false;
+        const finish = () => { if (!done) { done = true; clearTimeout(timer); resolve(); } };
+        utterance.onend = finish;
+        utterance.onerror = finish;
+        timer = setTimeout(() => { finish(); speechSynthesis.cancel(); }, Math.max(45000, text.length * 200));
+        try { speechSynthesis.speak(utterance); } catch (_) { finish(); }
       });
     }
   </script>
@@ -765,66 +799,29 @@
   
   <!-- Funzione per leggere le risposte con sincronizzazione -->
   <script>
-    function readAnswers(text) {
-      return new Promise((resolve) => {
-        stopAllEffects();
-        const suspenseTrack = getSuspenseTrack();
-        if (suspenseAudio) {
-          suspenseAudio.src = suspenseTrack;
-        }
-        const fallbackMatches = (text || "").match(/A:\s*(.*?),\s*B:\s*(.*?),\s*C:\s*(.*?),\s*D:\s*(.*)/i);
-        const fallbackAnswers = fallbackMatches ? fallbackMatches.slice(1).map(part => part.trim()) : [];
-        const answersToRead = [];
-        for (let i = 0; i < 4; i++) {
-          const btn = document.getElementById("answer" + i);
-          const label = String.fromCharCode(65 + i);
-          const textContent = btn && btn.textContent ? btn.textContent.trim() : "";
-          answersToRead.push({ label, text: textContent || fallbackAnswers[i] || "" });
-        }
-        const totalReadingMs = 12000;
-        const segmentMs = Math.floor(totalReadingMs / answersToRead.length);
-        const startTime = performance.now();
-
-        if (fourAnswersAudio) {
-          fourAnswersAudio.src = "Four Answers in Order -12 seconds- Who Wants to Be a Millionaire_.mp3";
-          playExclusiveEffect(fourAnswersAudio, { volume: 0.55, resetTime: true, loop: false });
-        }
-
-        const enableAnswers = () => {
-          stopAllEffects();
-          if (suspenseAudio) {
-            suspenseAudio.src = suspenseTrack;
-            playExclusiveEffect(suspenseAudio, { volume: 0.4, resetTime: true, loop: true });
-          }
-          allowAnswer = true;
-          for (let i = 0; i < 4; i++) {
-            document.getElementById("answer" + i).disabled = false;
-          }
-          resolve();
-        };
-
-        const scheduleNextAnswer = (index) => {
-          if (index >= answersToRead.length) {
-            const remaining = Math.max(0, totalReadingMs - (performance.now() - startTime));
-            setTimeout(enableAnswers, remaining);
-            return;
-          }
-
-          const utterance = new SpeechSynthesisUtterance(`${answersToRead[index].label}: ${answersToRead[index].text}`);
-          utterance.lang = "it-IT";
-          utterance.volume = 1;
-          utterance.rate = 0.95;
-          utterance.onend = () => {
-            const expectedElapsed = (index + 1) * segmentMs;
-            const elapsed = performance.now() - startTime;
-            const delay = Math.max(0, expectedElapsed - elapsed);
-            setTimeout(() => scheduleNextAnswer(index + 1), delay);
-          };
-          speechSynthesis.speak(utterance);
-        };
-
-        scheduleNextAnswer(0);
-      });
+    async function readAnswers(answers, mode, scene) {
+      stopAllEffects();
+      const index = mode === 2 ? currentQuestionIndex2 : currentQuestionIndex;
+      const musicDone = playEffectAndWait(fourAnswersAudio, { volume: 0.22, maxMs: 18000 });
+      const start = performance.now();
+      for (let i = 0; i < 4; i++) {
+        const wait = Math.max(0, 500 + i * 3000 - (performance.now() - start));
+        await audioDelay(wait);
+        if (scene !== audioScene) return;
+        const btn = document.getElementById("answer" + i);
+        btn.textContent = answers[i] || "Risposta non disponibile";
+        btn.style.visibility = "visible";
+        await speakAndWait(String.fromCharCode(65 + i) + ": " + btn.textContent, 0.95);
+        if (scene !== audioScene) return;
+      }
+      await musicDone;
+      if (scene !== audioScene) return;
+      if (suspenseAudio) {
+        suspenseAudio.src = getSuspenseTrack(index);
+        playExclusiveEffect(suspenseAudio, { volume: 0.3, loop: true });
+      }
+      if (mode === 2) allowAnswer2 = true; else allowAnswer = true;
+      for (let i = 0; i < 4; i++) document.getElementById("answer" + i).disabled = false;
     }
   </script>
   
@@ -1273,13 +1270,16 @@
       if (currentQuestionIndex === 4) msg += " Traguardo garantito!";
       if (currentQuestionIndex === 9) msg += " Traguardo garantito!";
       if (currentQuestionIndex === prizeLevels.length - 1) msg = "Complimenti, hai vinto " + prize + "!";
-      presenterSpeak(msg);
+      return speakAndWait(msg);
     }
     
     async function showQuestion() {
+      const scene = ++audioScene;
+      stopAllEffects();
+      speechSynthesis.cancel();
+      allowAnswer = false;
       if (currentQuestionIndex >= activeQuestions.length) {
-        const finalPrize = prizeForLevel(prizeLevels, currentPrizeLevel);
-        endGame(true, finalPrize, prizeLevels);
+        endGame(true, prizeForLevel(prizeLevels, currentPrizeLevel), prizeLevels);
         return;
       }
       if (rulesAudio) { rulesAudio.pause(); rulesAudio.currentTime = 0; rulesAudio = null; }
@@ -1292,46 +1292,12 @@
       }
       document.getElementById("feedback").textContent = "";
       pendingAnswer = null;
-      allowAnswer = false;
-      
-      let qShuffled = shuffleQuestion(activeQuestions[currentQuestionIndex]);
-      currentQuestion = qShuffled;
-      
-      let questionUtterance = new SpeechSynthesisUtterance("Domanda " + (currentQuestionIndex + 1) + ": " + currentQuestion.question);
-      questionUtterance.lang = "it-IT";
-      questionUtterance.volume = 1;
-      questionUtterance.onstart = function() {
-        document.getElementById("questionText").textContent = currentQuestion.question;
-        document.getElementById("bgMusic").pause();
-      };
-      await new Promise(resolve => {
-        questionUtterance.onend = resolve;
-        speechSynthesis.speak(questionUtterance);
-      });
-      
-      // (A questo punto si potrebbe inserire un breve incoraggiamento, ma per evitare sovrapposizioni si lascia che il prossimo messaggio vada insieme alla lettura delle risposte)
-      
-      const answersForDisplay = (Array.isArray(currentQuestion.answers) ? currentQuestion.answers : []).map(ans => ans || "Risposta non disponibile");
-      while (answersForDisplay.length < 4) answersForDisplay.push("Risposta non disponibile");
-
-      // Le risposte compaiono una alla volta: la prima dopo 500ms, la seconda dopo 3500ms, poi 6500ms e 9500ms
-      for (let i = 0; i < 4; i++) {
-        setTimeout(() => {
-          const btn = document.getElementById("answer" + i);
-          btn.textContent = answersForDisplay[i];
-          btn.style.visibility = "visible";
-        }, 500 + i * 3000);
-      }
-
-      let answersText = "Risposte possibili: A: " + answersForDisplay[0] +
-                        ", B: " + answersForDisplay[1] +
-                        ", C: " + answersForDisplay[2] +
-                        ", D: " + answersForDisplay[3];
-      await readAnswers(answersText);
-      
-      for (let i = 0; i < 4; i++) {
-        document.getElementById("answer" + i).disabled = false;
-      }
+      currentQuestion = shuffleQuestion(activeQuestions[currentQuestionIndex]);
+      document.getElementById("questionText").textContent = currentQuestion.question;
+      await speakAndWait("Domanda " + (currentQuestionIndex + 1) + ": " + currentQuestion.question);
+      if (scene !== audioScene) return;
+      await readAnswers(currentQuestion.answers, 1, scene);
+      if (scene !== audioScene) return;
       updateScoreboard();
     }
     
@@ -1364,58 +1330,52 @@
         btn.className = "answer-button";
       }
     }
-    function confirmAnswer(answerIndex) {
+    async function confirmAnswer(answerIndex) {
+      if (!allowAnswer) return;
+      allowAnswer = false;
+      const scene = ++audioScene;
       stopAllEffects();
-      if (suspenseAudio) {
-        suspenseAudio.pause();
-        suspenseAudio.currentTime = 0;
-      }
-      playDefinitiveSound();
-      playAfterConfirmSound();
+      speechSynthesis.cancel();
       const btn = document.getElementById("answer" + answerIndex);
       btn.classList.remove("selected");
       btn.classList.add("confirmed");
-      let chosenText = btn.textContent;
-      presenterSpeak("Hai scelto: " + chosenText);
-      for (let i = 0; i < 4; i++) {
-        document.getElementById("answer" + i).disabled = true;
+      for (let i = 0; i < 4; i++) document.getElementById("answer" + i).disabled = true;
+      await speakAndWait("Hai scelto: " + btn.textContent);
+      if (scene !== audioScene) return;
+      // La traccia del milione è riservata alla quindicesima domanda.
+      await playEffectAndWait(currentQuestionIndex === 14 ? definitiveAudio : afterConfirmAudio);
+      if (scene !== audioScene) return;
+      btn.classList.remove("confirmed");
+      if (answerIndex === currentQuestion.correct) {
+        btn.classList.add("correct");
+        correctAnswersCount++;
+        currentPrizeLevel = currentQuestionIndex;
+        updateScoreboard();
+        document.getElementById("feedback").textContent = "Risposta corretta!";
+        await playEffectAndWait(correctAudio);
+        if (scene !== audioScene) return;
+        await speakAndWait("Risposta corretta!");
+        if (scene !== audioScene) return;
+        await announceCurrentPrize();
+        if (scene !== audioScene) return;
+        currentQuestionIndex++;
+        showQuestion();
+      } else {
+        btn.classList.add("wrong");
+        document.getElementById("feedback").textContent = "Risposta sbagliata!";
+        await playEffectAndWait(wrongAudio);
+        if (scene !== audioScene) return;
+        await speakAndWait("Risposta sbagliata! Non ti abbattere, continua a provare!");
+        if (scene !== audioScene) return;
+        let finalPrize = "0 €";
+        if (currentQuestionIndex >= 5 && currentQuestionIndex < 10) finalPrize = prizeLevels[4];
+        else if (currentQuestionIndex >= 10) finalPrize = prizeLevels[9];
+        endGame(false, finalPrize, prizeLevels);
       }
-      setTimeout(() => {
-        if (answerIndex === currentQuestion.correct) {
-          btn.classList.remove("confirmed");
-          btn.classList.add("correct");
-          correctAnswersCount++;
-          playExclusiveEffect(correctAudio, { volume: 0.4 });
-          presenterSpeak("Risposta corretta! Bravo, sei inarrestabile!");
-          document.getElementById("feedback").textContent = "Risposta corretta!";
-          currentPrizeLevel = currentQuestionIndex;
-          updateScoreboard();
-          announceCurrentPrize();
-          setTimeout(() => {
-            currentQuestionIndex++;
-            showQuestion();
-          }, 7000);
-        } else {
-          btn.classList.remove("confirmed");
-          btn.classList.add("wrong");
-          playExclusiveEffect(wrongAudio, { volume: 0.4 });
-          presenterSpeak("Risposta sbagliata! Non ti abbattere, continua a provare!");
-          document.getElementById("feedback").textContent = "Risposta sbagliata!";
-          setTimeout(() => {
-            let finalPrize = "0 €";
-            if (currentQuestionIndex >= 5 && currentQuestionIndex < 10) {
-              finalPrize = prizeLevels[4];
-            } else if (currentQuestionIndex >= 10) {
-              finalPrize = prizeLevels[9];
-            }
-            endGame(false, finalPrize);
-          }, 7000);
-        }
-      }, 7000);
     }
     
     function useFiftyFifty() {
-      if (fiftyFiftyUsed) return;
+      if (!allowAnswer || fiftyFiftyUsed) return;
       fiftyFiftyUsed = true;
       document.getElementById("btn50").disabled = true;
       playExclusiveEffect(fastestFingerAudio, { volume: 0.4 });
@@ -1446,7 +1406,7 @@
     }
     
     function askProf() {
-      if (profUsed) return;
+      if (!allowAnswer || profUsed) return;
       profUsed = true;
       document.getElementById("btnProf").disabled = true;
       let advice = "Il professore condivide un pensiero: ritiene che possano essere valide A e C. Decidi tu se seguire questo spunto.";
@@ -1455,7 +1415,7 @@
     }
     
     function changeQuestion() {
-      if (changeUsed) return;
+      if (!allowAnswer || changeUsed) return;
       changeUsed = true;
       document.getElementById("btnChange").disabled = true;
       presenterSpeak("Hai scelto di cambiare domanda! Coraggio, passa alla prossima, ce la puoi fare!");
@@ -1465,7 +1425,7 @@
     }
     
     function askClass() {
-      if (classUsed) return;
+      if (!allowAnswer || classUsed) return;
       classUsed = true;
       document.getElementById("btnClass").disabled = true;
       const feedback = document.getElementById("feedback");
@@ -1475,7 +1435,9 @@
 
       playExclusiveEffect(audienceAudio, { volume: 0.4 });
 
+      const scene = audioScene;
       setTimeout(() => {
+        if (scene !== audioScene) return;
         audienceAudio.pause();
         audienceAudio.currentTime = 0;
         const msg = "La classe vota: la maggioranza indica la risposta B. Decidi in autonomia se seguirla.";
@@ -1489,6 +1451,11 @@
     }
     
     function endGame(isWin, finalPrize = "", prizeTrack = prizeLevels) {
+      ++audioScene;
+      allowAnswer = false;
+      allowAnswer2 = false;
+      stopAllEffects();
+      speechSynthesis.cancel();
       document.getElementById("quizContainer").style.display = "none";
       document.getElementById("endGameScreen").style.display = "block";
       const track = Array.isArray(prizeTrack) && prizeTrack.length ? prizeTrack : prizeLevels;
@@ -1511,6 +1478,9 @@
     }
     
     function restartGame() {
+      ++audioScene;
+      stopAllEffects();
+      speechSynthesis.cancel();
       currentQuestionIndex = 0;
       correctAnswersCount = 0;
       activeQuestions = [];
@@ -1527,7 +1497,6 @@
       startTime = null;
       initBalls();
       drawBalls();
-      document.getElementById("bgMusic").play();
       startSelectionMusic();
       document.getElementById("adminPanel").style.display = "block";
     }
@@ -1608,13 +1577,16 @@
       if (currentQuestionIndex2 === 4) msg += " Traguardo garantito!";
       if (currentQuestionIndex2 === 9) msg += " Traguardo garantito!";
       if (currentQuestionIndex2 === prizeLevels2.length - 1) msg = "Complimenti, hai vinto " + prize + "!";
-      presenterSpeak(msg);
+      return speakAndWait(msg);
     }
     
     async function showQuestion2() {
+      const scene = ++audioScene;
+      stopAllEffects();
+      speechSynthesis.cancel();
+      allowAnswer2 = false;
       if (currentQuestionIndex2 >= questionsData2.length) {
-        const finalPrize = prizeForLevel(prizeLevels2, currentPrizeLevel2);
-        endGame(true, finalPrize, prizeLevels2);
+        endGame(true, prizeForLevel(prizeLevels2, currentPrizeLevel2), prizeLevels2);
         return;
       }
       if (rulesAudio) { rulesAudio.pause(); rulesAudio.currentTime = 0; rulesAudio = null; }
@@ -1627,40 +1599,12 @@
       }
       document.getElementById("feedback").textContent = "";
       pendingAnswer2 = null;
-      allowAnswer2 = false;
-      
-      let qShuffled = shuffleQuestion(questionsData2[currentQuestionIndex2]);
-      currentQuestion2 = qShuffled;
-      
-      let questionUtterance = new SpeechSynthesisUtterance("Domanda " + (currentQuestionIndex2 + 1) + ": " + currentQuestion2.question);
-      questionUtterance.lang = "it-IT";
-      questionUtterance.volume = 1;
-      questionUtterance.onstart = function() {
-        document.getElementById("questionText").textContent = currentQuestion2.question;
-        document.getElementById("bgMusic").pause();
-      };
-      await new Promise(resolve => {
-        questionUtterance.onend = resolve;
-        speechSynthesis.speak(questionUtterance);
-      });
-      
-      for (let i = 0; i < 4; i++) {
-        setTimeout(() => {
-          const btn = document.getElementById("answer" + i);
-          btn.textContent = currentQuestion2.answers[i];
-          btn.style.visibility = "visible";
-        }, 500 + i * 3000);
-      }
-      
-      let answersText = "Risposte possibili: A: " + currentQuestion2.answers[0] +
-                        ", B: " + currentQuestion2.answers[1] +
-                        ", C: " + currentQuestion2.answers[2] +
-                        ", D: " + currentQuestion2.answers[3];
-      await readAnswers(answersText);
-      
-      for (let i = 0; i < 4; i++) {
-        document.getElementById("answer" + i).disabled = false;
-      }
+      currentQuestion2 = shuffleQuestion(questionsData2[currentQuestionIndex2]);
+      document.getElementById("questionText").textContent = currentQuestion2.question;
+      await speakAndWait("Domanda " + (currentQuestionIndex2 + 1) + ": " + currentQuestion2.question);
+      if (scene !== audioScene) return;
+      await readAnswers(currentQuestion2.answers, 2, scene);
+      if (scene !== audioScene) return;
       updateScoreboard2();
     }
     
@@ -1681,63 +1625,54 @@
       }
       confirmAnswer2(answerIndex);
     }
-    function confirmAnswer2(answerIndex) {
+    async function confirmAnswer2(answerIndex) {
+      if (!allowAnswer2) return;
+      allowAnswer2 = false;
+      const scene = ++audioScene;
       stopAllEffects();
-      if (suspenseAudio) {
-        suspenseAudio.pause();
-        suspenseAudio.currentTime = 0;
-      }
-      playDefinitiveSound();
+      speechSynthesis.cancel();
       const btn = document.getElementById("answer" + answerIndex);
       btn.classList.remove("selected");
       btn.classList.add("confirmed");
-      let chosenText = btn.textContent;
-      presenterSpeak("Hai scelto: " + chosenText);
-      for (let i = 0; i < 4; i++) {
-        document.getElementById("answer" + i).disabled = true;
+      for (let i = 0; i < 4; i++) document.getElementById("answer" + i).disabled = true;
+      await speakAndWait("Hai scelto: " + btn.textContent);
+      if (scene !== audioScene) return;
+      // La traccia del milione è riservata alla quindicesima domanda.
+      await playEffectAndWait(currentQuestionIndex2 === 14 ? definitiveAudio : afterConfirmAudio);
+      if (scene !== audioScene) return;
+      btn.classList.remove("confirmed");
+      if (answerIndex === currentQuestion2.correct) {
+        btn.classList.add("correct");
+        correctAnswersCount++;
+        currentPrizeLevel2 = currentQuestionIndex2;
+        updateScoreboard2();
+        document.getElementById("feedback").textContent = "Risposta corretta!";
+        await playEffectAndWait(correctAudio);
+        if (scene !== audioScene) return;
+        await speakAndWait("Risposta corretta!");
+        if (scene !== audioScene) return;
+        await announceCurrentPrize2();
+        if (scene !== audioScene) return;
+        currentQuestionIndex2++;
+        showQuestion2();
+      } else {
+        btn.classList.add("wrong");
+        document.getElementById("feedback").textContent = "Risposta sbagliata!";
+        await playEffectAndWait(wrongAudio);
+        if (scene !== audioScene) return;
+        await speakAndWait("Risposta sbagliata! Non ti abbattere, continua a provare!");
+        if (scene !== audioScene) return;
+        let finalPrize = "0 €";
+        if (currentQuestionIndex2 >= 5 && currentQuestionIndex2 < 10) finalPrize = prizeLevels2[4];
+        else if (currentQuestionIndex2 >= 10) finalPrize = prizeLevels2[9];
+        endGame(false, finalPrize, prizeLevels2);
       }
-      setTimeout(() => {
-        if (answerIndex === currentQuestion2.correct) {
-          btn.classList.remove("confirmed");
-          btn.classList.add("correct");
-          correctAnswersCount++;
-          playExclusiveEffect(correctAudio, { volume: 0.4 });
-          presenterSpeak("Risposta corretta! Bravo, sei inarrestabile!");
-          document.getElementById("feedback").textContent = "Risposta corretta!";
-          currentPrizeLevel2 = currentQuestionIndex2;
-          updateScoreboard2();
-          announceCurrentPrize2();
-          setTimeout(() => {
-            currentQuestionIndex2++;
-            showQuestion2();
-          }, 7000);
-        } else {
-          btn.classList.remove("confirmed");
-          btn.classList.add("wrong");
-          playExclusiveEffect(wrongAudio, { volume: 0.4 });
-          presenterSpeak("Risposta sbagliata! Non ti abbattere, continua a provare!");
-          document.getElementById("feedback").textContent = "Risposta sbagliata!";
-          setTimeout(() => {
-            let finalPrize = "0 €";
-            if (currentQuestionIndex2 >= 5 && currentQuestionIndex2 < 10) {
-              finalPrize = prizeLevels2[4];
-            } else if (currentQuestionIndex2 >= 10) {
-              finalPrize = prizeLevels2[9];
-            }
-            endGame(false, finalPrize, prizeLevels2);
-          }, 7000);
-        }
-      }, 7000);
     }
   </script>
   
   <!-- Avvio automatico del Main Theme -->
   <script>
-    window.addEventListener("load", () => {
-      const bg = document.getElementById("bgMusic");
-      bg.volume = 0.4;
-      bg.play().catch(e => console.log("Interazione richiesta per il sottofondo."));
-    });
+    // Nessun secondo avvio automatico della musica.
   </script>
   
   <!-- SCRIPT ESTRAZIONE (lavatrice con palline) -->
@@ -1889,6 +1824,7 @@
     }
     
     startStopBtn.addEventListener("click", () => {
+      startSelectionMusic();
       running = true;
       startTime = performance.now();
       lastTimestamp2 = startTime;
@@ -1903,6 +1839,8 @@
   <script>
     let rulesAudio = null;
     function autoStartGame() {
+      ++audioScene;
+      stopAllEffects();
       stopSelectionMusic();
       document.getElementById("nameOverlay").classList.remove("show");
       clearTimeout(nameOverlayTimeout);
@@ -1920,7 +1858,7 @@
       if (!rulesAudio) {
         rulesAudio = createEffectAudio("Who Wants To Be a Millionaire - Lets Play (Sound Fx HQ).mp3");
       }
-      playExclusiveEffect(rulesAudio, { volume: 0.4 });
+      playExclusiveEffect(rulesAudio, { volume: 0.22 });
       const rulesText = "Le regole sono semplici: risponderai a 15 domande. Dopo che il conduttore avrà letto la domanda, verranno elencate le quattro possibili risposte.";
       let utterance = new SpeechSynthesisUtterance(rulesText);
       utterance.lang = "it-IT";
