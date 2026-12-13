@@ -125,21 +125,14 @@
     }
     .show-title {
       min-width: 0;
+      width: 300px;
       margin: 0;
-      color: var(--studio-gold);
-      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
-      font-weight: 850;
-      line-height: 1.05;
-      letter-spacing: 0.035em;
-      text-transform: uppercase;
+      font-size: 1.25rem;
     }
-    .show-title small { color: var(--studio-cyan); font-size: 0.6em; }
-    @supports (background-clip: text) {
-      .show-title span {
-        background: linear-gradient(120deg, #fff5d5 15%, var(--studio-gold) 54%, #8de5fa 100%);
-        background-clip: text;
-        color: transparent;
-      }
+    .show-title img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
     .broadcast-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .voice-control {
@@ -521,15 +514,19 @@
       .broadcast-header {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
-        gap: 0 8px;
+        gap: 3px 8px;
         padding: 5px 8px;
         border-radius: 8px;
       }
-      .show-title { font-size: clamp(1.05rem, 5vw, 1.55rem); }
+      .show-title {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: min(100%, 240px);
+      }
       .broadcast-tools { display: contents; }
       #adminMenuToggle {
         grid-column: 2;
-        grid-row: 1;
+        grid-row: 2;
         margin: 0;
         padding: 5px 8px;
         min-height: 44px;
@@ -538,7 +535,7 @@
       #adminPanel, #endGameScreen, #selectionScreen { padding: 12px; }
       #adminPanel { overflow-wrap: anywhere; }
       .admin-grid input, .admin-grid select, .admin-grid textarea { font-size: 1rem; }
-      .voice-control { grid-column: 1 / -1; min-height: 30px; width: fit-content; font-size: 0.8rem; }
+      .voice-control { grid-column: 1; grid-row: 2; min-height: 44px; width: fit-content; font-size: 0.8rem; }
       .selection-stage { grid-template-columns: minmax(0, 1fr); gap: 4px; }
       .selection-actions h2, #endGameScreen h2 { font-size: 1.1rem; }
       .selection-actions > p { font-size: 0.87rem; line-height: 1.35; }
@@ -617,15 +614,12 @@
       #leaderboardSection table { table-layout: fixed; }
       #leaderboardSection th, #leaderboardSection td { padding: 4px; overflow-wrap: anywhere; }
     }
-    @media (forced-colors: active) {
-      .show-title span { color: CanvasText; }
-    }
   </style>
 </head>
 <body>
   <div id="drawerOverlay"></div>
   <header class="broadcast-header">
-    <h1 class="show-title"><small>Il</small> <span>Milionario</span></h1>
+    <h1 class="show-title"><img src="logo-milionario.webp" alt="Il Milionario" width="936" height="173"></h1>
     <div class="broadcast-tools">
       <label class="voice-control">
         <input id="voiceEnabled" type="checkbox" checked>
