@@ -1421,11 +1421,64 @@
     document.getElementById("playerNameInput").addEventListener("input", event => event.currentTarget.setCustomValidity(""));
   </script>
   
-  <!-- Prompt per doppia conferma -->
+  <!-- Battute del conduttore -->
   <script>
-    function playDefinitivePrompt() {
+    const presenterLines = {
+      question: [
+        ["Cominciamo la scalata!", "Un bel respiro e si parte!", "Apriamo il gioco!", "Pronti a salire?", "Scaldiamo i motori!", "Ecco il primo tratto della scalata!"],
+        ["Adesso il gioco entra nel vivo!", "Qui la sfida si fa interessante!", "Il ritmo è quello giusto!", "La scalata continua!", "Teniamo alta la concentrazione!", "Da qui ogni dettaglio conta!"],
+        ["Siamo nel tratto finale!", "Il traguardo si avvicina!", "Ora siamo in piena volata!", "I premi si fanno pesanti!", "Con calma, il finale è tutto da giocare!", "Manca davvero poco!"],
+      ],
+      confirmation: [
+        ["La facciamo definitiva?", "Ti convince? La accendiamo?", "La teniamo? Confermi?", "Fissiamo la scelta?", "È quella che vuoi giocare?", "Ci fidiamo dell’intuito? Confermi?", "Diamo il via libera a questa risposta?"],
+        ["Ci siamo? Confermi?", "Andiamo avanti con questa?", "Hai valutato le alternative? La accendiamo?", "Fermiamo la scelta su questa?", "La vuoi rendere definitiva?", "È la tua ultima parola?", "Ti va di confermare questa scelta?"],
+        ["La posta è alta. La accendiamo?", "Con calma. È la tua risposta definitiva?", "Questa scelta pesa. La confermi?", "Siamo in volata. Restiamo su questa?", "Vuoi giocartela fino in fondo con questa risposta?", "Decidi tu quando accenderla. Confermi?", "Ultimo sguardo alle opzioni. Teniamo questa?"],
+      ],
+      correct: [
+        ["Bel colpo!", "Si sale!", "Presa in pieno!", "Ottima scelta!", "Ben giocata!", "Un altro passo avanti!"],
+        ["Hai letto bene la domanda!", "Bel ragionamento!", "La scalata prende ritmo!", "Che bella risposta!", "Scelta centrata!", "Hai tenuto il filo!"],
+        ["Che colpo, a questo punto!", "Ci voleva sangue freddo!", "Una risposta da finale!", "Hai retto la pressione!", "E questo era un passaggio impegnativo!", "Che bella volata!"],
+      ],
+      milestone: ["Il traguardo è tuo!", "Hai messo al sicuro il traguardo!", "Ottimo, hai raggiunto una soglia!", "Traguardo superato!", "Una tappa importante è conquistata!"],
+      fiftyFifty: ["Ora è un testa a testa.", "Ne restano due. A te la scelta!", "Due opzioni in gara.", "Abbiamo ristretto il campo a due."],
+      home: ["Sentiamo il parere da casa.", "Ecco il consiglio da casa.", "La telefonata ci lascia un suggerimento.", "Ci arriva un’indicazione da casa."],
+      audience: ["Vediamo che cosa ha scelto il pubblico.", "Il pubblico ha detto la sua.", "Ecco l’indicazione che arriva dalla sala.", "È il momento di leggere il voto."],
+      change: ["Giriamo pagina e ripartiamo.", "Nuova domanda, stesso premio.", "Cambiamo strada per questo gradino.", "Facciamo spazio a una nuova domanda."],
+      win: ["Che partita!", "Hai completato la scalata!", "La vetta è tua!", "Tutte le risposte esatte!", "Una finale da ricordare!"],
+      loss: ["Grazie per aver giocato!", "La prossima scalata ti aspetta!", "Era una bella sfida!", "Ogni partita racconta qualcosa. Ci rivediamo alla prossima!", "È stato un piacere giocare insieme!"],
+      retire: ["Hai scelto di fermarti qui.", "La scalata si chiude qui.", "Chiudiamo la partita a questo punto.", "Ci fermiamo su questo gradino."],
+    };
+    const usedPresenterLines = new Set();
+
+    function presenterPhase(number) {
+      return number <= 5 ? 0 : number <= 10 ? 1 : 2;
+    }
+
+    function pickPresenterLine(lines) {
+      if (!voiceControl.checked) return "";
+      const available = lines.filter(line => !usedPresenterLines.has(line));
+      if (!available.length) return "";
+      const line = available[Math.floor(Math.random() * available.length)];
+      usedPresenterLines.add(line);
+      return line;
+    }
+
+    function addressContestant(line) {
+      const name = selectedPlayer?.replace(/(?<=\p{L})(?=\d)/gu, " ");
+      return line && name ? `${name}, ${line[0].toLocaleLowerCase("it")}${line.slice(1)}` : line;
+    }
+
+    function playDefinitivePrompt(number) {
+      if (!voiceControl.checked) return;
       cancelNarration();
-      void speakFixedLine("narrationConfirmation", "È la tua risposta definitiva? La accendiamo?", 1.2);
+      const classic = "È la tua risposta definitiva? La accendiamo?";
+      if (!usedPresenterLines.has(classic)) {
+        usedPresenterLines.add(classic);
+        void speakFixedLine("narrationConfirmation", classic, 1.2);
+        return;
+      }
+      const prompt = pickPresenterLine(presenterLines.confirmation[presenterPhase(number)]);
+      void speakAndWait(prompt || "Confermi questa risposta?", 1.04, 1.1);
     }
   </script>
   
@@ -1447,7 +1500,7 @@
       }
     }
 
-    function revealQuestionAnswers(question, number, enableAnswers, introduce = false) {
+    function revealQuestionAnswers(question, number, enableAnswers, introduce = false, voiceCue = "") {
       for (const index of question.answers.keys()) {
         const button = document.getElementById("answer" + index);
         button.className = "answer-button";
@@ -1469,10 +1522,10 @@
         return;
       }
       skipQuestionReading.hidden = false;
-      void narrateQuestion(question, number, introduce, finish);
+      void narrateQuestion(question, number, introduce, finish, voiceCue);
     }
 
-    async function narrateQuestion(question, number, introduce, finish) {
+    async function narrateQuestion(question, number, introduce, finish, voiceCue) {
       const { signal } = narration;
       let complete = false;
       try {
@@ -1486,9 +1539,12 @@
           if (!welcomeSpoken) { finish(true); return; }
           startQuestionMusic();
         }
-        const cue = { 1: "Si parte", 6: "Bel ritmo", 11: "Forza, ci siamo quasi" }[number];
-        const name = cue && selectedPlayer?.replace(/(?<=\p{L})(?=\d)/gu, " ");
-        const opening = name ? `${cue}, ${name}! ` : "";
+        let cue = voiceCue;
+        if (!cue && [1, 4, 6, 9, 11, 13, 15].includes(number)) {
+          cue = pickPresenterLine(presenterLines.question[presenterPhase(number)]);
+          if ([1, 6, 11].includes(number)) cue = addressContestant(cue);
+        }
+        const opening = cue ? `${cue} ` : "";
         complete = await speakAndWait(`${opening}Domanda ${number}: ${question.question}`, 1.03, 1.08);
         if (!signal.aborted && complete) {
           playExclusiveEffect(fourAnswersAudio, { volume: 0.55 });
@@ -2090,27 +2146,27 @@
       }
     }
     async function celebrateCorrectAnswer(levels, questionIndex) {
-      const compliment = "Risposta esatta! Complimenti!";
-      document.getElementById("feedback").textContent = compliment;
+      document.getElementById("feedback").textContent = "Risposta esatta! Complimenti!";
       cancelNarration();
       playExclusiveEffect(correctAudio, { volume: 0.28 });
       try {
-        await speakFixedLine("narrationCorrect", compliment);
+        if (questionIndex === 0) {
+          await speakFixedLine("narrationCorrect", "Risposta esatta! Complimenti!");
+        } else {
+          const line = pickPresenterLine(presenterLines.correct[presenterPhase(questionIndex + 1)]);
+          await speakAndWait(`Risposta esatta! ${line}`, 1.04, 1.11);
+        }
       } catch (error) {
         console.warn("Voce del verdetto non disponibile:", error);
       }
       await playShortEffect(applauseAudio, 2400);
+      if (questionIndex === levels.length - 1) return;
       const prize = prizeForLevel(levels, questionIndex);
-      if (questionIndex === levels.length - 1) {
-        const greeting = selectedPlayer ? `Complimenti, ${selectedPlayer.replace(/(?<=\p{L})(?=\d)/gu, " ")}!` : "Complimenti!";
-        await speakAndWait(`${greeting} Hai vinto ${prize}!`, 1.06, 1.12);
-        return;
-      }
-      const milestone = questionIndex === 4 || questionIndex === 9 ? " E il traguardo è al sicuro!" : "";
-      await speakAndWait(`E siamo a ${prize}!${milestone}`, 1.04, 1.08);
+      const milestone = questionIndex === 4 || questionIndex === 9 ? pickPresenterLine(presenterLines.milestone) : "";
+      await speakAndWait(`E siamo a ${prize}! ${milestone}`, 1.04, 1.08);
     }
     
-    function showQuestion(introduce = false) {
+    function showQuestion(introduce = false, voiceCue = "") {
       if (currentQuestionIndex >= activeQuestions.length) {
         const finalPrize = prizeForLevel(prizeLevels, currentPrizeLevel);
         endGame(true, finalPrize, prizeLevels);
@@ -2138,7 +2194,7 @@
         allowAnswer = true;
         updateAnswerControls();
         updateLifelineControls();
-      }, introduce);
+      }, introduce, voiceCue);
     }
     
     function onAnswerClicked(answerIndex) {
@@ -2147,7 +2203,7 @@
         pendingAnswer = answerIndex;
         highlightProvisional(answerIndex);
         playPostAnswerSound();
-        playDefinitivePrompt();
+        playDefinitivePrompt(currentQuestionIndex + 1);
         return;
       }
       if (pendingAnswer !== answerIndex) {
@@ -2155,7 +2211,7 @@
         pendingAnswer = answerIndex;
         highlightProvisional(answerIndex);
         playPostAnswerSound();
-        playDefinitivePrompt();
+        playDefinitivePrompt(currentQuestionIndex + 1);
         return;
       }
       confirmAnswer(answerIndex);
@@ -2231,6 +2287,8 @@
       document.getElementById("feedback").textContent = "50:50. Restano due risposte.";
       await playShortEffect(fiftyFiftyAudio, 7000);
       finishLifeline();
+      const line = pickPresenterLine(presenterLines.fiftyFifty);
+      if (line) presenterSpeak(line);
     }
 
     function resetLifelines() {
@@ -2324,7 +2382,7 @@
       const answer = document.getElementById("answer" + currentQuestion.correct);
       const advice = `Voce da casa simulata: direi la ${answer.dataset.option}, ${answer.textContent}.`;
       feedback.textContent = advice;
-      await speakAndWait(advice);
+      await speakAndWait(`${pickPresenterLine(presenterLines.home)} ${advice}`, 1.02, 1.05);
       finishLifeline();
     }
 
@@ -2348,7 +2406,7 @@
       activeQuestions[currentQuestionIndex] = replacement;
       activeRoundKeys.add(questionKey(replacement));
       lifelineInProgress = false;
-      await showQuestion();
+      showQuestion(false, pickPresenterLine(presenterLines.change));
     }
 
     async function askAudience() {
@@ -2371,15 +2429,15 @@
         return `${option}: ${otherShare + extraVote}%`;
       });
       feedback.textContent = `Voto simulato del pubblico: ${shares.join(" · ")}.`;
-      await speakAndWait(`Nel voto simulato prevale la risposta ${popularAnswer}, con il ${topShare} per cento.`);
+      await speakAndWait(`${pickPresenterLine(presenterLines.audience)} Nel voto simulato prevale la risposta ${popularAnswer}, con il ${topShare} per cento.`, 1.02, 1.05);
       finishLifeline();
     }
     
     function retire() {
-      endGame(false, "0 €");
+      endGame(false, "0 €", prizeLevels, true);
     }
     
-    function endGame(isWin, finalPrize = "", prizeTrack = prizeLevels) {
+    function endGame(isWin, finalPrize = "", prizeTrack = prizeLevels, retired = false) {
       allowAnswer = false;
       cancelNarration();
       document.getElementById("quizContainer").style.display = "none";
@@ -2389,18 +2447,13 @@
       const progressPrize = prizeForLevel(track, progressIndex);
       const resolvedPrize = finalPrize || progressPrize;
       const finalScore = correctAnswersCount * 100;
-      const status = isWin ? "Vittoria" : "Sconfitta";
+      const status = isWin ? "Vittoria" : retired ? "Ritiro" : "Sconfitta";
       const playerName = selectedPlayer || "Anonimo";
-      let msg = "";
-      if (isWin) {
-        msg = `Complimenti ${playerName}, hai vinto ${resolvedPrize}! Punteggio: ${finalScore}`;
-        presenterSpeak(msg);
-      } else {
-        msg = `${playerName}, hai sbagliato e porti a casa ${resolvedPrize}. Punteggio: ${finalScore}`;
-        presenterSpeak(msg);
-      }
+      const result = isWin ? `Hai vinto ${resolvedPrize}!` : `Premio finale: ${resolvedPrize}.`;
+      const line = pickPresenterLine(isWin ? presenterLines.win : retired ? presenterLines.retire : presenterLines.loss);
+      void speakAndWait(`${addressContestant(line)} ${result}`, isWin ? 1.06 : 1, isWin ? 1.12 : 1.02);
       addResultToLeaderboard({ name: playerName, score: finalScore, prize: resolvedPrize, status });
-      document.getElementById("finalScore").textContent = msg;
+      document.getElementById("finalScore").textContent = `${playerName} · ${status}. ${result} Punteggio: ${finalScore}`;
     }
     
     function restartGame() {
@@ -2535,14 +2588,14 @@
       if (pendingAnswer2 === null) {
         pendingAnswer2 = answerIndex;
         highlightProvisional(answerIndex);
-        playDefinitivePrompt();
+        playDefinitivePrompt(currentQuestionIndex2 + 1);
         return;
       }
       if (pendingAnswer2 !== answerIndex) {
         resetAnswerStyles();
         pendingAnswer2 = answerIndex;
         highlightProvisional(answerIndex);
-        playDefinitivePrompt();
+        playDefinitivePrompt(currentQuestionIndex2 + 1);
         return;
       }
       confirmAnswer2(answerIndex);
@@ -2784,6 +2837,7 @@
       stopSelectionMusic();
       document.getElementById("nameOverlay").classList.remove("show");
       clearTimeout(nameOverlayTimeout);
+      usedPresenterLines.clear();
       resetLifelines();
       activeQuestions = round.questions;
       reserveQuestions = round.reserves;
