@@ -113,19 +113,21 @@
     .broadcast-header {
       max-width: 1160px;
       margin-inline: auto;
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
-      gap: 12px;
-      padding: 10px 18px;
-      background: linear-gradient(105deg, #102641, #0b172a 75%);
+      gap: 8px;
+      padding: 5px 18px;
+      background: radial-gradient(ellipse at 50% 45%, #291552, #0b172a 70%);
       border: 1px solid var(--studio-line);
       border-radius: 12px;
       text-align: left;
     }
     .show-title {
+      grid-column: 2;
+      grid-row: 1;
       min-width: 0;
-      width: 300px;
+      width: 134px;
       margin: 0;
       font-size: 1.25rem;
     }
@@ -134,7 +136,14 @@
       width: 100%;
       height: auto;
     }
-    .broadcast-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .broadcast-tools {
+      grid-column: 3;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+    }
     .voice-control {
       display: inline-flex;
       align-items: center;
@@ -512,21 +521,17 @@
       body { padding: 6px; }
       main { margin-top: 8px; }
       .broadcast-header {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 3px 8px;
+        gap: 5px;
         padding: 5px 8px;
         border-radius: 8px;
       }
-      .show-title {
-        grid-column: 1 / -1;
-        justify-self: center;
-        width: min(100%, 240px);
-      }
+      .show-title { width: clamp(98px, 31vw, 124px); }
       .broadcast-tools { display: contents; }
       #adminMenuToggle {
-        grid-column: 2;
-        grid-row: 2;
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+        max-width: 100%;
         margin: 0;
         padding: 5px 8px;
         min-height: 44px;
@@ -535,7 +540,7 @@
       #adminPanel, #endGameScreen, #selectionScreen { padding: 12px; }
       #adminPanel { overflow-wrap: anywhere; }
       .admin-grid input, .admin-grid select, .admin-grid textarea { font-size: 1rem; }
-      .voice-control { grid-column: 1; grid-row: 2; min-height: 44px; width: fit-content; font-size: 0.8rem; }
+      .voice-control { grid-column: 1; grid-row: 1; font-size: 0.8rem; }
       .selection-stage { grid-template-columns: minmax(0, 1fr); gap: 4px; }
       .selection-actions h2, #endGameScreen h2 { font-size: 1.1rem; }
       .selection-actions > p { font-size: 0.87rem; line-height: 1.35; }
@@ -619,7 +624,7 @@
 <body>
   <div id="drawerOverlay"></div>
   <header class="broadcast-header">
-    <h1 class="show-title"><img src="logo-milionario.webp" alt="Il Milionario" width="936" height="173"></h1>
+    <h1 class="show-title"><img src="logo-milionario.webp?v=2" alt="Il Milionario" width="448" height="448"></h1>
     <div class="broadcast-tools">
       <label class="voice-control">
         <input id="voiceEnabled" type="checkbox" checked>
