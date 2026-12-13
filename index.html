@@ -1171,6 +1171,7 @@
       try {
         narratorContext ??= new AudioContext();
         if (narratorContext.state !== "running") narratorContext.resume().catch(() => {});
+        void loadPresenterCue("narrationRules").catch(() => {});
         if (!getItalianMaleVoice()) void getPiperSession();
       } catch {
         // Il quiz è giocabile anche senza sintesi vocale.
@@ -1179,9 +1180,12 @@
 
     function getItalianMaleVoice() {
       const voices = window.speechSynthesis?.getVoices() ?? [];
-      const knownMaleVoice = /\b(?:cosimo|diego|giuseppe|luca|matteo|riccardo|nicola|rinaldo)(?:multilingual)?(?:neural)?\b/i;
+      const knownMaleVoice = /\b(?:giuseppe|marcello|alessio|diego|cosimo|luca|matteo|riccardo|nicola|rinaldo)(?:multilingual)?(?:neural)?\b/i;
       const italianMaleVoices = voices.filter(voice => voice.name !== failedNativeVoice && /^it(?:[-_]|$)/i.test(voice.lang) && knownMaleVoice.test(voice.name));
-      return italianMaleVoices.find(voice => voice.localService) ?? italianMaleVoices[0];
+      return italianMaleVoices.find(voice => /\bgiuseppe/i.test(voice.name))
+        ?? italianMaleVoices.find(voice => /\b(?:marcello|alessio|diego)/i.test(voice.name))
+        ?? italianMaleVoices.find(voice => voice.localService)
+        ?? italianMaleVoices[0];
     }
 
     function cancelNarration() {
@@ -1233,6 +1237,8 @@
     async function speakFixedLine(recordingId, text, pitch = 1) {
       if (!voiceControl.checked) return false;
       const { signal } = narration;
+      if (await playPresenterCue(recordingId, signal)) return !signal.aborted;
+      if (signal.aborted) return false;
       if (await playNarratorRecording(document.getElementById(recordingId), signal)) return !signal.aborted;
       if (signal.aborted) return false;
       return speakAndWait(text, 1, pitch);
@@ -1310,6 +1316,76 @@
       }
     }
 
+    let presenterCueIndex;
+    const presenterAudioBanks = new Map();
+
+    async function loadPresenterCue(key) {
+      presenterCueIndex ??= fetch("audio-conduttore/voce-teatro.json?v=1")
+        .then(response => response.ok ? response.json() : null)
+        .catch(() => null);
+      const segment = (await presenterCueIndex)?.[key];
+      if (!segment || !narratorContext) return null;
+      const [bank, start, duration] = segment;
+      if (!presenterAudioBanks.has(bank)) {
+        const audio = fetch(`audio-conduttore/voce-teatro-${bank}.mp3?v=1`)
+          .then(response => response.ok ? response.arrayBuffer() : null)
+          .then(bytes => bytes ? narratorContext.decodeAudioData(bytes) : null)
+          .catch(() => null);
+        presenterAudioBanks.set(bank, audio);
+      }
+      const buffer = await presenterAudioBanks.get(bank);
+      return buffer && { buffer, start, duration };
+    }
+
+    async function playPresenterCue(key, signal) {
+      if (!key || signal.aborted || narratorContext?.state !== "running") return false;
+      try {
+        const cue = await narratorDeadline(loadPresenterCue(key), 2400, signal);
+        if (!cue || signal.aborted) return false;
+        return await playNarratorBuffer(cue.buffer, signal, 1, cue.start, cue.duration);
+      } catch {
+        return false;
+      }
+    }
+
+    async function speakWithPresenterCue(cue, text = "", rate = 1, pitch = 1) {
+      if (!voiceControl.checked) return false;
+      const { signal } = narration;
+      const recorded = cue && await playPresenterCue(cue, signal);
+      if (signal.aborted) return false;
+      const words = recorded ? text : `${cue} ${text}`.trim();
+      return words ? speakAndWait(words, rate, pitch) : recorded;
+    }
+
+    function playNarratorBuffer(buffer, signal, rate, start = 0, duration = buffer.duration) {
+      if (signal.aborted || narratorContext.state !== "running") return Promise.resolve(false);
+      const source = narratorContext.createBufferSource();
+      source.buffer = buffer;
+      source.playbackRate.value = rate;
+      source.connect(narratorContext.destination);
+      return new Promise(resolve => {
+        function finish(completed) {
+          clearTimeout(timeout);
+          signal.removeEventListener("abort", abort);
+          source.onended = null;
+          source.disconnect();
+          resolve(completed);
+        }
+        function abort() {
+          source.stop();
+          finish(false);
+        }
+        const timeout = setTimeout(abort, duration * 1000 / rate + 5000);
+        source.onended = () => finish(true);
+        signal.addEventListener("abort", abort, { once: true });
+        try {
+          source.start(0, start, duration);
+        } catch {
+          finish(false);
+        }
+      });
+    }
+
     function getPiperSession() {
       if (!piperSession) {
         const loadVoice = async () => {
@@ -1346,28 +1422,7 @@
           return narratorContext.decodeAudioData(await clip.arrayBuffer());
         };
         const buffer = await narratorDeadline(loadClip(), narratorStartupLimit, signal);
-        if (!buffer || signal.aborted || narratorContext.state !== "running") return false;
-        const source = narratorContext.createBufferSource();
-        source.buffer = buffer;
-        source.playbackRate.value = rate;
-        source.connect(narratorContext.destination);
-        return await new Promise(resolve => {
-          function finish(completed) {
-            clearTimeout(timeout);
-            signal.removeEventListener("abort", abort);
-            source.onended = null;
-            source.disconnect();
-            resolve(completed);
-          }
-          const abort = () => {
-            source.stop();
-            finish(false);
-          };
-          const timeout = setTimeout(abort, buffer.duration * 1000 / rate + 5000);
-          source.onended = () => finish(true);
-          source.start();
-          signal.addEventListener("abort", abort, { once: true });
-        });
+        return buffer ? await playNarratorBuffer(buffer, signal, rate) : false;
       } catch (error) {
         console.warn("Riproduzione della voce Riccardo non riuscita:", error);
         return false;
@@ -1478,7 +1533,7 @@
         return;
       }
       const prompt = pickPresenterLine(presenterLines.confirmation[presenterPhase(number)]);
-      void speakAndWait(prompt || "Confermi questa risposta?", 1.04, 1.1);
+      void speakWithPresenterCue(prompt, prompt ? "" : "Confermi questa risposta?", 1.04, 1.1);
     }
   </script>
   
@@ -1542,17 +1597,17 @@
         let cue = voiceCue;
         if (!cue && [1, 4, 6, 9, 11, 13, 15].includes(number)) {
           cue = pickPresenterLine(presenterLines.question[presenterPhase(number)]);
-          if ([1, 6, 11].includes(number)) cue = addressContestant(cue);
         }
-        const opening = cue ? `${cue} ` : "";
-        complete = await speakAndWait(`${opening}Domanda ${number}: ${question.question}`, 1.03, 1.08);
+        const prompt = `Domanda ${number}: ${question.question}`;
+        const namedPrompt = [1, 6, 11].includes(number) ? addressContestant(prompt) : prompt;
+        complete = await speakWithPresenterCue(cue, namedPrompt, 1.02, 1.13);
         if (!signal.aborted && complete) {
           playExclusiveEffect(fourAnswersAudio, { volume: 0.55 });
           for (const [index, answer] of question.answers.entries()) {
             if (signal.aborted) return;
             showAnswer(index, answer);
             const shownAt = performance.now();
-            complete = await speakAndWait(`${"ABCD"[index]}: ${answer}`, 0.95);
+            complete = await speakAndWait(`${"ABCD"[index]}: ${answer}`, 0.95, 1.06);
             if (!complete || signal.aborted) break;
             if (index < question.answers.length - 1) {
               const delay = 3000 - (performance.now() - shownAt);
@@ -2154,7 +2209,7 @@
           await speakFixedLine("narrationCorrect", "Risposta esatta! Complimenti!");
         } else {
           const line = pickPresenterLine(presenterLines.correct[presenterPhase(questionIndex + 1)]);
-          await speakAndWait(`Risposta esatta! ${line}`, 1.04, 1.11);
+          await speakWithPresenterCue(`Risposta esatta! ${line}`.trim(), "", 1.04, 1.11);
         }
       } catch (error) {
         console.warn("Voce del verdetto non disponibile:", error);
@@ -2163,7 +2218,7 @@
       if (questionIndex === levels.length - 1) return;
       const prize = prizeForLevel(levels, questionIndex);
       const milestone = questionIndex === 4 || questionIndex === 9 ? pickPresenterLine(presenterLines.milestone) : "";
-      await speakAndWait(`E siamo a ${prize}! ${milestone}`, 1.04, 1.08);
+      await speakWithPresenterCue(milestone, `E siamo a ${prize}!`, 1.04, 1.08);
     }
     
     function showQuestion(introduce = false, voiceCue = "") {
@@ -2288,7 +2343,7 @@
       await playShortEffect(fiftyFiftyAudio, 7000);
       finishLifeline();
       const line = pickPresenterLine(presenterLines.fiftyFifty);
-      if (line) presenterSpeak(line);
+      if (line) void speakWithPresenterCue(line, "", 1.04, 1.08);
     }
 
     function resetLifelines() {
@@ -2382,7 +2437,7 @@
       const answer = document.getElementById("answer" + currentQuestion.correct);
       const advice = `Voce da casa simulata: direi la ${answer.dataset.option}, ${answer.textContent}.`;
       feedback.textContent = advice;
-      await speakAndWait(`${pickPresenterLine(presenterLines.home)} ${advice}`, 1.02, 1.05);
+      await speakWithPresenterCue(pickPresenterLine(presenterLines.home), advice, 1.02, 1.05);
       finishLifeline();
     }
 
@@ -2429,7 +2484,7 @@
         return `${option}: ${otherShare + extraVote}%`;
       });
       feedback.textContent = `Voto simulato del pubblico: ${shares.join(" · ")}.`;
-      await speakAndWait(`${pickPresenterLine(presenterLines.audience)} Nel voto simulato prevale la risposta ${popularAnswer}, con il ${topShare} per cento.`, 1.02, 1.05);
+      await speakWithPresenterCue(pickPresenterLine(presenterLines.audience), `Nel voto simulato prevale la risposta ${popularAnswer}, con il ${topShare} per cento.`, 1.02, 1.05);
       finishLifeline();
     }
     
@@ -2451,7 +2506,7 @@
       const playerName = selectedPlayer || "Anonimo";
       const result = isWin ? `Hai vinto ${resolvedPrize}!` : `Premio finale: ${resolvedPrize}.`;
       const line = pickPresenterLine(isWin ? presenterLines.win : retired ? presenterLines.retire : presenterLines.loss);
-      void speakAndWait(`${addressContestant(line)} ${result}`, isWin ? 1.06 : 1, isWin ? 1.12 : 1.02);
+      void speakWithPresenterCue(line, addressContestant(result), isWin ? 1.06 : 1, isWin ? 1.12 : 1.02);
       addResultToLeaderboard({ name: playerName, score: finalScore, prize: resolvedPrize, status });
       document.getElementById("finalScore").textContent = `${playerName} · ${status}. ${result} Punteggio: ${finalScore}`;
     }

@@ -1,0 +1,487 @@
+{
+  "narrationRules": [
+    1,
+    0.0,
+    8.4425
+  ],
+  "narrationStart": [
+    1,
+    8.5425,
+    4.59087
+  ],
+  "narrationConfirmation": [
+    1,
+    13.23338,
+    4.71633
+  ],
+  "narrationCorrect": [
+    1,
+    18.04971,
+    2.72463
+  ],
+  "narrationWrong": [
+    1,
+    20.87433,
+    4.75875
+  ],
+  "Cominciamo la scalata!": [
+    1,
+    25.73308,
+    1.67887
+  ],
+  "Un bel respiro e si parte!": [
+    1,
+    27.51196,
+    1.94525
+  ],
+  "Apriamo il gioco!": [
+    1,
+    29.55721,
+    1.68167
+  ],
+  "Pronti a salire?": [
+    1,
+    31.33888,
+    1.68233
+  ],
+  "Scaldiamo i motori!": [
+    1,
+    33.12121,
+    1.73092
+  ],
+  "Ecco il primo tratto della scalata!": [
+    1,
+    34.95213,
+    2.28229
+  ],
+  "Adesso il gioco entra nel vivo!": [
+    1,
+    37.33442,
+    2.20767
+  ],
+  "Qui la sfida si fa interessante!": [
+    1,
+    39.64208,
+    2.13467
+  ],
+  "Il ritmo è quello giusto!": [
+    1,
+    41.87675,
+    1.8035
+  ],
+  "La scalata continua!": [
+    1,
+    43.78025,
+    1.67538
+  ],
+  "Teniamo alta la concentrazione!": [
+    1,
+    45.55562,
+    2.16458
+  ],
+  "Da qui ogni dettaglio conta!": [
+    1,
+    47.82021,
+    1.94912
+  ],
+  "Siamo nel tratto finale!": [
+    1,
+    49.86933,
+    1.76504
+  ],
+  "Il traguardo si avvicina!": [
+    1,
+    51.73438,
+    1.82496
+  ],
+  "Ora siamo in piena volata!": [
+    1,
+    53.65933,
+    1.89346
+  ],
+  "I premi si fanno pesanti!": [
+    1,
+    55.65279,
+    1.89883
+  ],
+  "Con calma, il finale è tutto da giocare!": [
+    1,
+    57.65163,
+    2.73871
+  ],
+  "Manca davvero poco!": [
+    1,
+    60.49033,
+    1.66863
+  ],
+  "La facciamo definitiva?": [
+    1,
+    62.25896,
+    1.87721
+  ],
+  "Ti convince? La accendiamo?": [
+    1,
+    64.23617,
+    2.72438
+  ],
+  "La teniamo? Confermi?": [
+    1,
+    67.06054,
+    2.38463
+  ],
+  "Fissiamo la scelta?": [
+    1,
+    69.54517,
+    1.67325
+  ],
+  "È quella che vuoi giocare?": [
+    1,
+    71.31842,
+    1.83946
+  ],
+  "Ci fidiamo dell’intuito? Confermi?": [
+    1,
+    73.25787,
+    3.08554
+  ],
+  "Diamo il via libera a questa risposta?": [
+    1,
+    76.44342,
+    2.521
+  ],
+  "Ci siamo? Confermi?": [
+    1,
+    79.06442,
+    2.22512
+  ],
+  "Andiamo avanti con questa?": [
+    1,
+    81.38954,
+    1.95683
+  ],
+  "Hai valutato le alternative? La accendiamo?": [
+    1,
+    83.44638,
+    3.73892
+  ],
+  "Fermiamo la scelta su questa?": [
+    1,
+    87.28529,
+    2.10442
+  ],
+  "La vuoi rendere definitiva?": [
+    1,
+    89.48971,
+    2.12383
+  ],
+  "È la tua ultima parola?": [
+    1,
+    91.71354,
+    1.81537
+  ],
+  "Ti va di confermare questa scelta?": [
+    1,
+    93.62892,
+    2.34496
+  ],
+  "La posta è alta. La accendiamo?": [
+    2,
+    0.0,
+    3.01071
+  ],
+  "Con calma. È la tua risposta definitiva?": [
+    2,
+    3.11071,
+    3.5405
+  ],
+  "Questa scelta pesa. La confermi?": [
+    2,
+    6.75121,
+    3.11446
+  ],
+  "Siamo in volata. Restiamo su questa?": [
+    2,
+    9.96567,
+    3.20979
+  ],
+  "Vuoi giocartela fino in fondo con questa risposta?": [
+    2,
+    13.27546,
+    3.26521
+  ],
+  "Decidi tu quando accenderla. Confermi?": [
+    2,
+    16.64067,
+    3.38512
+  ],
+  "Ultimo sguardo alle opzioni. Teniamo questa?": [
+    2,
+    20.12579,
+    3.60167
+  ],
+  "Risposta esatta! Bel colpo!": [
+    2,
+    23.82746,
+    2.70071
+  ],
+  "Risposta esatta! Si sale!": [
+    2,
+    26.62817,
+    2.46071
+  ],
+  "Risposta esatta! Presa in pieno!": [
+    2,
+    29.18887,
+    2.86871
+  ],
+  "Risposta esatta! Ottima scelta!": [
+    2,
+    32.15758,
+    2.79671
+  ],
+  "Risposta esatta! Ben giocata!": [
+    2,
+    35.05429,
+    2.77271
+  ],
+  "Risposta esatta! Un altro passo avanti!": [
+    2,
+    37.927,
+    3.18071
+  ],
+  "Risposta esatta! Hai letto bene la domanda!": [
+    2,
+    41.20771,
+    3.39671
+  ],
+  "Risposta esatta! Bel ragionamento!": [
+    2,
+    44.70442,
+    3.08471
+  ],
+  "Risposta esatta! La scalata prende ritmo!": [
+    2,
+    47.88912,
+    3.34871
+  ],
+  "Risposta esatta! Che bella risposta!": [
+    2,
+    51.33783,
+    3.03671
+  ],
+  "Risposta esatta! Scelta centrata!": [
+    2,
+    54.47454,
+    3.01271
+  ],
+  "Risposta esatta! Hai tenuto il filo!": [
+    2,
+    57.58725,
+    2.98871
+  ],
+  "Risposta esatta! Che colpo, a questo punto!": [
+    2,
+    60.67596,
+    3.58871
+  ],
+  "Risposta esatta! Ci voleva sangue freddo!": [
+    2,
+    64.36467,
+    3.25271
+  ],
+  "Risposta esatta! Una risposta da finale!": [
+    2,
+    67.71738,
+    3.27671
+  ],
+  "Risposta esatta! Hai retto la pressione!": [
+    2,
+    71.09408,
+    3.20471
+  ],
+  "Risposta esatta! E questo era un passaggio impegnativo!": [
+    2,
+    74.39879,
+    3.94871
+  ],
+  "Risposta esatta! Che bella volata!": [
+    2,
+    78.4475,
+    2.86871
+  ],
+  "Il traguardo è tuo!": [
+    2,
+    81.41621,
+    1.68183
+  ],
+  "Hai messo al sicuro il traguardo!": [
+    2,
+    83.19804,
+    2.13779
+  ],
+  "Ottimo, hai raggiunto una soglia!": [
+    2,
+    85.43583,
+    2.33367
+  ],
+  "Traguardo superato!": [
+    2,
+    87.8695,
+    1.58621
+  ],
+  "Una tappa importante è conquistata!": [
+    2,
+    89.55571,
+    2.40313
+  ],
+  "Ora è un testa a testa.": [
+    2,
+    92.05883,
+    1.71346
+  ],
+  "Ne restano due. A te la scelta!": [
+    2,
+    93.87229,
+    2.78967
+  ],
+  "Due opzioni in gara.": [
+    3,
+    0.0,
+    1.6925
+  ],
+  "Abbiamo ristretto il campo a due.": [
+    3,
+    1.7925,
+    2.165
+  ],
+  "Sentiamo il parere da casa.": [
+    3,
+    4.0575,
+    1.92321
+  ],
+  "Ecco il consiglio da casa.": [
+    3,
+    6.08071,
+    1.8735
+  ],
+  "La telefonata ci lascia un suggerimento.": [
+    3,
+    8.05421,
+    2.53675
+  ],
+  "Ci arriva un’indicazione da casa.": [
+    3,
+    10.69096,
+    2.14367
+  ],
+  "Vediamo che cosa ha scelto il pubblico.": [
+    3,
+    12.93463,
+    2.30858
+  ],
+  "Il pubblico ha detto la sua.": [
+    3,
+    15.34321,
+    1.872
+  ],
+  "Ecco l’indicazione che arriva dalla sala.": [
+    3,
+    17.31521,
+    2.5445
+  ],
+  "È il momento di leggere il voto.": [
+    3,
+    19.95971,
+    1.99079
+  ],
+  "Giriamo pagina e ripartiamo.": [
+    3,
+    22.0505,
+    2.22863
+  ],
+  "Nuova domanda, stesso premio.": [
+    3,
+    24.37912,
+    2.36279
+  ],
+  "Cambiamo strada per questo gradino.": [
+    3,
+    26.84192,
+    2.33246
+  ],
+  "Facciamo spazio a una nuova domanda.": [
+    3,
+    29.27437,
+    2.33179
+  ],
+  "Che partita!": [
+    3,
+    31.70617,
+    1.68654
+  ],
+  "Hai completato la scalata!": [
+    3,
+    33.49271,
+    1.83963
+  ],
+  "La vetta è tua!": [
+    3,
+    35.43233,
+    1.67571
+  ],
+  "Tutte le risposte esatte!": [
+    3,
+    37.20804,
+    1.75858
+  ],
+  "Una finale da ricordare!": [
+    3,
+    39.06663,
+    1.75642
+  ],
+  "Grazie per aver giocato!": [
+    3,
+    40.92304,
+    1.87246
+  ],
+  "La prossima scalata ti aspetta!": [
+    3,
+    42.8955,
+    2.22267
+  ],
+  "Era una bella sfida!": [
+    3,
+    45.21817,
+    1.72304
+  ],
+  "Ogni partita racconta qualcosa. Ci rivediamo alla prossima!": [
+    3,
+    47.04121,
+    4.18167
+  ],
+  "È stato un piacere giocare insieme!": [
+    3,
+    51.32288,
+    2.41892
+  ],
+  "Hai scelto di fermarti qui.": [
+    3,
+    53.84179,
+    1.90767
+  ],
+  "La scalata si chiude qui.": [
+    3,
+    55.84946,
+    1.83846
+  ],
+  "Chiudiamo la partita a questo punto.": [
+    3,
+    57.78792,
+    2.28
+  ],
+  "Ci fermiamo su questo gradino.": [
+    3,
+    60.16792,
+    2.06217
+  ]
+}
