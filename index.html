@@ -128,7 +128,7 @@
       grid-column: 2;
       grid-row: 1;
       min-width: 0;
-      width: 134px;
+      width: 244px;
       margin: 0;
       font-size: 1.25rem;
     }
@@ -136,6 +136,7 @@
       display: block;
       width: 100%;
       height: auto;
+      border-radius: 6px;
     }
     .broadcast-tools {
       grid-column: 3;
@@ -526,7 +527,7 @@
         padding: 5px 8px;
         border-radius: 8px;
       }
-      .show-title { width: clamp(98px, 31vw, 124px); }
+      .show-title { width: clamp(150px, 34vw, 220px); }
       .broadcast-tools { display: contents; }
       #adminMenuToggle {
         grid-column: 3;
@@ -620,12 +621,27 @@
       #leaderboardSection table { table-layout: fixed; }
       #leaderboardSection th, #leaderboardSection td { padding: 4px; overflow-wrap: anywhere; }
     }
+    @media (max-width: 480px) {
+      .broadcast-header { grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; }
+      .show-title {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: clamp(150px, 52vw, 194px);
+      }
+      #adminMenuToggle { grid-column: 2; grid-row: 2; }
+      .voice-control { grid-row: 2; }
+    }
   </style>
 </head>
 <body>
   <div id="drawerOverlay"></div>
   <header class="broadcast-header">
-    <h1 class="show-title"><img src="logo-milionario.webp?v=2" alt="Il Milionario" width="448" height="448"></h1>
+    <h1 class="show-title">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="logo-milionario-statico.webp">
+        <img src="logo-milionario.webp?v=3" alt="Chi vuol essere Milionario" width="352" height="198">
+      </picture>
+    </h1>
     <div class="broadcast-tools">
       <label class="voice-control">
         <input id="voiceEnabled" type="checkbox" checked>
