@@ -441,13 +441,6 @@
     }
     .broadcast-bust--featured::after { border-radius: 45% 45% 12px 12px / 46px 46px 12px 12px; }
     .broadcast-bust--featured .bust-caption { font-size: 0.9rem; }
-    #currentScore {
-      border-bottom: 1px solid var(--studio-line);
-      color: var(--studio-muted);
-      padding: 7px 2px;
-      font-variant-numeric: tabular-nums;
-      font-size: 0.9rem;
-    }
     #feedback { margin-top: 10px; font-size: 1.05rem; }
     .lifelines {
       margin-top: 20px;
@@ -564,7 +557,7 @@
       .quiz-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
       .quiz-header {
         display: grid;
-        grid-template-columns: 1fr 1.15fr minmax(0, auto);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 5px;
         margin-bottom: 8px;
       }
@@ -584,7 +577,6 @@
         padding: 58px 12px 18px;
         font-size: clamp(1.25rem, 5vw, 1.8rem);
       }
-      #currentScore { max-width: 6rem; padding: 5px 2px; font-size: 0.74rem; }
       .question-box {
         padding: 8px 9px;
         margin-bottom: 9px;
@@ -841,7 +833,6 @@
         <div class="broadcast-bust broadcast-bust--progress">
           <strong id="questionProgress"></strong>
         </div>
-        <span id="currentScore"></span>
       </div>
       <div class="quiz-layout">
       <div>
@@ -1328,7 +1319,14 @@
       const signal = narration.signal;
       try {
         let voice = typeof SpeechSynthesisUtterance === "function" ? getItalianMaleVoice() : undefined;
-        for (const chunk of splitSpeech(text)) {
+        const spokenText = text
+          .replace(/²/gu, " al quadrato")
+          .replace(/³/gu, " al cubo")
+          .replace(/−/gu, " meno ")
+          .replace(/\+/gu, " più ")
+          .replace(/=/gu, " uguale a ")
+          .replace(/(?<=\d)(?=[xy]\b)/gu, " ");
+        for (const chunk of splitSpeech(spokenText)) {
           if (signal.aborted) return false;
           if (voice && await speakChunk(chunk, rate, pitch, voice, signal)) continue;
           if (voice && !signal.aborted) failedNativeVoice = voice.name;
@@ -1423,12 +1421,15 @@
           const rulesSpoken = await speakFixedLine("narrationRules", rules);
           if (signal.aborted) return;
           if (!rulesSpoken) { finish(true); return; }
-          const welcomeSpoken = await speakFixedLine("narrationStart", "Iniziamo il quiz. Buona fortuna!");
+          const welcomeSpoken = await speakFixedLine("narrationStart", "Eccoci! Giochiamo. Buona fortuna!", 1.1);
           if (signal.aborted) return;
           if (!welcomeSpoken) { finish(true); return; }
           startQuestionMusic();
         }
-        complete = await speakAndWait(`Domanda ${number}: ${question.question}`);
+        const cue = { 1: "Si parte", 6: "Bel ritmo", 11: "Forza, ci siamo quasi" }[number];
+        const name = cue && selectedPlayer?.replace(/(?<=\p{L})(?=\d)/gu, " ");
+        const opening = name ? `${cue}, ${name}! ` : "";
+        complete = await speakAndWait(`${opening}Domanda ${number}: ${question.question}`, 1.03, 1.08);
         if (!signal.aborted && complete) {
           playExclusiveEffect(fourAnswersAudio, { volume: 0.55 });
           for (const [index, answer] of question.answers.entries()) {
@@ -1622,6 +1623,10 @@
       return questionDifficultyLevels.includes(question.difficulty) ? question.difficulty : 0;
     }
 
+    function questionStep(question) {
+      return questionDifficultyLevels.includes(question.difficultyStep) ? question.difficultyStep : 2;
+    }
+
     function buildRound(questions, previousQuestions = new Set()) {
       const unique = [...new Map(questions.map(question => [questionKey(question), question])).values()];
       const fresh = shuffleArray(unique.filter(question => !previousQuestions.has(questionKey(question))));
@@ -1643,7 +1648,10 @@
           group.push(...remaining.splice(unclassified >= 0 ? unclassified : nearestBand, 1));
         }
       });
-      return { questions: groups.flatMap(shuffleArray), reserves: remaining };
+      return {
+        questions: groups.flatMap(group => group.sort((a, b) => questionStep(a) - questionStep(b))),
+        reserves: remaining,
+      };
     }
 
     function loadLeaderboard() {
@@ -1755,7 +1763,13 @@
               Array.isArray(q.answers) && q.answers.length === 4 &&
               q.answers.every(answer => typeof answer === "string" && answer.trim()) &&
               Number.isInteger(q.correct) && q.correct >= 0 && q.correct < q.answers.length)
-            .map(q => ({ question: q.question, answers: q.answers, correct: q.correct, difficulty: questionBand(q) }))
+            .map(q => ({
+              question: q.question,
+              answers: q.answers,
+              correct: q.correct,
+              difficulty: questionBand(q),
+              difficultyStep: questionStep(q),
+            }))
         }))
         .filter(entry => entry.questions.length);
     }
@@ -1798,7 +1812,7 @@
       const request = new AbortController();
       const timeout = setTimeout(() => request.abort(), 5000);
       try {
-        const response = await fetch("questions.json?v=5", { cache: "no-cache", signal: request.signal });
+        const response = await fetch("questions.json?v=6", { cache: "no-cache", signal: request.signal });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const payload = await response.json();
         const quiz = new URLSearchParams(window.location.search).get("quiz");
@@ -2006,7 +2020,6 @@
       updateScoreboard();
     }
     function updateScoreboard() {
-      document.getElementById("currentScore").textContent = `Punteggio: ${correctAnswersCount * 100}`;
       for (let i = 0; i < prizeLevels.length; i++) {
         const li = document.getElementById("score-" + i);
         if (li) li.classList.remove("active");
@@ -2029,11 +2042,12 @@
       await playShortEffect(applauseAudio, 2400);
       const prize = prizeForLevel(levels, questionIndex);
       if (questionIndex === levels.length - 1) {
-        await speakAndWait(`Complimenti, hai vinto ${prize}!`);
+        const greeting = selectedPlayer ? `Complimenti, ${selectedPlayer.replace(/(?<=\p{L})(?=\d)/gu, " ")}!` : "Complimenti!";
+        await speakAndWait(`${greeting} Hai vinto ${prize}!`, 1.06, 1.12);
         return;
       }
-      const milestone = questionIndex === 4 || questionIndex === 9 ? " Traguardo garantito!" : "";
-      await speakAndWait(`Hai raggiunto ${prize}.${milestone}`);
+      const milestone = questionIndex === 4 || questionIndex === 9 ? " E il traguardo è al sicuro!" : "";
+      await speakAndWait(`E siamo a ${prize}!${milestone}`, 1.04, 1.08);
     }
     
     function showQuestion(introduce = false) {
@@ -2256,7 +2270,10 @@
 
     function replacementQuestionIndex() {
       const question = activeQuestions[currentQuestionIndex];
-      return question ? reserveQuestions.findIndex(candidate => questionBand(candidate) === questionBand(question)) : -1;
+      if (!question) return -1;
+      const sameBand = candidate => questionBand(candidate) === questionBand(question);
+      const sameStep = reserveQuestions.findIndex(candidate => sameBand(candidate) && questionStep(candidate) === questionStep(question));
+      return sameStep >= 0 ? sameStep : reserveQuestions.findIndex(sameBand);
     }
 
     async function changeQuestion() {
