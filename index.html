@@ -3,32 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>Chi Vuol Essere Milionario - Versione Integrata</title>
+  <title>Il Milionario</title>
   <script type="importmap">
     {"imports":{"onnxruntime-web/wasm":"./narrator-onnx.js"}}
   </script>
   <style>
     /* --- STILI GENERALI --- */
+    :root {
+      --studio-night: #081426;
+      --studio-panel: #10233d;
+      --studio-cyan: #7fe6f5;
+      --studio-gold: #f3cb76;
+      --studio-muted: #b7c8df;
+      --studio-line: #344c65;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Arial, sans-serif;
-      background: url("https://steamuserimages-a.akamaihd.net/ugc/1876325938910021007/01FF3242B2E50780414912203B3B89C7DF0E2EA6/?imw=637&imh=358&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true") no-repeat center center fixed;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      /* Fondale originale generato con ImageGen.
+         Prompt: Create an original photorealistic empty television quiz studio as a widescreen website background. Dark midnight navy broadcast set, an asymmetric pair of angular metallic LED frames at the far edges, restrained cyan beams and a few thin champagne-gold accents, dark satin stage floor with dim reflections. Wide shot, straight-on audience viewpoint, keep the central two thirds very dark and uncluttered for legible quiz controls. Premium live television production lighting. No people, no furniture in the center, no screens with content, no lettering, no logos, no watermark. Create a distinct stage design with angular architectural forms. Landscape. */
+      background: #070e1c url("studio-quiz.webp") no-repeat center top fixed;
       background-size: cover;
-      color: #fff;
+      color: #f2f7ff;
       text-align: center;
-      padding: 20px;
+      padding: 18px 20px;
+    }
+    main { max-width: 1160px; margin: 16px auto 0; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--studio-cyan);
+      outline-offset: 3px;
     }
     /* --- PANNELLO AMMINISTRAZIONE --- */
     #adminMenuToggle {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      z-index: 1100;
-      background: #0e4a92;
-      border: 2px solid gold;
-      color: #fff;
-      font-weight: bold;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      border: 1px solid var(--studio-line);
+      background: #142743;
+      color: #f2f7ff;
+      font-weight: 650;
     }
     #drawerOverlay {
       position: fixed;
@@ -91,18 +102,66 @@
     details.admin-subject { margin-top: 8px; }
     details.admin-subject summary { cursor: pointer; font-weight: bold; }
 
-    header { background-color: #001f3c; padding: 10px; }
-    header h1 { font-size: 2rem; margin: 0; }
-    header img { max-width: 150px; margin-bottom: 10px; }
+    .broadcast-header {
+      max-width: 1160px;
+      margin-inline: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      background: linear-gradient(105deg, #102641, #0b172a 75%);
+      border: 1px solid var(--studio-line);
+      border-radius: 12px;
+      text-align: left;
+    }
+    .show-title {
+      min-width: 0;
+      margin: 0;
+      color: var(--studio-gold);
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 850;
+      line-height: 1.05;
+      letter-spacing: 0.035em;
+      text-transform: uppercase;
+    }
+    .show-title small { color: var(--studio-cyan); font-size: 0.6em; }
+    @supports (background-clip: text) {
+      .show-title span {
+        background: linear-gradient(120deg, #fff5d5 15%, var(--studio-gold) 54%, #8de5fa 100%);
+        background-clip: text;
+        color: transparent;
+      }
+    }
+    .broadcast-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .voice-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      color: var(--studio-muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    #voiceEnabled { accent-color: var(--studio-cyan); }
 
     /* --- SCHERMATA DI SELEZIONE --- */
     #selectionScreen {
       padding: 20px;
-      background: rgba(0,0,0,0.6);
-      border-radius: 10px;
+      background: linear-gradient(145deg, rgba(13, 30, 53, .96), rgba(7, 17, 33, .9));
+      border: 1px solid var(--studio-line);
+      border-radius: 14px;
       margin-bottom: 20px;
     }
-    .voice-control { display: inline-flex; gap: 8px; align-items: center; margin: 12px 0; }
+    .selection-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(12px, 4vw, 42px);
+      align-items: center;
+    }
+    .selection-actions { text-align: left; }
+    .selection-actions h2 { font-size: clamp(1.2rem, 2.6vw, 1.75rem); }
+    .selection-actions > p { margin: 5px 0 0; color: var(--studio-muted); line-height: 1.4; }
     /* Selezione manuale */
     #manualSelection { margin-top: 20px; }
     #playerNameInput {
@@ -116,23 +175,26 @@
     #startManualBtn {
       padding: 10px 20px;
       font-size: 1rem;
-      background: #4CAF50;
-      color: #fff;
+      background: var(--studio-gold);
+      color: #102039;
       border: none;
       border-radius: 5px;
       cursor: pointer;
     }
-    #startManualBtn:hover { background: #45a049; }
+    #startManualBtn:hover { background: #ffe4a8; }
     
     /* Lavatrice per estrazione */
     #washer {
       position: relative;
-      width: min(400px, 100%);
+      width: min(360px, 100%);
       aspect-ratio: 1;
       margin: 20px auto;
-      border: 4px solid #333;
+      border: 4px solid #56c2e0;
       border-radius: 50%;
-      background: radial-gradient(circle at 50% 50%, #ffffff 10%, #dddddd 90%);
+      background:
+        repeating-radial-gradient(circle, transparent 0 23px, #173651 24px, transparent 25px 35px),
+        radial-gradient(circle at 50% 48%, #153e62, #071629 73%);
+      box-shadow: inset 0 0 18px #204a70, 0 0 26px #1486ad50;
       overflow: hidden;
     }
     /* Foro grafico */
@@ -144,7 +206,7 @@
       transform: translateX(-50%);
       width: 50px;
       height: 20px;
-      background: #333;
+      background: var(--studio-gold);
       border-radius: 10px 10px 0 0;
     }
     .ball {
@@ -157,8 +219,10 @@
       align-items: center;
       justify-content: center;
       font-size: 11px;
-      font-weight: bold;
-      box-shadow: 0 0 4px rgba(0,0,0,0.3);
+      font-weight: 700;
+      background: linear-gradient(#1b3653, #0c192c);
+      border: 1px solid var(--ball-accent);
+      box-shadow: 0 0 5px var(--ball-accent);
       user-select: none;
     }
     .controls { margin: 20px 0; }
@@ -166,16 +230,18 @@
       font-size: 16px;
       padding: 10px 20px;
       margin: 5px;
-      background: #4CAF50;
-      color: white;
+      background: #1a3655;
+      color: #f2f7ff;
       border: none;
       cursor: pointer;
       border-radius: 6px;
     }
-    button:hover { background: #45a049; }
+    button:hover { background: #254c75; }
+    #start-stop-btn { margin-left: 0; border: 1px solid #62849f; color: #e2fbff; }
     button:disabled { opacity: 0.65; cursor: not-allowed; }
-    #result { font-size: 18px; min-height: 24px; margin-bottom: 20px; color: #fff; }
-    #selectedName { margin-top: 20px; font-size: 24px; color: #fff; }
+    #result { color: var(--studio-muted); }
+    #selectedName { font-size: 1rem; color: var(--studio-cyan); }
+    #result:empty, #selectedName:empty, #catalogStatus:empty, #feedback:empty { display: none; }
 
     /* Sovraimpressione del nome estratto */
     #nameOverlay {
@@ -184,12 +250,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at center, rgba(0, 40, 90, 0.75), rgba(0, 0, 0, 0.85));
-      color: #ffd700;
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-shadow: 0 0 10px rgba(255, 215, 0, 0.9), 0 0 20px rgba(14, 74, 146, 0.8);
+      background: radial-gradient(circle, rgba(16, 44, 71, .85), rgba(2, 8, 18, .96));
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.4s ease;
@@ -205,25 +266,27 @@
     #quizContainer {
       --quiz-padding: 20px;
       display: none;
-      background: rgba(0,0,0,0.6);
+      background: linear-gradient(145deg, rgba(13, 30, 53, .94), rgba(7, 17, 33, .94));
+      border: 1px solid var(--studio-line);
       padding: var(--quiz-padding);
       border-radius: 10px;
       margin-bottom: 20px;
     }
     .quiz-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(150px, 210px);
+      grid-template-columns: minmax(0, 1fr) minmax(155px, 190px);
       align-items: start;
       gap: 20px;
     }
-    .quiz-header { flex-wrap: wrap; gap: 8px 20px; }
     /* Nuovo stile per il box della domanda */
     .question-box {
-      background-color: #00264d;
-      border: 2px solid gold;
+      background: linear-gradient(150deg, #1a3957, #101e36 72%);
+      border: 1px solid var(--studio-gold);
       padding: 20px;
       border-radius: 15px;
-      font-size: 24px;
+      font-size: clamp(1.2rem, 2.1vw, 1.5rem);
+      font-weight: 650;
+      line-height: 1.35;
       margin-bottom: 20px;
       position: relative;
       z-index: 1;
@@ -250,18 +313,18 @@
       inset-inline: calc(0px - var(--quiz-padding));
       transform: translateY(-50%);
       height: 2px;
-      background: gold;
+      background: var(--studio-gold);
       pointer-events: none;
       z-index: 0;
     }
     /* Stile per i pulsanti risposte */
     .answer-button {
       min-width: 0;
-      background-color: #003366;
-      border: 2px solid gold;
-      padding: 15px 15px 15px 40px;
+      background-color: #162d49;
+      border: 1px solid #cfa563;
+      padding: 14px 14px 14px 46px;
       text-align: left;
-      font-size: 20px;
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
       border-radius: 20px;
       cursor: pointer;
       position: relative;
@@ -274,35 +337,105 @@
     .answer-button::before {
       content: attr(data-option);
       position: absolute;
-      left: 10px;
+      left: 12px;
       top: 50%;
       transform: translateY(-50%);
       font-weight: bold;
-      color: gold;
+      color: #ffe5a7;
+      display: grid;
+      place-items: center;
+      inline-size: 24px;
+      block-size: 24px;
+      border-radius: 7px;
+      background: #090f20;
+      font-size: 0.8rem;
     }
     .answer-button:hover {
-      background-color: #336699;
+      background-color: #234866;
     }
     /* Stati dinamici per la risposta */
     .answer-button.selected {
-      background-color: #ffcc00; /* Giallo per la scelta provvisoria */
+      background-color: #f3cb76;
       color: #000;
     }
     .answer-button.confirmed {
-      background-color: orange; /* Arancione per la risposta confermata in attesa dell’esito */
-      color: #fff;
+      background-color: #eeb05c;
+      color: #101927;
     }
     .answer-button.correct {
-      background-color: #008000;
+      background-color: #126547;
     }
     .answer-button.wrong {
-      background-color: #990000;
+      background-color: #932a44;
       color: #fff;
     }
     
     /* Altri stili per il quiz rimangono invariati */
-    .quiz-header { display: flex; justify-content: center; align-items: center; margin-bottom: 10px; font-size: 1.2rem; }
-    #feedback { min-height: 30px; margin-top: 10px; font-size: 1.2rem; }
+    .quiz-header {
+      display: flex;
+      justify-content: center;
+      align-items: end;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-bottom: 14px;
+    }
+    .broadcast-bust {
+      --bust-light: var(--studio-cyan);
+      --head-size: 24px;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      justify-items: center;
+      align-content: end;
+      min-width: 0;
+      width: clamp(8rem, 20vw, 11rem);
+      min-height: 70px;
+      padding: calc(var(--head-size) + 10px) 10px 8px;
+      font-size: 0.95rem;
+    }
+    .broadcast-bust::before, .broadcast-bust::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid var(--bust-light);
+      background: linear-gradient(145deg, #244864, #0c1a31 75%);
+      pointer-events: none;
+    }
+    .broadcast-bust::before {
+      top: 0;
+      left: 50%;
+      width: var(--head-size);
+      height: var(--head-size);
+      transform: translateX(-50%);
+      border-radius: 50%;
+    }
+    .broadcast-bust::after {
+      top: calc(var(--head-size) + 1px);
+      bottom: 0;
+      left: 0;
+      right: 0;
+      border-radius: 45% 45% 7px 7px / 18px 18px 7px 7px;
+    }
+    .broadcast-bust--progress { --bust-light: var(--studio-gold); }
+    .broadcast-bust strong { color: #f4f9ff; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
+    .bust-caption { font-size: 0.7rem; color: var(--bust-light); line-height: 1.1; }
+    .broadcast-bust--featured {
+      --head-size: 70px;
+      width: min(320px, 86vw);
+      min-height: 188px;
+      padding-bottom: 24px;
+      font-size: clamp(1.4rem, 5vw, 2.8rem);
+    }
+    .broadcast-bust--featured::after { border-radius: 45% 45% 12px 12px / 46px 46px 12px 12px; }
+    .broadcast-bust--featured .bust-caption { font-size: 0.9rem; }
+    #currentScore {
+      border-bottom: 1px solid var(--studio-line);
+      color: var(--studio-muted);
+      padding: 7px 2px;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+    }
+    #feedback { margin-top: 10px; font-size: 1.05rem; }
     .lifelines {
       margin-top: 20px;
       display: flex;
@@ -314,39 +447,41 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #ff9933;
-      color: #000;
+      background: #162a45;
+      border: 1px solid #50738f;
+      color: #ecf8ff;
       padding: 10px 15px;
       border-radius: 8px;
       cursor: pointer;
     }
-    .lifeline-button svg { width: 20px; height: 20px; flex: none; }
-    .lifeline-button:disabled { background: #999; cursor: not-allowed; }
+    .lifeline-button svg { width: 20px; height: 20px; flex: none; color: var(--studio-cyan); }
+    .lifeline-button:disabled { cursor: not-allowed; }
     #lifelineTimer { margin-top: 4px; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
-    #btnRetire { background: #e74c3c; color: #fff; margin-top: 15px; }
+    #btnRetire { background: #53263a; color: #fff; margin-top: 12px; }
     .scoreboard {
-      margin-top: 20px;
-      background: rgba(0,0,0,0.2);
+      background: #091528;
+      border: 1px solid var(--studio-line);
       padding: 10px;
-      border-radius: 8px;
+      border-radius: 10px;
       max-width: 300px;
       width: 100%;
       margin: 0 auto;
     }
+    .scoreboard h2 { text-align: left; color: var(--studio-muted); font-size: 0.85rem; margin-bottom: 5px; }
     .scoreboard ul { list-style: none; padding: 0; margin: 0; }
     .scoreboard li { 
       padding: 5px;
-      border-bottom: 1px solid #ccc;
+      border-bottom: 1px solid #21374e;
       display: flex;
       justify-content: space-between;
     }
-    .scoreboard li.milestone { background: #ffc107; color: #000; }
-    .scoreboard li.active { background: #00bcd4 !important; color: #fff !important; }
+    .scoreboard li.milestone { color: #ffe1a0; font-weight: 750; }
+    .scoreboard li.active { background: var(--studio-gold); color: #101927; border-radius: 4px; font-weight: 800; }
     /* Classifica giocatori */
     #leaderboardSection {
       margin-top: 20px;
-      background: rgba(0, 0, 0, 0.6);
-      border: 2px solid gold;
+      background: rgba(6, 16, 32, 0.78);
+      border: 1px solid var(--studio-line);
       border-radius: 10px;
       padding: 16px;
       text-align: left;
@@ -374,29 +509,31 @@
     @media (max-width: 720px), (max-width: 950px) and (max-height: 520px) {
       html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       body { padding: 6px; }
-      header {
+      main { margin-top: 8px; }
+      .broadcast-header {
         display: grid;
-        grid-template-columns: clamp(34px, 10vw, 52px) minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 8px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0 8px;
+        padding: 5px 8px;
         border-radius: 8px;
-        text-align: left;
       }
-      header img { display: block; width: 100%; margin: 0; }
-      header h1 { font-size: clamp(1rem, 3.8vw, 1.25rem); line-height: 1.15; }
+      .show-title { font-size: clamp(1.05rem, 5vw, 1.55rem); }
+      .broadcast-tools { display: contents; }
       #adminMenuToggle {
-        position: static;
+        grid-column: 2;
+        grid-row: 1;
         margin: 0;
-        padding: 6px 8px;
+        padding: 5px 8px;
         min-height: 44px;
-        font-size: 0.8rem;
+        font-size: 0.75rem;
       }
       #adminPanel, #endGameScreen, #selectionScreen { padding: 12px; }
+      #adminPanel { overflow-wrap: anywhere; }
       .admin-grid input, .admin-grid select, .admin-grid textarea { font-size: 1rem; }
-      .voice-control { min-height: 40px; margin: 0; font-size: 0.95rem; }
-      #selectionScreen h2, #endGameScreen h2 { font-size: 1.2rem; }
-      #selectionScreen > p { margin-top: 4px; line-height: 1.35; }
+      .voice-control { grid-column: 1 / -1; min-height: 30px; width: fit-content; font-size: 0.8rem; }
+      .selection-stage { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .selection-actions h2, #endGameScreen h2 { font-size: 1.1rem; }
+      .selection-actions > p { font-size: 0.87rem; line-height: 1.35; }
       #manualSelection {
         display: flex;
         flex-wrap: wrap;
@@ -405,32 +542,52 @@
         margin-top: 10px;
       }
       #playerNameInput { flex: 1 1 10rem; min-width: 0; min-height: 44px; margin: 0; }
-      #startManualBtn, #start-stop-btn { min-height: 44px; margin: 0; padding: 8px 12px; }
-      #washer { width: min(16rem, 100%); margin: 10px auto; }
-      .controls { margin: 10px 0; }
-      #result, #selectedName { margin: 4px 0 0; font-size: 1rem; }
-      #result:empty, #selectedName:empty, #catalogStatus:empty, #feedback:empty { display: none; }
-      #nameOverlay { padding: 8px; overflow-wrap: anywhere; font-size: clamp(2rem, 8vw, 3rem); }
-      #quizContainer { --quiz-padding: 12px; }
+      #startManualBtn, #start-stop-btn { min-height: 44px; margin: 0; padding: 8px 12px; font-size: 0.9rem; }
+      #washer { width: min(15rem, 100%); margin: 9px auto; }
+      .controls { margin: 8px 0; }
+      #result, #selectedName { margin: 4px 0 0; font-size: 0.9rem; }
+      #nameOverlay { padding: 8px; }
+      #quizContainer { --quiz-padding: 10px; }
       .quiz-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-      .quiz-header { gap: 4px 10px; margin-bottom: 8px; font-size: 0.92rem; }
-      .quiz-header span { overflow-wrap: anywhere; }
+      .quiz-header {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr minmax(0, auto);
+        gap: 5px;
+        margin-bottom: 8px;
+      }
+      .broadcast-bust {
+        --head-size: 18px;
+        width: 100%;
+        min-height: 52px;
+        padding: 24px 4px 4px;
+        font-size: 0.79rem;
+        line-height: 1.2;
+      }
+      .bust-caption { font-size: 0.65rem; }
+      .broadcast-bust--featured {
+        --head-size: 50px;
+        width: min(260px, 82vw);
+        min-height: 142px;
+        padding: 58px 12px 18px;
+        font-size: clamp(1.25rem, 5vw, 1.8rem);
+      }
+      #currentScore { max-width: 6rem; padding: 5px 2px; font-size: 0.74rem; }
       .question-box {
-        padding: 10px;
-        margin-bottom: 10px;
-        font-size: clamp(1.05rem, 4.6vw, 1.3rem);
+        padding: 8px 9px;
+        margin-bottom: 9px;
+        font-size: clamp(0.98rem, 3.8vw, 1.12rem);
         line-height: 1.3;
       }
       .answers, .answer-row { gap: 8px; }
       .answer-button {
         margin: 0;
-        padding: 8px 8px 8px 27px;
+        padding: 7px 7px 7px 31px;
         min-height: 44px;
-        font-size: 1rem;
+        font-size: 0.94rem;
         line-height: 1.2;
       }
-      .answer-button::before { left: 8px; }
-      #feedback { min-height: 0; font-size: 1rem; }
+      .answer-button::before { left: 7px; inline-size: 18px; block-size: 18px; font-size: 0.7rem; }
+      #feedback, #narratorStatus { font-size: 0.9rem; }
       .lifelines {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -443,7 +600,7 @@
         min-height: 44px;
         margin: 0;
         padding: 6px;
-        font-size: 0.875rem;
+        font-size: 0.84rem;
         line-height: 1.15;
       }
       .lifeline-button svg { width: 18px; height: 18px; }
@@ -452,20 +609,24 @@
       #leaderboardSection table { table-layout: fixed; }
       #leaderboardSection th, #leaderboardSection td { padding: 4px; overflow-wrap: anywhere; }
     }
+    @media (forced-colors: active) {
+      .show-title span { color: CanvasText; }
+    }
   </style>
 </head>
 <body>
   <div id="drawerOverlay"></div>
-  <header>
-    <img src="https://upload.wikimedia.org/wikipedia/en/4/4e/WWTBAMUS2020Logo.png" alt="Logo Chi Vuol Essere Milionario">
-    <h1>Chi Vuol Essere Milionario</h1>
-    <button id="adminMenuToggle" aria-controls="adminPanel" aria-expanded="false">Gestisci domande</button>
+  <header class="broadcast-header">
+    <h1 class="show-title"><small>Il</small> <span>Milionario</span></h1>
+    <div class="broadcast-tools">
+      <label class="voice-control">
+        <input id="voiceEnabled" type="checkbox" checked>
+        Voce del conduttore
+      </label>
+      <button id="adminMenuToggle" aria-controls="adminPanel" aria-expanded="false">Gestisci domande</button>
+    </div>
   </header>
   <main>
-    <label class="voice-control">
-      <input id="voiceEnabled" type="checkbox" checked>
-      Voce del conduttore
-    </label>
     <div id="adminPanel">
       <div style="display:flex; justify-content: space-between; align-items: center; gap: 10px;">
         <h2 style="margin: 0;">Pannello di amministrazione</h2>
@@ -562,26 +723,29 @@
     </div>
     <!-- SCHERMATA DI SELEZIONE -->
     <div id="selectionScreen">
-      <h2>Seleziona il concorrente</h2>
-      <p>Avvia l’estrazione oppure inserisci manualmente un codice non identificativo</p>
-      <div class="admin-grid" style="margin-top:10px; text-align:left;">
-        <div>
-          <label for="subjectChoice">Categoria del quiz</label>
-          <select id="subjectChoice"></select>
+      <div class="selection-stage">
+        <div class="selection-actions">
+          <h2>Seleziona il concorrente</h2>
+          <p>Avvia l’estrazione oppure inserisci un codice non identificativo.</p>
+          <div class="admin-grid">
+            <div>
+              <label for="subjectChoice">Categoria del quiz</label>
+              <select id="subjectChoice"></select>
+            </div>
+          </div>
+          <div id="manualSelection">
+            <input type="text" id="playerNameInput" aria-label="Codice per iniziare la partita" placeholder="Inserisci un codice (es. P19)" autocomplete="off">
+            <button id="startManualBtn" disabled>Avvia gioco</button>
+          </div>
+          <div class="controls">
+            <button id="start-stop-btn" disabled>Avvia estrazione</button>
+            <div id="result" role="status"></div>
+          </div>
+          <p id="catalogStatus" role="status">Caricamento delle domande…</p>
+          <h3 id="selectedName"></h3>
         </div>
+        <div id="washer"></div>
       </div>
-      <!-- Selezione manuale -->
-      <div id="manualSelection">
-        <input type="text" id="playerNameInput" aria-label="Codice per iniziare la partita" placeholder="Inserisci un codice (es. P19)" autocomplete="off">
-        <button id="startManualBtn" disabled>Avvia gioco</button>
-      </div>
-      <div class="controls">
-        <button id="start-stop-btn" disabled>Avvia estrazione</button>
-        <div id="result" role="status"></div>
-      </div>
-      <p id="catalogStatus" role="status">Caricamento delle domande…</p>
-      <h3 id="selectedName"></h3>
-      <div id="washer"></div>
       <section id="leaderboardSection">
         <h3>Classifica partecipanti</h3>
         <table>
@@ -595,14 +759,22 @@
 
     <!-- Sovraimpressione per il nome estratto -->
     <div id="nameOverlay" aria-live="polite" aria-label="Nome del concorrente estratto">
-      <span id="overlayName"></span>
+      <div class="broadcast-bust broadcast-bust--featured">
+        <span class="bust-caption">Concorrente estratto</span>
+        <strong id="overlayName"></strong>
+      </div>
     </div>
     
     <!-- SCHERMATA QUIZ -->
     <div id="quizContainer">
       <div class="quiz-header">
-        <span id="playerInfo"></span>
-        <span id="questionProgress"></span>
+        <div class="broadcast-bust">
+          <span class="bust-caption">Concorrente</span>
+          <strong id="playerInfo"></strong>
+        </div>
+        <div class="broadcast-bust broadcast-bust--progress">
+          <strong id="questionProgress"></strong>
+        </div>
         <span id="currentScore"></span>
       </div>
       <div class="quiz-layout">
@@ -657,6 +829,7 @@
       <button id="btnRetire" onclick="retire()">Ritirati</button>
       </div>
       <div class="scoreboard">
+        <h2>Scala dei premi</h2>
         <ul id="scoreList"></ul>
       </div>
       </div>
@@ -2321,7 +2494,7 @@
       balls.forEach(b => {
         const ballEl = document.createElement("div");
         ballEl.classList.add("ball");
-        ballEl.style.backgroundColor = b.color;
+        ballEl.style.setProperty("--ball-accent", b.color);
         ballEl.textContent = b.name;
         ballEl.style.left = (WASHER_RADIUS + b.x - BALL_RADIUS) / (WASHER_RADIUS * 2) * 100 + "%";
         ballEl.style.top  = (WASHER_RADIUS + b.y - BALL_RADIUS) / (WASHER_RADIUS * 2) * 100 + "%";
@@ -2479,7 +2652,7 @@
       document.getElementById("adminPanel").style.display = "none";
       document.getElementById("selectionScreen").style.display = "none";
       document.getElementById("quizContainer").style.display = "block";
-      document.getElementById("playerInfo").textContent = `Concorrente: ${selectedPlayer}`;
+      document.getElementById("playerInfo").textContent = selectedPlayer;
       populateScoreboard();
       updateStartControls();
       showQuestion(true);
