@@ -1193,11 +1193,16 @@
   <!-- Sintesi vocale -->
   <script>
     let narratorContext;
+    let speechBackgroundGain;
+    let activeSpeechCount = 0;
     let piperSession;
     let narration = new AbortController();
     let failedNativeVoice;
     const voiceControl = document.getElementById("voiceEnabled");
     const narratorStartupLimit = 3000;
+    const preferredItalianVoices = ["marcello", "diego", "luca", "alessio", "nicola", "matteo", "giuseppe", "cosimo", "riccardo", "rinaldo"];
+    const italianVoiceName = new RegExp(`\\b(${preferredItalianVoices.join("|")})(?:multilingual)?(?:neural)?\\b`, "i");
+    const naturalVoice = /neural\b|\b(?:natural|enhanced|premium|migliorata)\b/i;
 
     function prepareNarrator() {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -1205,6 +1210,7 @@
       try {
         narratorContext ??= new AudioContext();
         if (narratorContext.state !== "running") narratorContext.resume().catch(() => {});
+        prepareSpeechBackground();
         void loadPresenterCue(presenterLines.question[0][0]).catch(() => {});
         if (!getItalianMaleVoice()) void getPiperSession();
       } catch {
@@ -1212,14 +1218,35 @@
       }
     }
 
+    function prepareSpeechBackground() {
+      if (speechBackgroundGain) return;
+      const gain = narratorContext.createGain();
+      gain.connect(narratorContext.destination);
+      speechBackgroundGain = gain;
+      updateSpeechBackground();
+      for (const track of [suspenseAudio, fourAnswersAudio, afterConfirmAudio]) {
+        if (!track) continue;
+        try {
+          narratorContext.createMediaElementSource(track).connect(gain);
+        } catch (error) {
+          console.warn("Regolazione del sottofondo non disponibile:", error);
+        }
+      }
+    }
+
+    function updateSpeechBackground() {
+      speechBackgroundGain?.gain.setTargetAtTime(activeSpeechCount ? 0.36 : 1, narratorContext.currentTime, 0.025);
+    }
+
     function getItalianMaleVoice() {
       const voices = window.speechSynthesis?.getVoices() ?? [];
-      const knownMaleVoice = /\b(?:giuseppe|marcello|alessio|diego|cosimo|luca|matteo|riccardo|nicola|rinaldo)(?:multilingual)?(?:neural)?\b/i;
-      const italianMaleVoices = voices.filter(voice => voice.name !== failedNativeVoice && /^it(?:[-_]|$)/i.test(voice.lang) && knownMaleVoice.test(voice.name));
-      return italianMaleVoices.find(voice => /\bgiuseppe/i.test(voice.name))
-        ?? italianMaleVoices.find(voice => /\b(?:marcello|alessio|diego)/i.test(voice.name))
-        ?? italianMaleVoices.find(voice => voice.localService)
-        ?? italianMaleVoices[0];
+      const candidates = voices
+        .filter(voice => voice.name !== failedNativeVoice && /^it(?:[-_]|$)/i.test(voice.lang))
+        .map(voice => ({ voice, name: voice.name.match(italianVoiceName)?.[1]?.toLowerCase() }))
+        .filter(candidate => candidate.name);
+      candidates.sort((a, b) => Number(naturalVoice.test(b.voice.name)) - Number(naturalVoice.test(a.voice.name))
+        || preferredItalianVoices.indexOf(a.name) - preferredItalianVoices.indexOf(b.name));
+      return candidates[0]?.voice;
     }
 
     function cancelNarration() {
@@ -1432,6 +1459,25 @@
       return piperSession;
     }
 
+    function normalizePiperSpeech(buffer) {
+      let sumOfSquares = 0;
+      let peak = 0;
+      for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+        for (const sample of buffer.getChannelData(channel)) {
+          sumOfSquares += sample * sample;
+          peak = Math.max(peak, Math.abs(sample));
+        }
+      }
+      if (!peak) return buffer;
+      const rms = Math.sqrt(sumOfSquares / (buffer.length * buffer.numberOfChannels));
+      const gain = Math.min(4, 0.13 / rms, 0.85 / peak);
+      for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+        const samples = buffer.getChannelData(channel);
+        for (let i = 0; i < samples.length; i++) samples[i] *= gain;
+      }
+      return buffer;
+    }
+
     async function speakPiperChunk(text, rate, signal) {
       if (signal.aborted || !narratorContext || narratorContext.state !== "running") return false;
       try {
@@ -1451,7 +1497,7 @@
           if (!engine || signal.aborted || performance.now() >= deadline) return null;
           const clip = await engine.predict(spokenText);
           if (signal.aborted || performance.now() >= deadline) return null;
-          return narratorContext.decodeAudioData(await clip.arrayBuffer());
+          return normalizePiperSpeech(await narratorContext.decodeAudioData(await clip.arrayBuffer()));
         };
         const buffer = await narratorDeadline(loadClip(), narratorStartupLimit, signal);
         return buffer ? await playNarratorBuffer(buffer, signal, rate) : false;
@@ -1464,7 +1510,9 @@
     async function speakAndWait(text, rate = 1, pitch = 1) {
       if (!voiceControl.checked) return false;
       const signal = narration.signal;
+      activeSpeechCount++;
       try {
+        updateSpeechBackground();
         let voice = typeof SpeechSynthesisUtterance === "function" ? getItalianMaleVoice() : undefined;
         const spokenText = text
           .replace(/²/gu, " al quadrato")
@@ -1484,6 +1532,9 @@
       } catch (error) {
         console.warn("Sintesi vocale non disponibile:", error);
         return false;
+      } finally {
+        activeSpeechCount--;
+        updateSpeechBackground();
       }
     }
   </script>
@@ -1622,14 +1673,14 @@
         }
         const prompt = `Domanda ${number}: ${question.question}`;
         const namedPrompt = [1, 6, 11].includes(number) ? addressContestant(prompt) : prompt;
-        complete = await speakWithPresenterCue(cue, namedPrompt, 1.02, 1.13);
+        complete = await speakWithPresenterCue(cue, namedPrompt, 1, 1.02);
         if (!signal.aborted && complete) {
           playExclusiveEffect(fourAnswersAudio, { volume: musicLevels.answers });
           for (const [index, answer] of question.answers.entries()) {
             if (signal.aborted) return;
             showAnswer(index, answer);
             const shownAt = performance.now();
-            complete = await speakAndWait(answer, 0.95, 1.06);
+            complete = await speakAndWait(answer, 0.98, 1);
             if (!complete || signal.aborted) break;
             if (index < question.answers.length - 1) {
               const delay = 3000 - (performance.now() - shownAt);
