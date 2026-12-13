@@ -127,16 +127,55 @@
     .show-title {
       grid-column: 2;
       grid-row: 1;
+      position: relative;
       min-width: 0;
       width: 244px;
       margin: 0;
       font-size: 1.25rem;
     }
+    .show-title h1 { font-size: inherit; }
     .show-title img {
       display: block;
       width: 100%;
       height: auto;
       border-radius: 6px;
+    }
+    #logoAnimationToggle {
+      position: absolute;
+      inset-inline-end: 0;
+      bottom: 0;
+      display: grid;
+      place-items: end;
+      width: 44px;
+      height: 44px;
+      margin: 0;
+      padding: 3px;
+      color: #f2f7ff;
+      background: transparent;
+    }
+    #logoAnimationToggle[hidden] { display: none; }
+    #logoAnimationToggle span {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border: 1px solid #7595b8;
+      border-radius: 50%;
+      background: #0b172a;
+    }
+    #logoAnimationToggle span::before {
+      content: "";
+      width: 7px;
+      height: 8px;
+      border-inline: 2px solid currentColor;
+    }
+    #logoAnimationToggle[data-playing="false"] span::before {
+      width: 0;
+      height: 0;
+      margin-inline-start: 2px;
+      border: 5px solid transparent;
+      border-inline-start: 7px solid currentColor;
+      border-inline-end: 0;
     }
     .broadcast-tools {
       grid-column: 3;
@@ -666,12 +705,15 @@
 <body>
   <div id="drawerOverlay"></div>
   <header class="broadcast-header">
-    <h1 class="show-title">
-      <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="logo-milionario-statico.webp">
-        <img src="logo-milionario.webp?v=3" alt="Chi vuol essere Milionario" width="352" height="198">
-      </picture>
-    </h1>
+    <div class="show-title">
+      <h1>
+        <picture>
+          <source id="staticLogoSource" media="(prefers-reduced-motion: reduce)" srcset="logo-milionario-statico.webp">
+          <img src="logo-milionario.webp?v=4" alt="Chi vuol essere Milionario" width="352" height="198">
+        </picture>
+      </h1>
+      <button id="logoAnimationToggle" type="button" aria-label="Metti in pausa l’animazione del logo" hidden><span aria-hidden="true"></span></button>
+    </div>
     <div class="broadcast-tools">
       <label class="voice-control">
         <input id="voiceEnabled" type="checkbox" aria-label="Voce del conduttore" checked>
@@ -684,6 +726,24 @@
       </button>
     </div>
   </header>
+  <script>
+    const logoAnimationToggle = document.getElementById("logoAnimationToggle");
+    const staticLogoSource = document.getElementById("staticLogoSource");
+    const logoMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function setLogoPlaying(playing) {
+      staticLogoSource.media = playing ? "not all" : "all";
+      logoAnimationToggle.dataset.playing = String(playing);
+      const label = playing ? "Metti in pausa l’animazione del logo" : "Avvia l’animazione del logo";
+      logoAnimationToggle.setAttribute("aria-label", label);
+      logoAnimationToggle.title = label;
+    }
+
+    setLogoPlaying(!logoMotionPreference.matches);
+    logoAnimationToggle.hidden = false;
+    logoAnimationToggle.addEventListener("click", () => setLogoPlaying(logoAnimationToggle.dataset.playing !== "true"));
+    logoMotionPreference.addEventListener("change", event => setLogoPlaying(!event.matches));
+  </script>
   <main>
     <div id="adminPanel">
       <div style="display:flex; justify-content: space-between; align-items: center; gap: 10px;">
