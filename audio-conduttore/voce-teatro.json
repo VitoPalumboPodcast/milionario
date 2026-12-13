@@ -1,29 +1,4 @@
 {
-  "narrationRules": [
-    1,
-    0.0,
-    8.4425
-  ],
-  "narrationStart": [
-    1,
-    8.5425,
-    4.59087
-  ],
-  "narrationConfirmation": [
-    1,
-    13.23338,
-    4.71633
-  ],
-  "narrationCorrect": [
-    1,
-    18.04971,
-    2.72463
-  ],
-  "narrationWrong": [
-    1,
-    20.87433,
-    4.75875
-  ],
   "Cominciamo la scalata!": [
     1,
     25.73308,
@@ -119,11 +94,6 @@
     62.25896,
     1.87721
   ],
-  "Ti convince? La accendiamo?": [
-    1,
-    64.23617,
-    2.72438
-  ],
   "La teniamo? Confermi?": [
     1,
     67.06054,
@@ -159,11 +129,6 @@
     81.38954,
     1.95683
   ],
-  "Hai valutato le alternative? La accendiamo?": [
-    1,
-    83.44638,
-    3.73892
-  ],
   "Fermiamo la scelta su questa?": [
     1,
     87.28529,
@@ -183,11 +148,6 @@
     1,
     93.62892,
     2.34496
-  ],
-  "La posta è alta. La accendiamo?": [
-    2,
-    0.0,
-    3.01071
   ],
   "Con calma. È la tua risposta definitiva?": [
     2,
@@ -346,7 +306,7 @@
   ],
   "Due opzioni in gara.": [
     3,
-    0.0,
+    0,
     1.6925
   ],
   "Abbiamo ristretto il campo a due.": [

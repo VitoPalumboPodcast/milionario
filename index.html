@@ -1171,7 +1171,7 @@
       try {
         narratorContext ??= new AudioContext();
         if (narratorContext.state !== "running") narratorContext.resume().catch(() => {});
-        void loadPresenterCue("narrationRules").catch(() => {});
+        void loadPresenterCue(presenterLines.question[0][0]).catch(() => {});
         if (!getItalianMaleVoice()) void getPiperSession();
       } catch {
         // Il quiz è giocabile anche senza sintesi vocale.
@@ -1237,8 +1237,6 @@
     async function speakFixedLine(recordingId, text, pitch = 1) {
       if (!voiceControl.checked) return false;
       const { signal } = narration;
-      if (await playPresenterCue(recordingId, signal)) return !signal.aborted;
-      if (signal.aborted) return false;
       if (await playNarratorRecording(document.getElementById(recordingId), signal)) return !signal.aborted;
       if (signal.aborted) return false;
       return speakAndWait(text, 1, pitch);
@@ -1320,7 +1318,7 @@
     const presenterAudioBanks = new Map();
 
     async function loadPresenterCue(key) {
-      presenterCueIndex ??= fetch("audio-conduttore/voce-teatro.json?v=1")
+      presenterCueIndex ??= fetch("audio-conduttore/voce-teatro.json?v=2")
         .then(response => response.ok ? response.json() : null)
         .catch(() => null);
       const segment = (await presenterCueIndex)?.[key];
@@ -1485,9 +1483,9 @@
         ["Siamo nel tratto finale!", "Il traguardo si avvicina!", "Ora siamo in piena volata!", "I premi si fanno pesanti!", "Con calma, il finale è tutto da giocare!", "Manca davvero poco!"],
       ],
       confirmation: [
-        ["La facciamo definitiva?", "Ti convince? La accendiamo?", "La teniamo? Confermi?", "Fissiamo la scelta?", "È quella che vuoi giocare?", "Ci fidiamo dell’intuito? Confermi?", "Diamo il via libera a questa risposta?"],
-        ["Ci siamo? Confermi?", "Andiamo avanti con questa?", "Hai valutato le alternative? La accendiamo?", "Fermiamo la scelta su questa?", "La vuoi rendere definitiva?", "È la tua ultima parola?", "Ti va di confermare questa scelta?"],
-        ["La posta è alta. La accendiamo?", "Con calma. È la tua risposta definitiva?", "Questa scelta pesa. La confermi?", "Siamo in volata. Restiamo su questa?", "Vuoi giocartela fino in fondo con questa risposta?", "Decidi tu quando accenderla. Confermi?", "Ultimo sguardo alle opzioni. Teniamo questa?"],
+        ["La facciamo definitiva?", "La teniamo? Confermi?", "Fissiamo la scelta?", "È quella che vuoi giocare?", "Ci fidiamo dell’intuito? Confermi?", "Diamo il via libera a questa risposta?"],
+        ["Ci siamo? Confermi?", "Andiamo avanti con questa?", "Fermiamo la scelta su questa?", "La vuoi rendere definitiva?", "È la tua ultima parola?", "Ti va di confermare questa scelta?"],
+        ["Con calma. È la tua risposta definitiva?", "Questa scelta pesa. La confermi?", "Siamo in volata. Restiamo su questa?", "Vuoi giocartela fino in fondo con questa risposta?", "Decidi tu quando accenderla. Confermi?", "Ultimo sguardo alle opzioni. Teniamo questa?"],
       ],
       correct: [
         ["Bel colpo!", "Si sale!", "Presa in pieno!", "Ottima scelta!", "Ben giocata!", "Un altro passo avanti!"],
