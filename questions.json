@@ -831,7 +831,7 @@
           "difficultyStep": 1
         },
         {
-          "question": "Quale forma riporta il glossario per «l’occhio»?",
+          "question": "Come si dice «l’occhio» in turracchianu?",
           "answers": [
             "L’uocchiu",
             "L’uocchinu",
@@ -867,7 +867,7 @@
           "difficultyStep": 2
         },
         {
-          "question": "Qual è il nome della camicia nel glossario di Lu Turracchianu?",
+          "question": "Come si dice «la camicia» in turracchianu?",
           "answers": [
             "La cammisa",
             "La cammìsula",
@@ -903,7 +903,7 @@
           "difficultyStep": 2
         },
         {
-          "question": "Come si dice «la mela» nel glossario di Lu Turracchianu?",
+          "question": "Come si dice «la mela» in turracchianu?",
           "answers": [
             "Lu milieddu",
             "Lu miliddu",
@@ -927,7 +927,7 @@
           "difficultyStep": 3
         },
         {
-          "question": "Quale verbo del glossario significa «urlare o sgridare»?",
+          "question": "Quale verbo torrese significa «urlare o sgridare»?",
           "answers": [
             "Allucculà",
             "Alluppà",
@@ -951,7 +951,7 @@
           "difficultyStep": 1
         },
         {
-          "question": "Quale di queste forme indica «il ginocchio» nel glossario di Lu Turracchianu?",
+          "question": "Come si dice «il ginocchio» in turracchianu?",
           "answers": [
             "Lu unurcchiu",
             "Lu unucchiru",
@@ -963,7 +963,7 @@
           "difficultyStep": 1
         },
         {
-          "question": "Quale voce del glossario significa «un pezzo di pane»?",
+          "question": "Quale espressione torrese indica «un pezzo di pane»?",
           "answers": [
             "Lu tuorzu",
             "Lu tuozzu",
@@ -975,7 +975,7 @@
           "difficultyStep": 1
         },
         {
-          "question": "Qual è il nome della prugna nel glossario di Lu Turracchianu?",
+          "question": "Come si dice «la prugna» in turracchianu?",
           "answers": [
             "La pirnella",
             "La pirdella",
@@ -987,7 +987,7 @@
           "difficultyStep": 1
         },
         {
-          "question": "Quale parola indica «il cervello» nel glossario di Lu Turracchianu?",
+          "question": "Come si dice «il cervello» in turracchianu?",
           "answers": [
             "La mirulla",
             "La mirudda",
@@ -1011,7 +1011,7 @@
           "difficultyStep": 2
         },
         {
-          "question": "Quale verbo del glossario significa «calpestare»?",
+          "question": "Quale verbo torrese significa «calpestare»?",
           "answers": [
             "Scarpisà",
             "Scarpitulà",
@@ -1083,7 +1083,7 @@
           "difficultyStep": 1
         },
         {
-          "question": "Come si chiama l’arnese da cucina a due punte nel glossario di Lu Turracchianu?",
+          "question": "Come si chiama in turracchianu l’arnese da cucina a due punte?",
           "answers": [
             "Lu cruccu",
             "Lu croccu",
@@ -1107,7 +1107,7 @@
           "difficultyStep": 1
         },
         {
-          "question": "Qual è il plurale di «L’Iritu», il dito, nel glossario di Lu Turracchianu?",
+          "question": "Qual è il plurale di «L’Iritu» (il dito)?",
           "answers": [
             "L’iriti",
             "L’iride",
@@ -1167,7 +1167,7 @@
           "difficultyStep": 2
         },
         {
-          "question": "Come si chiama il sorgo nel glossario di Lu Turracchianu?",
+          "question": "Come si chiama il sorgo in turracchianu?",
           "answers": [
             "Milìcula",
             "Mirica",
@@ -1179,7 +1179,7 @@
           "difficultyStep": 3
         },
         {
-          "question": "Come si chiama il listello per soffitti nel glossario dei mestieri?",
+          "question": "Come chiamavano gli artigiani torresi il listello per soffitti?",
           "answers": [
             "La jàppula",
             "La jàttara",
@@ -1191,7 +1191,7 @@
           "difficultyStep": 3
         },
         {
-          "question": "Nel glossario di Lu Turracchianu, quale frazione di «Lu Tummulu» vale «Lu Stuppieddu»?",
+          "question": "A quale frazione di «Lu Tummulu» corrisponde «Lu Stuppieddu»?",
           "answers": [
             "Un ottavo",
             "Un sesto",

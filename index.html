@@ -374,7 +374,7 @@
       min-width: 0;
       background-color: #162d49;
       border: 1px solid #cfa563;
-      padding: 14px 14px 14px 46px;
+      padding: 14px;
       text-align: left;
       font-size: clamp(1rem, 1.8vw, 1.18rem);
       border-radius: 20px;
@@ -385,23 +385,6 @@
       overflow-wrap: anywhere;
     }
     .answer-button:disabled { opacity: 1; }
-    /* Mostra la lettera dell’opzione (usando data-option) */
-    .answer-button::before {
-      content: attr(data-option);
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-weight: bold;
-      color: #ffe5a7;
-      display: grid;
-      place-items: center;
-      inline-size: 24px;
-      block-size: 24px;
-      border-radius: 7px;
-      background: #090f20;
-      font-size: 0.8rem;
-    }
     .answer-button:hover {
       background-color: #234866;
     }
@@ -625,12 +608,11 @@
       .answers, .answer-row { gap: 8px; }
       .answer-button {
         margin: 0;
-        padding: 7px 7px 7px 31px;
+        padding: 7px;
         min-height: 44px;
         font-size: 0.94rem;
         line-height: 1.2;
       }
-      .answer-button::before { left: 7px; inline-size: 18px; block-size: 18px; font-size: 0.7rem; }
       #feedback, #narratorStatus { font-size: 0.9rem; }
       .lifelines {
         display: grid;
@@ -697,8 +679,7 @@
       }
       .question-box { padding: 7px 8px; margin-bottom: 7px; font-size: .95rem; }
       .answers, .answer-row { gap: 6px; }
-      .answer-button { padding: 6px 6px 6px 26px; font-size: .875rem; line-height: 1.25; }
-      .answer-button::before { left: 5px; inline-size: 16px; block-size: 16px; }
+      .answer-button { padding: 6px; font-size: .875rem; line-height: 1.25; }
     }
   </style>
 </head>
@@ -899,15 +880,15 @@
       <div class="question-area">
         <!-- Il testo della domanda viene ora visualizzato in un box con la grafica desiderata -->
         <div class="question-box" id="questionText"></div>
-        <!-- Le risposte sono disposte in due righe; ciascun pulsante (answer-button) ha l'attributo data-option -->
+        <!-- Risposte disposte in due righe -->
         <div class="answers" id="answerOptions">
           <div class="answer-row">
-            <button class="answer-button" id="answer0" data-option="A" onclick="onAnswerClicked(0)" disabled></button>
-            <button class="answer-button" id="answer1" data-option="B" onclick="onAnswerClicked(1)" disabled></button>
+            <button class="answer-button" id="answer0" onclick="onAnswerClicked(0)" disabled></button>
+            <button class="answer-button" id="answer1" onclick="onAnswerClicked(1)" disabled></button>
           </div>
           <div class="answer-row">
-            <button class="answer-button" id="answer2" data-option="C" onclick="onAnswerClicked(2)" disabled></button>
-            <button class="answer-button" id="answer3" data-option="D" onclick="onAnswerClicked(3)" disabled></button>
+            <button class="answer-button" id="answer2" onclick="onAnswerClicked(2)" disabled></button>
+            <button class="answer-button" id="answer3" onclick="onAnswerClicked(3)" disabled></button>
           </div>
         </div>
         <button id="skipQuestionReading" type="button" aria-controls="answerOptions" hidden>Mostra tutte le risposte</button>
@@ -1978,7 +1959,7 @@
       const request = new AbortController();
       const timeout = setTimeout(() => request.abort(), 5000);
       try {
-        const response = await fetch("questions.json?v=6", { cache: "no-cache", signal: request.signal });
+        const response = await fetch("questions.json?v=7", { cache: "no-cache", signal: request.signal });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const payload = await response.json();
         const quiz = new URLSearchParams(window.location.search).get("quiz");
@@ -2424,8 +2405,8 @@
       const feedback = document.getElementById("feedback");
       feedback.textContent = "Aiuto da casa. Telefonata simulata in corso.";
       await runLifelineCountdown(phoneTimerAudio);
-      const answer = document.getElementById("answer" + currentQuestion.correct);
-      const advice = `Voce da casa simulata: direi la ${answer.dataset.option}, ${answer.textContent}.`;
+      const answer = currentQuestion.answers[currentQuestion.correct];
+      const advice = `Voce da casa simulata: direi «${answer}».`;
       feedback.textContent = advice;
       await speakWithPresenterCue(pickPresenterLine(presenterLines.home), advice, 1.02, 1.05);
       finishLifeline();
@@ -2461,20 +2442,21 @@
       const feedback = document.getElementById("feedback");
       feedback.textContent = "Aiuto del pubblico. Voto simulato in corso.";
       await runLifelineCountdown(audienceAudio);
-      const popularAnswer = document.getElementById("answer" + currentQuestion.correct).dataset.option;
+      const popularAnswer = document.getElementById("answer" + currentQuestion.correct);
       const visibleOptions = Array.from(document.querySelectorAll(".answer-button"))
         .filter(button => button.style.visibility !== "hidden");
       const topShare = 58 + Math.floor(Math.random() * 15);
       const otherShare = Math.floor((100 - topShare) / (visibleOptions.length - 1));
       let extraVotes = 100 - topShare - otherShare * (visibleOptions.length - 1);
-      const shares = visibleOptions.map(({ dataset: { option } }) => {
-        if (option === popularAnswer) return `${option}: ${topShare}%`;
+      const shares = visibleOptions.map(button => {
+        const label = `«${button.textContent}»`;
+        if (button === popularAnswer) return `${label} ${topShare}%`;
         const extraVote = Math.min(extraVotes, 1);
         extraVotes -= extraVote;
-        return `${option}: ${otherShare + extraVote}%`;
+        return `${label} ${otherShare + extraVote}%`;
       });
       feedback.textContent = `Voto simulato del pubblico: ${shares.join(" · ")}.`;
-      await speakWithPresenterCue(pickPresenterLine(presenterLines.audience), `Nel voto simulato prevale la risposta ${popularAnswer}, con il ${topShare} per cento.`, 1.02, 1.05);
+      await speakWithPresenterCue(pickPresenterLine(presenterLines.audience), `Nel voto simulato prevale «${popularAnswer.textContent}», con il ${topShare} per cento.`, 1.02, 1.05);
       finishLifeline();
     }
     
