@@ -1732,7 +1732,7 @@
       const request = new AbortController();
       const timeout = setTimeout(() => request.abort(), 5000);
       try {
-        const response = await fetch("questions.json?v=4", { cache: "no-cache", signal: request.signal });
+        const response = await fetch("questions.json?v=5", { cache: "no-cache", signal: request.signal });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const payload = await response.json();
         const quiz = new URLSearchParams(window.location.search).get("quiz");

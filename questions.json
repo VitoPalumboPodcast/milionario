@@ -741,12 +741,12 @@
       "includeInMixed": false,
       "questions": [
         {
-          "question": "Che cosa significa «Lu miliddu»?",
+          "question": "Come si dice «la mela» nel glossario di Lu Turracchianu?",
           "answers": [
-            "La pera",
-            "La mela",
-            "La prugna",
-            "La pesca"
+            "Lu milieddu",
+            "Lu miliddu",
+            "Lu mirillu",
+            "Lu milinnu"
           ],
           "correct": 1,
           "difficulty": 1
@@ -755,352 +755,352 @@
           "question": "Come si dice «il braccio» in turracchianu?",
           "answers": [
             "Lu vrazzu",
-            "Lu pedi",
-            "Lu Unucchiu",
-            "L’Iritu"
+            "Lu vrazzulu",
+            "Lu vranzu",
+            "Lu varzzu"
           ],
           "correct": 0,
           "difficulty": 1
         },
         {
-          "question": "Qual è il significato di «Alluccà»?",
+          "question": "Quale verbo del glossario significa «urlare o sgridare»?",
           "answers": [
-            "Urlare o sgridare",
-            "Sussurrare",
-            "Chiamare per nome",
-            "Cantare"
+            "Allucculà",
+            "Alluppà",
+            "Arruccà",
+            "Alluccà"
           ],
-          "correct": 0,
+          "correct": 3,
           "difficulty": 1
         },
         {
-          "question": "Chi è «vavu»?",
+          "question": "Come si dice «nonno» in turracchianu?",
           "answers": [
-            "Il fratello",
-            "Il nonno",
-            "Lo zio",
-            "Il nipote"
-          ],
-          "correct": 1,
-          "difficulty": 1
-        },
-        {
-          "question": "Quale articolo è usato al plurale in «Li sori»?",
-          "answers": [
-            "Lu",
-            "La",
-            "Li",
-            "L’"
+            "Vauru",
+            "Vanzu",
+            "Vavu",
+            "Vavinu"
           ],
           "correct": 2,
           "difficulty": 1
         },
         {
-          "question": "Quale indumento è «La Cammisa»?",
+          "question": "Come si dice «le sorelle» in turracchianu?",
           "answers": [
-            "La camicia",
-            "La sciarpa",
-            "La cintura",
-            "La gonna"
+            "Li suri",
+            "Li sori",
+            "Li sorri",
+            "Li sordi"
+          ],
+          "correct": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Qual è il nome della camicia nel glossario di Lu Turracchianu?",
+          "answers": [
+            "La cammisa",
+            "La cammìsula",
+            "La cambisa",
+            "La cammizza"
           ],
           "correct": 0,
           "difficulty": 1
         },
         {
-          "question": "Quale termine indica i capelli?",
+          "question": "Come si dice «i capelli» in turracchianu?",
           "answers": [
-            "Li capiddi",
+            "Li cappiddi",
+            "Li capirri",
+            "Li capielli",
+            "Li capiddi"
+          ],
+          "correct": 3,
+          "difficulty": 1
+        },
+        {
+          "question": "Come si dice «la testa» in turracchianu?",
+          "answers": [
+            "La capula",
+            "La carpu",
+            "La capu",
+            "La cavuta"
+          ],
+          "correct": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Come si dice «i pantaloni» in turracchianu?",
+          "answers": [
             "Li cauzetti",
-            "Li linticchia",
+            "Li cauzuni",
+            "Li cauzulli",
+            "Li cauzari"
+          ],
+          "correct": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Quale forma riporta il glossario per «l’occhio»?",
+          "answers": [
+            "L’uocchiu",
+            "L’uocchinu",
+            "L’uorciu",
+            "L’uocchiru"
+          ],
+          "correct": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Come si dice «i fagioli» in turracchianu?",
+          "answers": [
+            "Li fasiuli",
+            "Li fasuni",
+            "Li fasuri",
             "Li fasuli"
           ],
-          "correct": 0,
+          "correct": 3,
           "difficulty": 1
         },
         {
-          "question": "Che cosa indica «La capu»?",
+          "question": "Quale verbo torrese indica «rovesciare o scombussolare»?",
           "answers": [
-            "La testa",
-            "Il piede",
-            "Il ginocchio",
-            "L’orecchio"
+            "Sburricà",
+            "Sbutrulà",
+            "Sbutrià",
+            "Sbrutià"
+          ],
+          "correct": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale parola indica «il cervello» nel glossario di Lu Turracchianu?",
+          "answers": [
+            "La mirulla",
+            "La mirudda",
+            "La minudda",
+            "La mirunna"
+          ],
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale verbo del glossario significa «calpestare»?",
+          "answers": [
+            "Scarpisà",
+            "Scarpitulà",
+            "Scarpulà",
+            "Scarpinà"
           ],
           "correct": 0,
-          "difficulty": 1
+          "difficulty": 2
         },
         {
-          "question": "Quale indumento sono «Li Cauzuni»?",
+          "question": "Come si chiama la carrucola in turracchianu?",
           "answers": [
-            "I pantaloni",
-            "I guanti",
-            "I calzini",
-            "I cappelli"
-          ],
-          "correct": 0,
-          "difficulty": 1
-        },
-        {
-          "question": "Quale parte del corpo è «L’uocchiu»?",
-          "answers": [
-            "L’occhio",
-            "L’orecchio",
-            "L’unghia",
-            "L’anca"
-          ],
-          "correct": 0,
-          "difficulty": 1
-        },
-        {
-          "question": "Che cosa sono «Li fasuli»?",
-          "answers": [
-            "I fagioli",
-            "I ceci",
-            "I piselli",
-            "Le lenticchie"
-          ],
-          "correct": 0,
-          "difficulty": 1
-        },
-        {
-          "question": "Che cosa significa «Sbutrià»?",
-          "answers": [
-            "Raccogliere o radunare",
-            "Ripiegare o arrotolare",
-            "Spazzare o ripulire",
-            "Rovesciare o scombussolare"
+            "La taròcciara",
+            "La tarròzzula",
+            "La taròspula",
+            "La taròcciula"
           ],
           "correct": 3,
           "difficulty": 2
         },
         {
-          "question": "Quale parte del corpo indica «La nginaglia»?",
+          "question": "Tra gli attrezzi da muratore, qual è il nome del filo a piombo?",
           "answers": [
-            "La spalla",
-            "Il polso",
-            "L’anca",
-            "Il gomito"
+            "Lu chiurmu",
+            "Lu chiunnu",
+            "Lu chiummu",
+            "Lu chiummulu"
           ],
           "correct": 2,
-          "difficulty": 2
-        },
-        {
-          "question": "Quale azione indica «Scarpisà»?",
-          "answers": [
-            "Inciampare",
-            "Calpestare",
-            "Arrampicarsi",
-            "Zoppicare"
-          ],
-          "correct": 1,
-          "difficulty": 2
-        },
-        {
-          "question": "Quale attrezzo è «La taròcciula»?",
-          "answers": [
-            "Una cazzuola",
-            "Una sega",
-            "Una carrucola",
-            "Una zappa"
-          ],
-          "correct": 2,
-          "difficulty": 2
-        },
-        {
-          "question": "Nel lessico degli attrezzi da muratore, che cos’è «Lu chiummu»?",
-          "answers": [
-            "Il filo a piombo",
-            "Il secchio di metallo",
-            "La cazzuola",
-            "Il cavalletto"
-          ],
-          "correct": 0,
           "difficulty": 2
         },
         {
           "question": "Qual è il plurale di «Lu piriddu», la pera?",
           "answers": [
-            "Li miliddi",
-            "Li pimmaroli",
+            "Li pirieddi",
             "Li piriddi",
+            "Li pirilli",
             "Li pirneddi"
+          ],
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Come si dice «la cintura» in turracchianu?",
+          "answers": [
+            "La currìa",
+            "La currìula",
+            "La currìcia",
+            "La curriòla"
+          ],
+          "correct": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Qual è il nome della prugna nel glossario di Lu Turracchianu?",
+          "answers": [
+            "La pirnella",
+            "La pirdella",
+            "La pirnèvula",
+            "La pirnedda"
+          ],
+          "correct": 3,
+          "difficulty": 2
+        },
+        {
+          "question": "Quale di queste forme indica «il ginocchio» nel glossario di Lu Turracchianu?",
+          "answers": [
+            "Lu unurcchiu",
+            "Lu unucchiru",
+            "Lu unucchiu",
+            "Lu unucchinnu"
           ],
           "correct": 2,
           "difficulty": 2
         },
         {
-          "question": "Quale accessorio indica «La currìa»?",
+          "question": "Quale voce del glossario significa «un pezzo di pane»?",
           "answers": [
-            "La cintura",
-            "Il cappello",
-            "La sciarpa",
-            "Il calzino"
+            "Lu tuorzu",
+            "Lu tuozzu",
+            "Lu tuòzzulu",
+            "Lu tozziellu"
+          ],
+          "correct": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Come si chiama l’anfora in turracchianu?",
+          "answers": [
+            "La ciarla",
+            "La ciarula",
+            "La ciàrchia",
+            "La ciarrina"
           ],
           "correct": 0,
           "difficulty": 2
         },
         {
-          "question": "Quale frutto è «La Pirnedda»?",
+          "question": "Come si chiamava l’attrezzo usato per battere il grano?",
           "answers": [
-            "La prugna",
-            "La ciliegia",
-            "La mela",
-            "L’albicocca"
-          ],
-          "correct": 0,
-          "difficulty": 2
-        },
-        {
-          "question": "Quale parte del corpo indica «Lu Unucchiu»?",
-          "answers": [
-            "Il ginocchio",
-            "Il gomito",
-            "Il polso",
-            "La caviglia"
-          ],
-          "correct": 0,
-          "difficulty": 2
-        },
-        {
-          "question": "Che cosa indica «Lu Tuozzu»?",
-          "answers": [
-            "Un pezzo di pane",
-            "Un sacco di grano",
-            "Un piatto di fagioli",
-            "Un pezzo di formaggio"
-          ],
-          "correct": 0,
-          "difficulty": 2
-        },
-        {
-          "question": "Quale recipiente è «La Ciarla»?",
-          "answers": [
-            "L’anfora",
-            "La padella",
-            "Il cestino",
-            "Il bicchiere"
-          ],
-          "correct": 0,
-          "difficulty": 2
-        },
-        {
-          "question": "A che cosa serviva «Lu vetti»?",
-          "answers": [
-            "A setacciare la farina",
-            "A misurare il grano",
-            "A macinare il grano",
-            "A battere il grano"
+            "Lu vettulu",
+            "Lu vietti",
+            "Lu verti",
+            "Lu vetti"
           ],
           "correct": 3,
           "difficulty": 3
         },
         {
-          "question": "Quale pianta si chiama «milica»?",
+          "question": "Come si chiama il sorgo nel glossario di Lu Turracchianu?",
           "answers": [
-            "L’orzo",
-            "L’avena",
-            "Il miglio",
-            "Il sorgo"
+            "Milìcula",
+            "Mirica",
+            "Milica",
+            "Milìscia"
           ],
-          "correct": 3,
+          "correct": 2,
           "difficulty": 3
         },
         {
-          "question": "Come si traduce «A la šquagliata di la nivi si vidi la pidata»?",
+          "question": "Completa il proverbio torrese «A la šquagliata di la nivi si vidi la …».",
           "answers": [
-            "Quando si scioglie la neve si vedono le impronte.",
-            "Quando cade la neve le impronte scompaiono.",
-            "Quando la neve è alta si segue il vento.",
-            "Quando il sentiero gela si torna a casa."
-          ],
-          "correct": 0,
-          "difficulty": 3
-        },
-        {
-          "question": "Che cosa suggerisce il proverbio «Lu sazio nun cridi a lu dighinu»?",
-          "answers": [
-            "Chi ha fame mangia in fretta.",
-            "Chi sta bene fatica a capire le difficoltà di chi stenta.",
-            "È meglio conservare qualcosa da mangiare per il giorno dopo.",
-            "Durante i pasti è meglio ascoltare che parlare."
+            "Pisata",
+            "Pidata",
+            "Pinzata",
+            "Pitata"
           ],
           "correct": 1,
           "difficulty": 3
         },
         {
-          "question": "Nel lessico degli attrezzi da muratore, che cos’è «L’ànnitu»?",
+          "question": "Che cosa suggerisce il proverbio «Lu sazio nun cridi a lu dighinu»?",
           "answers": [
-            "L’impalcatura",
-            "La cazzuola",
-            "Il filo a piombo",
-            "Il secchio"
+            "Chi sta bene fatica a capire le difficoltà di chi stenta.",
+            "Chi ha sofferto riconosce meglio le difficoltà altrui.",
+            "Chi stenta diffida di chi sostiene di stare bene.",
+            "Chi riesce a migliorare la propria sorte dimentica le difficoltà passate."
           ],
           "correct": 0,
           "difficulty": 3
         },
         {
-          "question": "In cantiere, che cosa indica «La jàttula»?",
+          "question": "Come chiamavano i muratori l’impalcatura?",
           "answers": [
-            "Un listello per soffitti",
-            "Un cuneo da spacco",
-            "Una scala a pioli",
-            "Una corda per carrucole"
+            "L’ànnulu",
+            "L’àntinu",
+            "L’ànditu",
+            "L’ànnitu"
+          ],
+          "correct": 3,
+          "difficulty": 3
+        },
+        {
+          "question": "Come si chiama il listello per soffitti nel glossario dei mestieri?",
+          "answers": [
+            "La jàppula",
+            "La jàttara",
+            "La jàttula",
+            "La jàttina"
+          ],
+          "correct": 2,
+          "difficulty": 3
+        },
+        {
+          "question": "Come si chiamava la grande cassa in cui si conservava il grano?",
+          "answers": [
+            "Lu cascinu",
+            "Lu casciuni",
+            "Lu casciulu",
+            "Lu casciaru"
+          ],
+          "correct": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "Nel glossario di Lu Turracchianu, quale frazione di «Lu Tummulu» vale «Lu Stuppieddu»?",
+          "answers": [
+            "Un ottavo",
+            "Un sesto",
+            "Un decimo",
+            "Un dodicesimo"
           ],
           "correct": 0,
           "difficulty": 3
         },
         {
-          "question": "A che cosa serviva «Lu Casciuni»?",
+          "question": "Qual è il plurale di «L’Iritu», il dito, nel glossario di Lu Turracchianu?",
           "answers": [
-            "A riporre il grano",
-            "A stendere la farina",
-            "A conservare l’olio",
-            "A portare l’acqua"
+            "L’iriti",
+            "L’iride",
+            "L’iridita",
+            "L’irita"
           ],
-          "correct": 0,
+          "correct": 3,
           "difficulty": 3
         },
         {
-          "question": "In quale rapporto stanno «Lu Stuppieddu» e «Lu Tummulu» nel glossario di Lu Turracchianu?",
+          "question": "Come si chiama la quantità che si può prendere con le due mani insieme?",
           "answers": [
-            "Uno stoppello è un ottavo di tomolo",
-            "Uno stoppello è un quarto di tomolo",
-            "Uno stoppello è un terzo di tomolo",
-            "Uno stoppello è mezzo tomolo"
+            "La iummella",
+            "La iummicchia",
+            "La iummedda",
+            "La iummarèdda"
           ],
-          "correct": 0,
+          "correct": 2,
           "difficulty": 3
         },
         {
-          "question": "Come si dice «le dita» partendo dal singolare «L’Iritu»?",
+          "question": "Come si chiama l’arnese da cucina a due punte nel glossario di Lu Turracchianu?",
           "answers": [
-            "L’irita",
-            "L’uricchi",
-            "L’uassi",
-            "Li unucchi"
+            "Lu cruccu",
+            "Lu croccu",
+            "Lu crocculu",
+            "Lu crottu"
           ],
-          "correct": 0,
-          "difficulty": 3
-        },
-        {
-          "question": "Che quantità descrive «La Iummedda»?",
-          "answers": [
-            "Una manciata presa con due mani",
-            "Un pugno di una sola mano",
-            "Un cesto colmo fino al bordo",
-            "Un piccolo secchio di grano"
-          ],
-          "correct": 0,
-          "difficulty": 3
-        },
-        {
-          "question": "Nel contesto della cucina, quale forma ha «Lu Croccu» secondo il glossario?",
-          "answers": [
-            "È un arnese a due punte",
-            "È un recipiente con coperchio",
-            "È un coltello a lama tonda",
-            "È un setaccio di rame"
-          ],
-          "correct": 0,
+          "correct": 1,
           "difficulty": 3
         }
       ]
