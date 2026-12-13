@@ -1110,7 +1110,7 @@
        https://www.101soundboards.com/tts/73085-gerry-scotti-italiano-tts-text-to-speech -->
   <audio id="narrationRules" src="audio-conduttore/regole.mp3?v=101scotti"></audio>
   <audio id="narrationStart" src="audio-conduttore/iniziamo.mp3?v=101scotti"></audio>
-  <audio id="narrationConfirmation" src="audio-conduttore/conferma.mp3?v=101scotti"></audio>
+  <audio id="narrationConfirmation" src="audio-conduttore/conferma.mp3?v=101scotti" preload="auto"></audio>
   <audio id="narrationCorrect" src="audio-conduttore/esatta.mp3?v=101scotti"></audio>
   <audio id="narrationWrong" src="audio-conduttore/sbagliata.mp3?v=101scotti"></audio>
   <audio id="wrongSound">
@@ -1325,7 +1325,7 @@
     const presenterAudioBanks = new Map();
 
     async function loadPresenterCue(key) {
-      presenterCueIndex ??= fetch("audio-conduttore/voce-teatro.json?v=3")
+      presenterCueIndex ??= fetch("audio-conduttore/voce-teatro.json?v=4")
         .then(response => response.ok ? response.json() : null)
         .catch(() => null);
       const segment = (await presenterCueIndex)?.[key];
@@ -1489,11 +1489,6 @@
         ["Adesso il gioco entra nel vivo!", "Qui la sfida si fa interessante!", "Il ritmo è quello giusto!", "La scalata continua!", "Teniamo alta la concentrazione!", "Da qui ogni dettaglio conta!"],
         ["Siamo nel tratto finale!", "Il traguardo si avvicina!", "Ora siamo in piena volata!", "I premi si fanno pesanti!", "Con calma, il finale è tutto da giocare!", "Manca davvero poco!"],
       ],
-      confirmation: [
-        ["La facciamo definitiva?", "La teniamo? Confermi?", "Fissiamo la scelta?", "È quella che vuoi giocare?", "Ci fidiamo dell’intuito? Confermi?", "Diamo il via libera a questa risposta?"],
-        ["Ci siamo? Confermi?", "Andiamo avanti con questa?", "Fermiamo la scelta su questa?", "La vuoi rendere definitiva?", "È la tua ultima parola?", "Ti va di confermare questa scelta?"],
-        ["Con calma. È la tua risposta definitiva?", "Questa scelta pesa. La confermi?", "Siamo in volata. Restiamo su questa?", "Vuoi giocartela fino in fondo con questa risposta?", "Decidi tu quando accenderla. Confermi?", "Ultimo sguardo alle opzioni. Teniamo questa?"],
-      ],
       correct: [
         ["Bel colpo!", "Si sale!", "Presa in pieno!", "Ottima scelta!", "Ben giocata!", "Un altro passo avanti!"],
         ["Hai letto bene la domanda!", "Bel ragionamento!", "La scalata prende ritmo!", "Che bella risposta!", "Scelta centrata!", "Hai tenuto il filo!"],
@@ -1509,6 +1504,7 @@
       retire: ["Hai scelto di fermarti qui.", "La scalata si chiude qui.", "Chiudiamo la partita a questo punto.", "Ci fermiamo su questo gradino."],
     };
     const usedPresenterLines = new Set();
+    let definitivePromptPlayback = null;
 
     function presenterPhase(number) {
       return number <= 5 ? 0 : number <= 10 ? 1 : 2;
@@ -1528,17 +1524,11 @@
       return line && name ? `${name}, ${line[0].toLocaleLowerCase("it")}${line.slice(1)}` : line;
     }
 
-    function playDefinitivePrompt(number) {
-      if (!voiceControl.checked) return;
+    function playDefinitivePrompt() {
       cancelNarration();
-      const classic = "È la tua risposta definitiva? La accendiamo?";
-      if (!usedPresenterLines.has(classic)) {
-        usedPresenterLines.add(classic);
-        void speakFixedLine("narrationConfirmation", classic, 1.2);
-        return;
-      }
-      const prompt = pickPresenterLine(presenterLines.confirmation[presenterPhase(number)]);
-      void speakWithPresenterCue(prompt, prompt ? "" : "Confermi questa risposta?", 1.04, 1.1);
+      definitivePromptPlayback = voiceControl.checked
+        ? playNarratorRecording(document.getElementById("narrationConfirmation"), narration.signal)
+        : null;
     }
   </script>
   
@@ -1612,7 +1602,7 @@
             if (signal.aborted) return;
             showAnswer(index, answer);
             const shownAt = performance.now();
-            complete = await speakAndWait(`${"ABCD"[index]}: ${answer}`, 0.95, 1.06);
+            complete = await speakAndWait(answer, 0.95, 1.06);
             if (!complete || signal.aborted) break;
             if (index < question.answers.length - 1) {
               const delay = 3000 - (performance.now() - shownAt);
@@ -2259,22 +2249,15 @@
     
     function onAnswerClicked(answerIndex) {
       if (!allowAnswer || lifelineInProgress || document.getElementById("answer" + answerIndex).disabled) return;
-      if (pendingAnswer === null) {
-        pendingAnswer = answerIndex;
-        highlightProvisional(answerIndex);
-        playPostAnswerSound();
-        playDefinitivePrompt(currentQuestionIndex + 1);
-        return;
-      }
       if (pendingAnswer !== answerIndex) {
-        resetAnswerStyles();
+        if (pendingAnswer !== null) resetAnswerStyles();
         pendingAnswer = answerIndex;
         highlightProvisional(answerIndex);
         playPostAnswerSound();
-        playDefinitivePrompt(currentQuestionIndex + 1);
+        playDefinitivePrompt();
         return;
       }
-      confirmAnswer(answerIndex);
+      void confirmAnswer(answerIndex);
     }
     function highlightProvisional(index) {
       document.getElementById("answer" + index).classList.add("selected");
@@ -2285,7 +2268,7 @@
         btn.className = "answer-button";
       }
     }
-    function confirmAnswer(answerIndex) {
+    async function confirmAnswer(answerIndex) {
       allowAnswer = false;
       updateLifelineControls();
       stopAllEffects();
@@ -2293,16 +2276,18 @@
         suspenseAudio.pause();
         suspenseAudio.currentTime = 0;
       }
-      playDefinitiveSound();
-      playAfterConfirmSound();
       const btn = document.getElementById("answer" + answerIndex);
       btn.classList.remove("selected");
       btn.classList.add("confirmed");
-      let chosenText = btn.textContent;
-      presenterSpeak("Hai scelto: " + chosenText);
       for (let i = 0; i < 4; i++) {
         document.getElementById("answer" + i).disabled = true;
       }
+      const question = currentQuestion;
+      await definitivePromptPlayback;
+      if (currentQuestion !== question || pendingAnswer !== answerIndex) return;
+      playDefinitiveSound();
+      playAfterConfirmSound();
+      presenterSpeak("Hai scelto: " + btn.textContent);
       setTimeout(async () => {
         if (answerIndex === currentQuestion.correct) {
           btn.classList.remove("confirmed");
@@ -2645,36 +2630,33 @@
     
     function onAnswerClicked2(answerIndex) {
       if (!allowAnswer2) return;
-      if (pendingAnswer2 === null) {
-        pendingAnswer2 = answerIndex;
-        highlightProvisional(answerIndex);
-        playDefinitivePrompt(currentQuestionIndex2 + 1);
-        return;
-      }
       if (pendingAnswer2 !== answerIndex) {
-        resetAnswerStyles();
+        if (pendingAnswer2 !== null) resetAnswerStyles();
         pendingAnswer2 = answerIndex;
         highlightProvisional(answerIndex);
-        playDefinitivePrompt(currentQuestionIndex2 + 1);
+        playDefinitivePrompt();
         return;
       }
-      confirmAnswer2(answerIndex);
+      void confirmAnswer2(answerIndex);
     }
-    function confirmAnswer2(answerIndex) {
+    async function confirmAnswer2(answerIndex) {
+      allowAnswer2 = false;
       stopAllEffects();
       if (suspenseAudio) {
         suspenseAudio.pause();
         suspenseAudio.currentTime = 0;
       }
-      playDefinitiveSound();
       const btn = document.getElementById("answer" + answerIndex);
       btn.classList.remove("selected");
       btn.classList.add("confirmed");
-      let chosenText = btn.textContent;
-      presenterSpeak("Hai scelto: " + chosenText);
       for (let i = 0; i < 4; i++) {
         document.getElementById("answer" + i).disabled = true;
       }
+      const question = currentQuestion2;
+      await definitivePromptPlayback;
+      if (currentQuestion2 !== question || pendingAnswer2 !== answerIndex) return;
+      playDefinitiveSound();
+      presenterSpeak("Hai scelto: " + btn.textContent);
       setTimeout(async () => {
         if (answerIndex === currentQuestion2.correct) {
           btn.classList.remove("confirmed");

@@ -89,96 +89,6 @@
     34.16,
     1.75
   ],
-  "La facciamo definitiva?": [
-    1,
-    62.25896,
-    1.87721
-  ],
-  "La teniamo? Confermi?": [
-    1,
-    67.06054,
-    2.38463
-  ],
-  "Fissiamo la scelta?": [
-    1,
-    69.54517,
-    1.67325
-  ],
-  "È quella che vuoi giocare?": [
-    1,
-    71.31842,
-    1.83946
-  ],
-  "Ci fidiamo dell’intuito? Confermi?": [
-    1,
-    73.25787,
-    3.08554
-  ],
-  "Diamo il via libera a questa risposta?": [
-    1,
-    76.44342,
-    2.521
-  ],
-  "Ci siamo? Confermi?": [
-    1,
-    79.06442,
-    2.22512
-  ],
-  "Andiamo avanti con questa?": [
-    1,
-    81.38954,
-    1.95683
-  ],
-  "Fermiamo la scelta su questa?": [
-    1,
-    87.28529,
-    2.10442
-  ],
-  "La vuoi rendere definitiva?": [
-    1,
-    89.48971,
-    2.12383
-  ],
-  "È la tua ultima parola?": [
-    1,
-    91.71354,
-    1.81537
-  ],
-  "Ti va di confermare questa scelta?": [
-    1,
-    93.62892,
-    2.34496
-  ],
-  "Con calma. È la tua risposta definitiva?": [
-    2,
-    3.11071,
-    3.5405
-  ],
-  "Questa scelta pesa. La confermi?": [
-    2,
-    6.75121,
-    3.11446
-  ],
-  "Siamo in volata. Restiamo su questa?": [
-    2,
-    9.96567,
-    3.20979
-  ],
-  "Vuoi giocartela fino in fondo con questa risposta?": [
-    2,
-    13.27546,
-    3.26521
-  ],
-  "Decidi tu quando accenderla. Confermi?": [
-    2,
-    16.64067,
-    3.38512
-  ],
-  "Ultimo sguardo alle opzioni. Teniamo questa?": [
-    2,
-    20.12579,
-    3.60167
-  ],
   "Risposta esatta! Bel colpo!": [
     4,
     36.035,
@@ -377,7 +287,7 @@
   "Che partita!": [
     4,
     99.5,
-    1.0
+    1
   ],
   "Hai completato la scalata!": [
     4,
