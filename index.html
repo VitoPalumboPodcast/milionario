@@ -16,6 +16,7 @@
       --studio-gold: #f3cb76;
       --studio-muted: #b7c8df;
       --studio-line: #344c65;
+      --studio-panel-surface: linear-gradient(145deg, rgba(13, 30, 53, .58), rgba(7, 17, 33, .54));
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -118,7 +119,7 @@
       align-items: center;
       gap: 8px;
       padding: 5px 18px;
-      background: radial-gradient(ellipse at 50% 45%, #291552, #0b172a 70%);
+      background: radial-gradient(ellipse at 50% 45%, rgba(41, 21, 82, .64), rgba(11, 23, 42, .52) 70%);
       border: 1px solid var(--studio-line);
       border-radius: 12px;
       text-align: left;
@@ -158,7 +159,7 @@
     /* --- SCHERMATA DI SELEZIONE --- */
     #selectionScreen {
       padding: 20px;
-      background: linear-gradient(145deg, rgba(13, 30, 53, .96), rgba(7, 17, 33, .9));
+      background: var(--studio-panel-surface);
       border: 1px solid var(--studio-line);
       border-radius: 14px;
       margin-bottom: 20px;
@@ -276,7 +277,7 @@
     #quizContainer {
       --quiz-padding: 20px;
       display: none;
-      background: linear-gradient(145deg, rgba(13, 30, 53, .94), rgba(7, 17, 33, .94));
+      background: var(--studio-panel-surface);
       border: 1px solid var(--studio-line);
       padding: var(--quiz-padding);
       border-radius: 10px;
@@ -469,7 +470,7 @@
     #lifelineTimer { margin-top: 4px; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
     #btnRetire { background: #53263a; color: #fff; margin-top: 12px; }
     .scoreboard {
-      background: #091528;
+      background: rgba(9, 21, 40, .62);
       border: 1px solid var(--studio-line);
       padding: 10px;
       border-radius: 10px;
@@ -490,7 +491,7 @@
     /* Classifica giocatori */
     #leaderboardSection {
       margin-top: 20px;
-      background: rgba(6, 16, 32, 0.78);
+      background: rgba(6, 16, 32, .58);
       border: 1px solid var(--studio-line);
       border-radius: 10px;
       padding: 16px;
@@ -511,7 +512,7 @@
     /* --- SCHERMATA FINE GIOCO --- */
     #endGameScreen {
       display: none;
-      background: rgba(0,0,0,0.8);
+      background: var(--studio-panel-surface);
       padding: 30px;
       border-radius: 10px;
     }
