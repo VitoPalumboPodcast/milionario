@@ -991,6 +991,14 @@
   </audio>
   <script>
     const effectAudios = new Set();
+    const musicLevels = {
+      opening: 0.32,
+      selection: 0.4,
+      suspense: 0.32,
+      rules: 0.3,
+      answers: 0.42,
+      lifeline: 0.38,
+    };
 
     function registerEffectAudio(element) {
       if (element) effectAudios.add(element);
@@ -1058,7 +1066,7 @@
       answerAcceptedAudio = registerEffectAudioById("answerAcceptedAudio");
       answerRevealAudio = registerEffectAudioById("answerRevealAudio");
       phoneFriendEffectAudio = registerEffectAudioById("phoneFriendAudio");
-      if (suspenseAudio) suspenseAudio.volume = 0.4;
+      if (suspenseAudio) suspenseAudio.volume = musicLevels.suspense;
 
       if (!definitiveAudio) definitiveAudio = createEffectAudio("$1,000,000 Final Answer - Who Wants to Be a Millionaire_.mp3");
     }
@@ -1067,7 +1075,7 @@
     window.addEventListener("DOMContentLoaded", () => {
       initializeAudioElements();
       const bg = document.getElementById("bgMusic");
-      bg.volume = 0.4;
+      bg.volume = musicLevels.opening;
       bg.play().catch(e => console.log("Interazione richiesta per il sottofondo."));
       playExclusiveEffect(startAudio, { volume: 0.6 });
       startSelectionMusic();
@@ -1117,7 +1125,6 @@
   <!-- Musica di suspense (impostata dinamicamente) -->
   <audio id="suspenseAudio" loop></audio>
   <script>
-    if (suspenseAudio) suspenseAudio.volume = 0.4;
     function getSuspenseTrack() {
       if (currentQuestionIndex >= 13) {
         return "$1,000,000 Final Answer - Who Wants to Be a Millionaire_.mp3";
@@ -1146,7 +1153,7 @@
     }
 
     function startSelectionMusic() {
-      playExclusiveEffect(selectionAudio, { volume: 0.5 });
+      playExclusiveEffect(selectionAudio, { volume: musicLevels.selection });
     }
 
     function stopSelectionMusic() {
@@ -1549,7 +1556,7 @@
     function startQuestionMusic() {
       if (suspenseAudio) {
         suspenseAudio.src = getSuspenseTrack();
-        playExclusiveEffect(suspenseAudio, { volume: 0.4, resetTime: true, loop: true });
+        playExclusiveEffect(suspenseAudio, { volume: musicLevels.suspense, resetTime: true, loop: true });
       }
     }
 
@@ -1600,7 +1607,7 @@
         const namedPrompt = [1, 6, 11].includes(number) ? addressContestant(prompt) : prompt;
         complete = await speakWithPresenterCue(cue, namedPrompt, 1.02, 1.13);
         if (!signal.aborted && complete) {
-          playExclusiveEffect(fourAnswersAudio, { volume: 0.55 });
+          playExclusiveEffect(fourAnswersAudio, { volume: musicLevels.answers });
           for (const [index, answer] of question.answers.entries()) {
             if (signal.aborted) return;
             showAnswer(index, answer);
@@ -2239,7 +2246,7 @@
       document.getElementById("bgMusic").pause();
       if (introduce && voiceControl.checked) {
         rulesAudio ??= createEffectAudio("Who Wants To Be a Millionaire - Lets Play (Sound Fx HQ).mp3");
-        playExclusiveEffect(rulesAudio, { volume: 0.4 });
+        playExclusiveEffect(rulesAudio, { volume: musicLevels.rules });
       } else if (voiceControl.checked) {
         startQuestionMusic();
       }
@@ -2387,7 +2394,7 @@
       lifelineInProgress = false;
       updateAnswerControls();
       updateLifelineControls();
-      playExclusiveEffect(suspenseAudio, { volume: 0.4, loop: true });
+      playExclusiveEffect(suspenseAudio, { volume: musicLevels.suspense, loop: true });
     }
 
     function playShortEffect(audio, timeoutMs) {
@@ -2418,7 +2425,7 @@
       timer.hidden = false;
       updateTimer();
       const interval = setInterval(updateTimer, 250);
-      playExclusiveEffect(audio, { volume: 0.48 });
+      playExclusiveEffect(audio, { volume: musicLevels.lifeline });
       await new Promise(resolve => setTimeout(resolve, duration));
       clearInterval(interval);
       timer.hidden = true;
