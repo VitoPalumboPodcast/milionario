@@ -1325,7 +1325,7 @@
     const presenterAudioBanks = new Map();
 
     async function loadPresenterCue(key) {
-      presenterCueIndex ??= fetch("audio-conduttore/voce-teatro.json?v=2")
+      presenterCueIndex ??= fetch("audio-conduttore/voce-teatro.json?v=3")
         .then(response => response.ok ? response.json() : null)
         .catch(() => null);
       const segment = (await presenterCueIndex)?.[key];
