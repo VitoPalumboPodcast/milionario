@@ -21,13 +21,21 @@
     body {
       min-height: 100vh;
       font-family: "Segoe UI", Arial, sans-serif;
-      /* Fondale originale generato con ImageGen.
-         Prompt: Create an original photorealistic empty television quiz studio as a widescreen website background. Dark midnight navy broadcast set, an asymmetric pair of angular metallic LED frames at the far edges, restrained cyan beams and a few thin champagne-gold accents, dark satin stage floor with dim reflections. Wide shot, straight-on audience viewpoint, keep the central two thirds very dark and uncluttered for legible quiz controls. Premium live television production lighting. No people, no furniture in the center, no screens with content, no lettering, no logos, no watermark. Create a distinct stage design with angular architectural forms. Landscape. */
-      background: #070e1c url("studio-quiz.webp") no-repeat center top fixed;
-      background-size: cover;
+      isolation: isolate;
+      background-color: #070e1c;
       color: #f2f7ff;
       text-align: center;
       padding: 18px 20px;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      /* Fondale originale generato con ImageGen.
+         Prompt: Create an original photorealistic empty television quiz studio as a widescreen website background. Dark midnight navy broadcast set, an asymmetric pair of angular metallic LED frames at the far edges, restrained cyan beams and a few thin champagne-gold accents, dark satin stage floor with dim reflections. Wide shot, straight-on audience viewpoint, keep the central two thirds very dark and uncluttered for legible quiz controls. Premium live television production lighting. No people, no furniture in the center, no screens with content, no lettering, no logos, no watermark. Create a distinct stage design with angular architectural forms. Landscape. */
+      background: url("studio-quiz.webp") center top / contain no-repeat;
     }
     main { max-width: 1160px; margin: 16px auto 0; }
     button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
