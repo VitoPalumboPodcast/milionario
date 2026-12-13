@@ -484,7 +484,45 @@
     }
     .lifeline-button svg { width: 20px; height: 20px; flex: none; color: var(--studio-cyan); }
     .lifeline-button:disabled { cursor: not-allowed; }
-    #lifelineTimer { margin-top: 4px; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+    .lifeline-result {
+      margin-top: 12px;
+      padding: clamp(10px, 2.5vw, 18px);
+      border: 1px solid var(--studio-line);
+      border-radius: 12px;
+      background: rgba(9, 21, 40, .9);
+    }
+    .lifeline-result h2 { margin: 0; color: var(--studio-cyan); font-size: clamp(1rem, 2vw, 1.2rem); }
+    .lifeline-result p { margin: 6px 0 0; }
+    #lifelineTimer { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+    .home-suggestion {
+      margin: 10px 0 0;
+      padding: 8px 12px;
+      border-inline-start: 3px solid var(--studio-gold);
+      background: rgba(243, 203, 118, .08);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+    .audience-results { margin: 12px 0 0; padding: 0; list-style: none; }
+    .audience-results:not([hidden]) { display: grid; gap: 10px; }
+    .audience-vote {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      gap: 4px 8px;
+      align-items: baseline;
+      font-size: clamp(.85rem, 1.6vw, 1rem);
+    }
+    .audience-vote-label { overflow-wrap: anywhere; }
+    .audience-vote-value { font-variant-numeric: tabular-nums; }
+    .audience-vote-track {
+      grid-column: 1 / -1;
+      height: 8px;
+      border-radius: 6px;
+      background: #2b4662;
+      overflow: hidden;
+    }
+    .audience-vote-bar { height: 100%; background: var(--studio-cyan); border-radius: inherit; }
+    .audience-vote.lead .audience-vote-value { color: var(--studio-gold); font-weight: 700; }
+    .audience-vote.lead .audience-vote-bar { background: var(--studio-gold); }
     #btnRetire { background: #53263a; color: #fff; margin-top: 12px; }
     .scoreboard {
       background: rgba(9, 21, 40, .62);
@@ -895,7 +933,6 @@
       </div>
       <div id="feedback" role="status"></div>
       <p id="narratorStatus" role="status" hidden>Voce non disponibile. Puoi rispondere leggendo il testo.</p>
-      <p id="lifelineTimer" hidden></p>
       <div class="lifelines">
         <button class="lifeline-button" id="btn50" onclick="useFiftyFifty()">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -904,13 +941,13 @@
           </svg>
           50:50
         </button>
-        <button class="lifeline-button" id="btnHome" onclick="askHome()">
+        <button class="lifeline-button" id="btnHome" onclick="askHome()" aria-controls="lifelineResult">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
             <path d="M5 3h4l2 5-2.5 2a14 14 0 0 0 5.5 5.5l2-2.5 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/>
           </svg>
           Aiuto da casa
         </button>
-        <button class="lifeline-button" id="btnAudience" onclick="askAudience()">
+        <button class="lifeline-button" id="btnAudience" onclick="askAudience()" aria-controls="lifelineResult">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <circle cx="12" cy="7" r="3"/><circle cx="4" cy="9" r="2"/><circle cx="20" cy="9" r="2"/>
             <path d="M7 20v-3a5 5 0 0 1 10 0v3M1 18v-2a3 3 0 0 1 4-2.8M23 18v-2a3 3 0 0 0-4-2.8"/>
@@ -924,6 +961,15 @@
           Cambia domanda
         </button>
       </div>
+      <section id="lifelineResult" class="lifeline-result" aria-labelledby="lifelineTitle" hidden>
+        <h2 id="lifelineTitle"></h2>
+        <div aria-live="polite">
+          <p id="lifelineMessage"></p>
+          <blockquote id="homeSuggestion" class="home-suggestion" hidden></blockquote>
+          <ul id="audienceResults" class="audience-results" role="list" hidden></ul>
+        </div>
+        <p id="lifelineTimer" role="timer" hidden></p>
+      </section>
       <button id="btnRetire" onclick="retire()">Ritirati</button>
       </div>
       <div class="scoreboard">
@@ -2206,6 +2252,7 @@
       cancelNarration();
       stopAllEffects();
       document.getElementById("feedback").textContent = "";
+      document.getElementById("lifelineResult").hidden = true;
       document.getElementById("narratorStatus").hidden = true;
       pendingAnswer = null;
       allowAnswer = false;
@@ -2252,6 +2299,7 @@
     async function confirmAnswer(answerIndex) {
       allowAnswer = false;
       updateLifelineControls();
+      document.getElementById("lifelineResult").hidden = true;
       stopAllEffects();
       if (suspenseAudio) {
         suspenseAudio.pause();
@@ -2350,6 +2398,8 @@
     function beginLifeline() {
       lifelineInProgress = true;
       pendingAnswer = null;
+      document.getElementById("feedback").textContent = "";
+      document.getElementById("lifelineResult").hidden = true;
       resetAnswerStyles();
       updateAnswerControls();
       updateLifelineControls();
@@ -2398,16 +2448,27 @@
       stopAllEffects();
     }
 
+    function showLifelineResult(title, message) {
+      const panel = document.getElementById("lifelineResult");
+      document.getElementById("lifelineTitle").textContent = title;
+      document.getElementById("lifelineMessage").textContent = message;
+      document.getElementById("homeSuggestion").hidden = true;
+      document.getElementById("audienceResults").hidden = true;
+      panel.hidden = false;
+    }
+
     async function askHome() {
       if (!allowAnswer || lifelineInProgress || homeUsed) return;
       homeUsed = true;
       beginLifeline();
-      const feedback = document.getElementById("feedback");
-      feedback.textContent = "Aiuto da casa. Telefonata simulata in corso.";
+      showLifelineResult("Aiuto da casa", "Telefonata simulata in corso…");
       await runLifelineCountdown(phoneTimerAudio);
       const answer = currentQuestion.answers[currentQuestion.correct];
+      document.getElementById("lifelineMessage").textContent = "Suggerimento dalla telefonata simulata";
+      const suggestion = document.getElementById("homeSuggestion");
+      suggestion.textContent = answer;
+      suggestion.hidden = false;
       const advice = `Voce da casa simulata: direi «${answer}».`;
-      feedback.textContent = advice;
       await speakWithPresenterCue(pickPresenterLine(presenterLines.home), advice, 1.02, 1.05);
       finishLifeline();
     }
@@ -2435,12 +2496,36 @@
       showQuestion(false, pickPresenterLine(presenterLines.change));
     }
 
+    function renderAudienceVotes(votes) {
+      const results = document.getElementById("audienceResults");
+      const rows = votes.map(({ answer, percent, leads }) => {
+        const row = document.createElement("li");
+        row.className = leads ? "audience-vote lead" : "audience-vote";
+        const label = document.createElement("span");
+        label.className = "audience-vote-label";
+        label.textContent = answer;
+        const value = document.createElement("span");
+        value.className = "audience-vote-value";
+        value.textContent = `${percent}%`;
+        const track = document.createElement("div");
+        track.className = "audience-vote-track";
+        track.setAttribute("aria-hidden", "true");
+        const bar = document.createElement("div");
+        bar.className = "audience-vote-bar";
+        bar.style.width = `${percent}%`;
+        track.append(bar);
+        row.append(label, value, track);
+        return row;
+      });
+      results.replaceChildren(...rows);
+      results.hidden = false;
+    }
+
     async function askAudience() {
       if (!allowAnswer || lifelineInProgress || audienceUsed) return;
       audienceUsed = true;
       beginLifeline();
-      const feedback = document.getElementById("feedback");
-      feedback.textContent = "Aiuto del pubblico. Voto simulato in corso.";
+      showLifelineResult("Aiuto del pubblico", "Voto simulato in corso…");
       await runLifelineCountdown(audienceAudio);
       const popularAnswer = document.getElementById("answer" + currentQuestion.correct);
       const visibleOptions = Array.from(document.querySelectorAll(".answer-button"))
@@ -2448,14 +2533,15 @@
       const topShare = 58 + Math.floor(Math.random() * 15);
       const otherShare = Math.floor((100 - topShare) / (visibleOptions.length - 1));
       let extraVotes = 100 - topShare - otherShare * (visibleOptions.length - 1);
-      const shares = visibleOptions.map(button => {
-        const label = `«${button.textContent}»`;
-        if (button === popularAnswer) return `${label} ${topShare}%`;
+      const votes = visibleOptions.map(button => {
+        const answer = button.textContent;
+        if (button === popularAnswer) return { answer, percent: topShare, leads: true };
         const extraVote = Math.min(extraVotes, 1);
         extraVotes -= extraVote;
-        return `${label} ${otherShare + extraVote}%`;
+        return { answer, percent: otherShare + extraVote, leads: false };
       });
-      feedback.textContent = `Voto simulato del pubblico: ${shares.join(" · ")}.`;
+      document.getElementById("lifelineMessage").textContent = "Risultati del voto simulato";
+      renderAudienceVotes(votes);
       await speakWithPresenterCue(pickPresenterLine(presenterLines.audience), `Nel voto simulato prevale «${popularAnswer.textContent}», con il ${topShare} per cento.`, 1.02, 1.05);
       finishLifeline();
     }
@@ -2588,6 +2674,7 @@
       cancelNarration();
       stopAllEffects();
       document.getElementById("feedback").textContent = "";
+      document.getElementById("lifelineResult").hidden = true;
       document.getElementById("narratorStatus").hidden = true;
       pendingAnswer2 = null;
       allowAnswer2 = false;
@@ -2623,6 +2710,7 @@
     }
     async function confirmAnswer2(answerIndex) {
       allowAnswer2 = false;
+      document.getElementById("lifelineResult").hidden = true;
       stopAllEffects();
       if (suspenseAudio) {
         suspenseAudio.pause();
