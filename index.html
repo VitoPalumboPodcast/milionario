@@ -690,7 +690,7 @@
       .selection-actions > p { margin-top: 4px; font-size: .8125rem; line-height: 1.3; }
       .selection-actions .admin-grid { margin-top: 7px; }
       .selection-actions .admin-grid label { display: block; margin-bottom: 3px; font-size: .8125rem; }
-      #subjectChoice, #playerNameInput {
+      #ageChoice, #subjectChoice, #playerNameInput {
         min-height: 44px;
         padding: 6px 8px;
         color: #f2f7ff;
@@ -865,6 +865,16 @@
           <h2>Seleziona il concorrente</h2>
           <p>Avvia l’estrazione oppure inserisci un codice non identificativo.</p>
           <div class="admin-grid">
+            <div>
+              <label for="ageChoice">Fascia di età</label>
+              <select id="ageChoice" disabled>
+                <option value="">Scegli la fascia</option>
+                <option value="junior">9–11 anni</option>
+                <option value="teen">12–14 anni</option>
+                <option value="senior">15 anni e oltre</option>
+                <option value="all">Tutte le età</option>
+              </select>
+            </div>
             <div>
               <label for="subjectChoice">Categoria del quiz</label>
               <select id="subjectChoice"></select>
@@ -1776,21 +1786,275 @@
       return subject;
     }
 
-    function getMixedQuestions() {
-      return subjects.filter(sub => sub.includeInMixed !== false).flatMap(sub => sub.questions);
+
+    // Percorsi per età. Il testo identifica la domanda anche se il file cambia ordine.
+    const ageSubjects = {
+  "junior": [
+    "Dialetto di Torre Orsaia",
+    "Cultura Generale - Facile",
+    "Domande per bambini di 10 anni"
+  ],
+  "teen": [
+    "Storia di Torre Orsaia",
+    "Dialetto di Torre Orsaia",
+    "Cultura Generale - Intermedio",
+    "Domande per ragazzi di 13 anni",
+    "Manga",
+    "Geografia · 9–11, 12–14, 15+ anni",
+    "Inglese · 9–11, 12–14, 15+ anni",
+    "Musica · 9–11, 12–14, 15+ anni",
+    "Informatica · 9–11, 12–14, 15+ anni",
+    "Storia",
+    "Epica",
+    "Francese",
+    "Educazione digitale"
+  ],
+  "senior": [
+    "Lingua e Letteratura Italiana 2",
+    "Storia di Torre Orsaia",
+    "Dialetto di Torre Orsaia",
+    "Diritto ed Economia 2",
+    "Scienze Umane 1",
+    "Cultura Generale - Difficile",
+    "Domande per ragazzi di 17 anni",
+    "Manga",
+    "Geografia · 9–11, 12–14, 15+ anni",
+    "Inglese · 9–11, 12–14, 15+ anni",
+    "Musica · 9–11, 12–14, 15+ anni",
+    "Biologia · 9–11, 12–14, 15+ anni",
+    "Informatica · 9–11, 12–14, 15+ anni",
+    "Storia",
+    "Epica",
+    "Fisica",
+    "Scienze naturali",
+    "Filosofia",
+    "Economia politica",
+    "Francese",
+    "Educazione digitale"
+  ]
+};
+    const ageTracks = {
+  "junior": {
+    "Matematica": [
+      "Quanto fa 5 + 7?",
+      "Quanti centimetri ci sono in un metro?",
+      "Quanti secondi ci sono in due minuti?",
+      "Hai 24 figurine e ne regali 7. Quante te ne restano?",
+      "Una scatola contiene sei matite. Quante matite ci sono in sette scatole uguali?",
+      "Quale numero manca nella sequenza che aumenta sempre della stessa quantità, 14, 19, 24, …, 34?",
+      "Otto amici dividono in parti uguali 56 ciliegie. Quante ne riceve ciascuno?",
+      "Quanto vale un quarto di 36?",
+      "Quale frazione indica una parte su quattro uguali?",
+      "Come si chiama il risultato di una moltiplicazione?",
+      "Quale numero continua la sequenza 3, 6, 12, 24, se ogni numero è il doppio del precedente?",
+      "Se tre quaderni costano 2 euro ciascuno e paghi con 10 euro, quale resto ricevi?",
+      "Quale orario indica due ore e un quarto dopo le 14:30?",
+      "Quale numero è divisibile sia per 2 sia per 5?",
+      "Se oggi è martedì, che giorno sarà tra dieci giorni?"
+    ],
+    "Geometria": [
+      "Quanti lati ha un triangolo?",
+      "Quanti lati ha un quadrilatero?",
+      "Quale strumento usi per tracciare una linea dritta sul quaderno?",
+      "Quale oggetto ha la forma più simile a un cilindro?",
+      "Quante facce ha un cubo?",
+      "Come si chiama un triangolo con tutti e tre i lati uguali?",
+      "Un rettangolo ha i lati di 6 e 4 centimetri. Quanto misura il suo perimetro?",
+      "Un quadrato ha il lato di 5 centimetri. Qual è la sua area?",
+      "Un quadrato ha il lato lungo 7 centimetri. Quanto misura il suo perimetro?",
+      "In quali figure divide un rettangolo una sua diagonale?",
+      "Quanti assi di simmetria ha un rettangolo che non è un quadrato?",
+      "Un quadrato ha un perimetro di 36 centimetri. Quanto misura ciascun lato?",
+      "Quante facce di un cubo hanno un lato in comune con la faccia superiore?",
+      "Per recintare un giardino di 8 metri per 5 lasci un varco di 2 metri. Quanta recinzione serve?",
+      "Da un cartoncino di 7 per 6 centimetri ritagli un angolo di 2 per 3 centimetri. Qual è l’area che resta?"
+    ],
+    "Scienze naturali": [
+      "Quale stagione viene dopo la primavera?",
+      "Quale animale fa le fusa quando è felice?",
+      "Quale di questi alimenti è una verdura?",
+      "Quante zampe hanno di solito gli insetti adulti?",
+      "Quale pianeta è chiamato \"Pianeta Blu\"?",
+      "Quale di questi animali è un mammifero?",
+      "Quale materiale è normalmente attratto da una calamita?",
+      "Come si chiama l’involucro di gas che circonda la Terra?",
+      "Quale componente dell’aria aumenta quando evapora l’acqua di una pozzanghera?",
+      "Quale strumento misura la pressione atmosferica?",
+      "Che cosa accade di solito alla pressione atmosferica salendo dalla costa alla cima di un monte?",
+      "In che cosa si trasforma il vapore acqueo quando condensa in una nube?",
+      "Che cosa succede all’ombra di un palo quando il Sole sale più in alto nel cielo?",
+      "Che cosa permette di vedere la Luna dalla Terra quando è illuminata?",
+      "Perché compaiono goccioline sull’esterno di un bicchiere con acqua molto fredda?"
+    ],
+    "Educazione digitale": [
+      "Quale dispositivo permette di acquisire una pagina di carta come immagine digitale?",
+      "Che cosa usi per raggruppare più file sul computer?",
+      "Quale estensione indica normalmente una fotografia digitale?",
+      "Quale comando crea una copia di un file con un nuovo nome lasciando intatto l’originale?",
+      "Che cosa indica il simbolo della graffetta in un messaggio di posta elettronica?",
+      "Quale dato è meglio tenere segreto anche quando un amico lo chiede in chat?",
+      "Che cosa indica la sigla italiana IA in ambito digitale?",
+      "Quale strumento permette di dialogare con un programma usando messaggi?",
+      "Prima di condividere in pubblico la foto riconoscibile di un amico, quale gesto rispetta la sua scelta?",
+      "Un titolo sorprendente circola online. Qual è il primo passo per capire se è attendibile?",
+      "Quale compito è un esempio di IA generativa?",
+      "Come si chiama l’istruzione che dai a un modello generativo per orientare la risposta?",
+      "Un chatbot cita un libro con autore e titolo plausibili. Come verifichi che esista?",
+      "Che cos’è un deepfake?",
+      "Quale richiesta assegna al chatbot un ruolo maieutico?"
+    ]
+  },
+  "teen": {
+    "Matematica": [
+      "Quanti euro corrispondono a 350 centesimi?",
+      "Quale dei seguenti numeri è un numero primo?",
+      "Quali sono i tre quarti di 36?",
+      "Quale numero è divisibile sia per 2 sia per 5?",
+      "Su una mappa, un centimetro rappresenta 2 chilometri. Quale distanza rappresentano quattro centimetri?",
+      "Una maglia costa 40 euro. Quanto paghi con uno sconto del 15 per cento?",
+      "Qual è il minimo comune multiplo di 12 e 18?",
+      "La temperatura passa da meno quattro a più nove gradi. Di quanti gradi è salita?",
+      "La media di tre numeri è 12. Due sono 8 e 15. Qual è il terzo?",
+      "Per quattro persone servono 300 grammi di riso. A parità di porzioni, quanti grammi servono per dieci persone?",
+      "Quale di queste equazioni ha come soluzione x uguale a 5?",
+      "In una carta con scala uno a centomila, quale distanza reale corrisponde a un centimetro?",
+      "Un prezzo aumenta del 20 per cento e poi diminuisce del 20 per cento. Quanto vale alla fine se partiva da 150 euro?",
+      "Lanciando due dadi regolari a sei facce, qual è la probabilità che la somma sia nove?",
+      "Il quadrato di un numero positivo supera di 12 il numero stesso. Qual è il numero?"
+    ],
+    "Geometria": [
+      "Quanti gradi misura un angolo retto?",
+      "Quanto misura un angolo piatto?",
+      "Come sono tra loro le due basi di un trapezio?",
+      "Se un cerchio ha raggio 6 centimetri, quanto misura il suo diametro?",
+      "Quante facce laterali ha un prisma a base triangolare?",
+      "In un triangolo due angoli misurano 40 e 65 gradi. Quanto misura il terzo?",
+      "Quanto è lunga l’ipotenusa di un triangolo rettangolo con cateti di 6 e 8 centimetri?",
+      "Un triangolo ha area 36 centimetri quadrati e base 9 centimetri. Quanto misura l’altezza relativa a quella base?",
+      "Un trapezio ha basi di 12 e 8 centimetri e altezza di 5 centimetri. Quanto misura la sua area?",
+      "Qual è l’area di un cerchio di raggio 7 centimetri?",
+      "Qual è il volume di una piramide con base rettangolare di 6 per 4 centimetri e altezza di 9 centimetri?",
+      "Un rettangolo ha una diagonale di 13 centimetri e un lato di 5 centimetri. Qual è la sua area?",
+      "Qual è il volume di un cilindro di raggio 3 centimetri e altezza 5 centimetri?",
+      "Una figura viene ingrandita moltiplicando tutte le lunghezze per tre mezzi. Per quale numero si moltiplica l’area?",
+      "Quante piastrelle quadrate di lato 2 decimetri servono per coprire un rettangolo di 12 per 8 decimetri, senza tagli né fughe?"
+    ],
+    "Scienze naturali": [
+      "Quale animale marino è noto per i suoi canti e le grandi dimensioni?",
+      "Quale gas dell'aria respiriamo per vivere?",
+      "Qual è il pianeta più grande del Sistema Solare?",
+      "Quale parte della pianta è principalmente responsabile della fotosintesi?",
+      "Quale strumento usi per osservare le stelle da vicino?",
+      "A quale temperatura bolle l’acqua pura al livello del mare?",
+      "Quale elemento chimico ha il simbolo Fe?",
+      "Come si chiama un gruppo di stelle che forma un disegno nel cielo?",
+      "Quale apparato comprende esofago, stomaco e intestino?",
+      "A quale classe di vertebrati appartiene la salamandra?",
+      "Quale parte del sangue trasporta la maggior parte dell’ossigeno?",
+      "Per quale motivo si alternano le stagioni sulla Terra?",
+      "Quale processo consente all’acqua di attraversare una membrana semipermeabile verso una soluzione più concentrata?",
+      "Come si chiama il confine tra troposfera e stratosfera?",
+      "Perché nella stratosfera la temperatura tende ad aumentare con la quota?"
+    ],
+    "Biologia": [
+      "Quale parte della pianta assorbe dal terreno gran parte dell’acqua?",
+      "Quale animale da adulto ha sei zampe?",
+      "Quale animale costruisce una rete di seta per catturare le prede?",
+      "Come si chiama la larva della rana?",
+      "Che cosa trasporta un’ape da un fiore all’altro durante l’impollinazione?",
+      "Quale componente del sangue contribuisce a formare il tappo che arresta una piccola perdita di sangue?",
+      "Quale pigmento dà alle foglie il tipico colore verde?",
+      "Dove avvengono gli scambi di gas tra aria e sangue nei polmoni?",
+      "In una catena alimentare, quale organismo è un produttore primario?",
+      "Quale struttura regola gli scambi tra la cellula e l’ambiente esterno?",
+      "Quale parte della pianta è principalmente responsabile della fotosintesi?",
+      "Quale apparato comprende esofago, stomaco e intestino?",
+      "A quale classe di vertebrati appartiene la salamandra?",
+      "Quale parte del sangue trasporta la maggior parte dell’ossigeno?",
+      "Quale processo consente all’acqua di attraversare una membrana semipermeabile verso una soluzione più concentrata?"
+    ]
+  },
+  "senior": {
+    "Matematica": [
+      "Una temperatura passa da −3 °C a 8 °C. Di quanto è aumentata?",
+      "Se x e y sono direttamente proporzionali e x triplica, come cambia y?",
+      "Qual è la pendenza della retta che passa per i punti (1; 2) e (4; 8)?",
+      "In quale punto la retta y uguale a 2x più 6 incontra l’asse delle ascisse?",
+      "Qual è la distanza tra i punti (−1; 2) e (3; 5) sul piano cartesiano?",
+      "Un prezzo aumenta del 20 per cento e poi diminuisce del 20 per cento. Quanto vale alla fine se partiva da 150 euro?",
+      "Lanciando due dadi regolari a sei facce, qual è la probabilità che la somma sia nove?",
+      "Il quadrato di un numero positivo supera di 12 il numero stesso. Qual è il numero?",
+      "In quanti modi si possono scegliere due rappresentanti tra otto candidati senza distinguere i ruoli?",
+      "Un contatore raddoppia ogni tre ore. Se parte da 50, che valore segna dopo 15 ore?",
+      "Qual è il valore di log10(1)?",
+      "Un'equazione di secondo grado con discriminante maggiore di zero ha:",
+      "Se f(x) è uguale a x², qual è il valore della derivata prima nel punto x uguale a 3?",
+      "Qual è la probabilità di ottenere almeno una testa in due lanci indipendenti di una moneta equilibrata?",
+      "Qual è l’equazione della tangente alla circonferenza x² più y² uguale a 25 nel punto (3; 4)?"
+    ],
+    "Geometria": [
+      "Quante coordinate servono per individuare un punto sul piano cartesiano?",
+      "Quale coordinata vale zero per tutti i punti sull’asse delle ascisse?",
+      "Qual è il punto medio del segmento che unisce i punti di coordinate (−2; 7) e (4; 1)?",
+      "Un rettangolo ha una diagonale di 13 centimetri e un lato di 5 centimetri. Qual è la sua area?",
+      "Qual è il volume di un cilindro di raggio 3 centimetri e altezza 5 centimetri?",
+      "Qual è la pendenza della retta che passa per i punti (1; 2) e (4; 8)?",
+      "In quale punto la retta y uguale a 2x più 6 incontra l’asse delle ascisse?",
+      "Qual è la distanza tra i punti (−1; 2) e (3; 5) sul piano cartesiano?",
+      "Quanto vale la pendenza di una retta perpendicolare a una retta di pendenza 2?",
+      "In un triangolo rettangolo l’ipotenusa è lunga 10 centimetri e un angolo acuto è di 30 gradi. Quanto misura il cateto opposto a quell’angolo?",
+      "Qual è l’equazione della circonferenza con centro (2; −1) e raggio 3?",
+      "Quale area ha il triangolo con vertici A(1; 1), B(7; 3) e C(3; 6)?",
+      "Quanto dista il punto (2; 1) dalla retta 3x più 4y meno 5 uguale a zero?",
+      "Un piano taglia una sfera di raggio 10 centimetri a 6 centimetri dal centro. Qual è l’area della sezione circolare?",
+      "Qual è l’equazione della tangente alla circonferenza x² più y² uguale a 25 nel punto (3; 4)?"
+    ]
+  }
+};
+    const ageChoice = document.getElementById("ageChoice");
+    function subjectLabel(name) {
+      
+      return name.split(" · ")[0].replace(/^Cultura Generale - .+$/, "Cultura generale");
+    }
+
+    function playableSubjects() {
+      const age = ageChoice.value;
+      if (!age) return [];
+      if (age === "all") return subjects;
+      const available = subjects.filter(s => ageSubjects[age].includes(s.name)).map(s => {
+        // Per i repertori condivisi più ampi seleziona un intervallo progressivo per età.
+        const ages = Object.keys(ageSubjects).filter(key => ageSubjects[key].includes(s.name));
+        if (ages.length < 2 || s.questions.length < 30) return s;
+        const sorted = [...s.questions].sort((a,b) => questionBand(a) - questionBand(b) || questionStep(a) - questionStep(b));
+        const start = Math.round((sorted.length - 18) * ages.indexOf(age) / (ages.length - 1));
+        return {...s, questions: sorted.slice(start, start + 18).map((q,i) => ({
+          ...q, difficulty: 1 + Math.floor(i / 6), difficultyStep: 1 + Math.floor((i % 6) / 2)
+        }))};
+      });
+      const bank = new Map(subjects.flatMap(s => s.questions.map(q => [q.question, q])));
+      for (const [name, texts] of Object.entries(ageTracks[age])) {
+        const questions = texts.map((text, i) => bank.has(text) ? {
+          ...bank.get(text), difficulty: 1 + Math.floor(i / 5), difficultyStep: [1,1,2,2,3][i % 5]
+        } : null).filter(Boolean);
+        available.push({name, questions});
+      }
+      return available.filter(s => questionDifficultyLevels.every(level =>
+        new Set(s.questions.filter(q => questionBand(q) === level).map(questionKey)).size >= 5));
     }
 
     function renderSubjectChoice() {
       const select = document.getElementById("subjectChoice");
       select.innerHTML = "";
-      const options = [MIXED_SUBJECT_NAME, ...subjects.map(sub => sub.name)];
-      options.forEach(name => {
+      const age = ageChoice.value;
+      const list = playableSubjects().filter(s => !/^Domande per (bambini|ragazzi) di/.test(s.name));
+      const options = [MIXED_SUBJECT_NAME, ...list.map(s => s.name)];
+      for (const name of options) {
         const opt = document.createElement("option");
         opt.value = name;
-        opt.textContent = name;
-        if (name === selectedSubject) opt.selected = true;
+        opt.textContent = age === "all" ? name.split(" · ")[0] : subjectLabel(name);
+        opt.selected = name === selectedSubject;
         select.appendChild(opt);
-      });
+      }
     }
 
     function renderSubjectsPreview() {
@@ -1822,15 +2086,11 @@
     }
 
     function setSelectedSubject(name) {
-      if (name === MIXED_SUBJECT_NAME) {
-        selectedSubject = MIXED_SUBJECT_NAME;
-        questionsData = getMixedQuestions();
-      } else {
-        const subject = subjects.find(s => s.name === name);
-        if (!subject) return;
-        selectedSubject = subject.name;
-        questionsData = [...subject.questions];
-      }
+      const list = playableSubjects();
+      const subject = list.find(s => s.name === name && !/^Domande per (bambini|ragazzi) di/.test(name));
+      selectedSubject = subject?.name || MIXED_SUBJECT_NAME;
+      questionsData = subject ? [...subject.questions] :
+        list.filter(s => s.includeInMixed !== false).flatMap(s => s.questions);
       renderSubjectChoice();
       updateStartControls();
     }
@@ -1838,9 +2098,10 @@
     function updateStartControls() {
       const loading = questionCatalogState === "loading";
       const count = new Set(questionsData.map(questionKey)).size;
-      const ready = !loading && count >= prizeLevels.length && !activeQuestions.length;
+      const ready = Boolean(ageChoice.value) && !loading && count >= prizeLevels.length && !activeQuestions.length;
       const editingLocked = loading || running || Boolean(selectedPlayer);
-      document.getElementById("subjectChoice").disabled = loading || running || Boolean(selectedPlayer);
+      ageChoice.disabled = editingLocked || Boolean(activeQuestions.length);
+      document.getElementById("subjectChoice").disabled = ageChoice.disabled || !ageChoice.value;
       document.getElementById("startManualBtn").disabled = !ready || running || Boolean(selectedPlayer);
       document.getElementById("start-stop-btn").disabled = Boolean(selectedPlayer) || (!running && (!ready || !contestantCodes.length));
       document.getElementById("addQuestionBtn").disabled = editingLocked;
@@ -1849,6 +2110,8 @@
       const status = document.getElementById("catalogStatus");
       if (loading) {
         status.textContent = "Caricamento delle domande…";
+      } else if (!ageChoice.value) {
+        status.textContent = "Scegli la fascia di età, poi la categoria. La difficoltà cresce ogni cinque domande.";
       } else if (count < prizeLevels.length) {
         status.textContent = `Questa categoria ha ${count} domande distinte. Ne servono almeno ${prizeLevels.length} per iniziare.`;
       } else if (questionCatalogState === "fallback") {
@@ -1990,6 +2253,7 @@
       }
       const subject = upsertSubject(subjectName);
       subject.questions.push({ question: questionText, answers, correct, difficulty });
+      ageChoice.value = "all";
       setSelectedSubject(subject.name);
       renderSubjectsPreview();
       clearQuestionForm();
@@ -2026,6 +2290,7 @@
       const importedSubjects = normalizeImportedSubjects(payload.subjects || []);
       if (importedSubjects.length) {
         subjects = importedSubjects;
+        if (preferredSubject === null) ageChoice.value = "all";
         if (preferredSubject === MIXED_SUBJECT_NAME || subjects.some(sub => sub.name === preferredSubject)) {
           selectedSubject = preferredSubject;
         } else if (selectedSubject !== MIXED_SUBJECT_NAME && !subjects.find(sub => sub.name === selectedSubject)) {
@@ -2060,6 +2325,7 @@
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const payload = await response.json();
         const quiz = new URLSearchParams(window.location.search).get("quiz");
+        if (quiz === "dialetto") ageChoice.value = "all";
         const preferredSubject = quiz === "dialetto" ? "Dialetto di Torre Orsaia" : MIXED_SUBJECT_NAME;
         // Il file pubblico delle domande non deve impostare nominativi dei concorrenti.
         if (!applyImportedData({ subjects: payload.subjects }, preferredSubject)) {
@@ -2068,6 +2334,7 @@
         questionCatalogState = "ready";
       } catch (error) {
         questionCatalogState = "fallback";
+        ageChoice.value = "all";
         console.error("Impossibile caricare le domande predefinite:", error);
         setSelectedSubject(selectedSubject);
         renderSubjectsPreview();
@@ -2157,6 +2424,10 @@
         event.target.removeAttribute("aria-invalid");
       });
       document.getElementById("addQuestionBtn").addEventListener("click", handleAddQuestion);
+      ageChoice.addEventListener("change", () => {
+        const match = playableSubjects().find(s => subjectLabel(s.name) === subjectLabel(selectedSubject));
+        setSelectedSubject(match?.name || MIXED_SUBJECT_NAME);
+      });
       document.getElementById("subjectChoice").addEventListener("change", (e) => {
         setSelectedSubject(e.target.value);
         renderSubjectsPreview();
@@ -2991,7 +3262,9 @@
     let rulesAudio = null;
     async function autoStartGame() {
       if (questionCatalogState === "loading" || activeQuestions.length) return;
-      const round = buildRound(questionsData, lastRoundBySubject.get(selectedSubject));
+      if (!ageChoice.value) return;
+      const roundKey = ageChoice.value + "/" + selectedSubject;
+      const round = buildRound(questionsData, lastRoundBySubject.get(roundKey));
       if (round.questions.length < prizeLevels.length) {
         selectedPlayer = null;
         updateStartControls();
@@ -3005,7 +3278,7 @@
       activeQuestions = round.questions;
       reserveQuestions = round.reserves;
       activeRoundKeys = new Set(activeQuestions.map(questionKey));
-      lastRoundBySubject.set(selectedSubject, activeRoundKeys);
+      lastRoundBySubject.set(roundKey, activeRoundKeys);
       currentQuestionIndex = 0;
       currentPrizeLevel = -1;
       correctAnswersCount = 0;
