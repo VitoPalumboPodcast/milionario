@@ -5244,6 +5244,276 @@
           "difficultyStep": 3
         }
       ]
+    },
+    {
+      "name": "Geometria",
+      "includeInMixed": false,
+      "questions": [
+        {
+          "question": "Quanti lati ha un triangolo?",
+          "answers": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Come si chiama un triangolo con tutti e tre i lati uguali?",
+          "answers": [
+            "Scaleno",
+            "Rettangolo",
+            "Ottusangolo",
+            "Equilatero"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Un rettangolo ha i lati di 6 e 4 centimetri. Quanto misura il suo perimetro?",
+          "answers": [
+            "10 centimetri",
+            "18 centimetri",
+            "20 centimetri",
+            "24 centimetri"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Un quadrato ha il lato di 5 centimetri. Qual è la sua area?",
+          "answers": [
+            "10 centimetri quadrati",
+            "20 centimetri quadrati",
+            "30 centimetri quadrati",
+            "25 centimetri quadrati"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quanti assi di simmetria ha un rettangolo che non è un quadrato?",
+          "answers": [
+            "Due",
+            "Uno",
+            "Tre",
+            "Quattro"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Un quadrato ha il lato lungo 7 centimetri. Quanto misura il suo perimetro?",
+          "answers": [
+            "28 centimetri",
+            "14 centimetri",
+            "21 centimetri",
+            "49 centimetri"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "In quali figure divide un rettangolo una sua diagonale?",
+          "answers": [
+            "Due quadrati uguali",
+            "Due triangoli rettangoli uguali",
+            "Due triangoli equilateri uguali",
+            "Due rettangoli uguali"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Un quadrato ha un perimetro di 36 centimetri. Quanto misura ciascun lato?",
+          "answers": [
+            "6 centimetri",
+            "12 centimetri",
+            "18 centimetri",
+            "9 centimetri"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Da un cartoncino di 7 per 6 centimetri ritagli un angolo di 2 per 3 centimetri. Qual è l’area che resta?",
+          "answers": [
+            "32 centimetri quadrati",
+            "36 centimetri quadrati",
+            "37 centimetri quadrati",
+            "42 centimetri quadrati"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quante piastrelle quadrate di lato 2 decimetri servono per coprire un rettangolo di 12 per 8 decimetri, senza tagli né fughe?",
+          "answers": [
+            "20",
+            "32",
+            "24",
+            "48"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 3
+        },
+        {
+          "question": "In un triangolo rettangolo l’ipotenusa è lunga 10 centimetri e un angolo acuto è di 30 gradi. Quanto misura il cateto opposto a quell’angolo?",
+          "answers": [
+            "5 centimetri",
+            "Circa 8,66 centimetri",
+            "10 centimetri",
+            "2,5 centimetri"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale area ha il triangolo con vertici A(1; 1), B(7; 3) e C(3; 6)?",
+          "answers": [
+            "12 unità quadrate",
+            "15 unità quadrate",
+            "26 unità quadrate",
+            "13 unità quadrate"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quanto misura un angolo piatto?",
+          "answers": [
+            "90 gradi",
+            "180 gradi",
+            "270 gradi",
+            "360 gradi"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Se un cerchio ha raggio 6 centimetri, quanto misura il suo diametro?",
+          "answers": [
+            "3 centimetri",
+            "6 centimetri",
+            "18 centimetri",
+            "12 centimetri"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quante facce laterali ha un prisma a base triangolare?",
+          "answers": [
+            "Tre",
+            "Due",
+            "Quattro",
+            "Cinque"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quanti gradi misura un angolo retto?",
+          "answers": [
+            "45°",
+            "60°",
+            "90°",
+            "120°"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quanto è lunga l’ipotenusa di un triangolo rettangolo con cateti di 6 e 8 centimetri?",
+          "answers": [
+            "12 centimetri",
+            "14 centimetri",
+            "10 centimetri",
+            "16 centimetri"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Un triangolo ha area 36 centimetri quadrati e base 9 centimetri. Quanto misura l’altezza relativa a quella base?",
+          "answers": [
+            "4 centimetri",
+            "6 centimetri",
+            "9 centimetri",
+            "8 centimetri"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Qual è l’area di un cerchio di raggio 7 centimetri?",
+          "answers": [
+            "14 pi greco centimetri quadrati",
+            "49 pi greco centimetri quadrati",
+            "28 pi greco centimetri quadrati",
+            "98 pi greco centimetri quadrati"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Qual è il volume di una piramide con base rettangolare di 6 per 4 centimetri e altezza di 9 centimetri?",
+          "answers": [
+            "48 centimetri cubi",
+            "108 centimetri cubi",
+            "216 centimetri cubi",
+            "72 centimetri cubi"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "In un triangolo due angoli misurano 40 e 65 gradi. Quanto misura il terzo?",
+          "answers": [
+            "75 gradi",
+            "65 gradi",
+            "85 gradi",
+            "105 gradi"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Un rettangolo ha una diagonale di 13 centimetri e un lato di 5 centimetri. Qual è la sua area?",
+          "answers": [
+            "60 centimetri quadrati",
+            "40 centimetri quadrati",
+            "65 centimetri quadrati",
+            "90 centimetri quadrati"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        }
+      ]
     }
   ]
 }
