@@ -7818,6 +7818,1486 @@
           "difficultyStep": 3
         }
       ]
+    },
+    {
+      "name": "Storia",
+      "questions": [
+        {
+          "question": "In quale penisola nacque l’Islam?",
+          "answers": [
+            "Arabica",
+            "Iberica",
+            "Balcanica",
+            "Anatolica"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale edificio ospita la preghiera collettiva del venerdì nell’Islam?",
+          "answers": [
+            "Sinagoga",
+            "Moschea",
+            "Basilica",
+            "Pagoda"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale popolo entrò in Italia nel 568 guidato da Alboino?",
+          "answers": [
+            "Franchi",
+            "Normanni",
+            "Longobardi",
+            "Visigoti"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale città fu capitale del regno longobardo in Italia dopo la conquista del 572?",
+          "answers": [
+            "Ravenna",
+            "Pavia",
+            "Verona",
+            "Benevento"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Di quale popolo era re Carlo Magno prima che conquistasse il regno longobardo?",
+          "answers": [
+            "Sassoni",
+            "Ávari",
+            "Danesi",
+            "Franchi"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Verso quale città si diresse Maometto lasciando la Mecca durante l’Egira?",
+          "answers": [
+            "Baghdad",
+            "Damasco",
+            "Gerusalemme",
+            "Medina"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale città era sede dell’esarca bizantino in Italia?",
+          "answers": [
+            "Pavia",
+            "Ravenna",
+            "Spoleto",
+            "Brescia"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale regina longobarda favorì la diffusione del cattolicesimo tra i Longobardi?",
+          "answers": [
+            "Teodolinda",
+            "Galla Placidia",
+            "Matilde di Canossa",
+            "Amalasunta"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Chi guidò i Franchi nella battaglia di Poitiers del 732?",
+          "answers": [
+            "Pipino il Breve",
+            "Carlo il Calvo",
+            "Carlo Martello",
+            "Clodoveo"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale papa incoronò Carlo Magno imperatore nell’anno 800?",
+          "answers": [
+            "Gregorio I",
+            "Stefano II",
+            "Leone III",
+            "Adriano I"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale innovazione introdusse l’Editto di Rotari nel 643?",
+          "answers": [
+            "Raccolse per iscritto le consuetudini longobarde",
+            "Sostituì il latino con il greco nei tribunali",
+            "Abolì i ducati longobardi",
+            "Estese il diritto bizantino a tutto il regno"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Nella legge longobarda, che cos’era il guidrigildo?",
+          "answers": [
+            "Il tributo annuale dovuto al re",
+            "Il giuramento del duca",
+            "Un risarcimento in denaro per un’offesa",
+            "Una concessione di terre"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale dinastia fondò Baghdad nel 762 e ne fece la propria capitale?",
+          "answers": [
+            "Omayyadi",
+            "Fatimidi",
+            "Ayyubidi",
+            "Abbasidi"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale accordo dell’843 divise l’impero carolingio tra i figli di Ludovico il Pio?",
+          "answers": [
+            "Trattato di Meerssen",
+            "Trattato di Verdun",
+            "Pace di Costanza",
+            "Concordato di Worms"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale dei seguenti avvenimenti è il più recente?",
+          "answers": [
+            "Elezione di Ugo Capeto",
+            "Incoronazione imperiale di Ottone I",
+            "Conquista franca di Pavia",
+            "Battaglia di Poitiers del 732"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 3
+        }
+      ]
+    },
+    {
+      "name": "Epica",
+      "questions": [
+        {
+          "question": "Verso quale isola vuole tornare Ulisse dopo la guerra di Troia?",
+          "answers": [
+            "Creta",
+            "Rodi",
+            "Itaca",
+            "Delo"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Chi è la moglie di Ulisse?",
+          "answers": [
+            "Andromaca",
+            "Elena",
+            "Penelope",
+            "Ecuba"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale giovane parte alla ricerca di notizie del padre Ulisse?",
+          "answers": [
+            "Astianatte",
+            "Patroclo",
+            "Telemaco",
+            "Paride"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale caratteristica fisica distingue il ciclope Polifemo?",
+          "answers": [
+            "Ha cento braccia",
+            "Ha due teste",
+            "Ha piedi alati",
+            "Ha un solo occhio"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Che cosa disfa Penelope di notte per rimandare le nozze?",
+          "answers": [
+            "La tela tessuta di giorno",
+            "Una corona di fiori",
+            "Una rete da pesca",
+            "Un mantello già cucito"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Con quale falso nome Ulisse si presenta a Polifemo?",
+          "answers": [
+            "Nessuno",
+            "Straniero",
+            "Viandante",
+            "Solitario"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Perché Poseidone ostacola il ritorno di Ulisse?",
+          "answers": [
+            "Ulisse ha rubato il suo tridente",
+            "Ulisse ha distrutto il suo tempio",
+            "Ulisse ha imprigionato i venti",
+            "Ulisse ha accecato suo figlio"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "In quali animali Circe trasforma i compagni di Ulisse?",
+          "answers": [
+            "Lupi",
+            "Cervi",
+            "Porci",
+            "Leoni"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Come fa Ulisse ad ascoltare le Sirene senza gettarsi in mare?",
+          "answers": [
+            "Si tappa le orecchie con la cera",
+            "Si nasconde nella stiva",
+            "Si fa addormentare dai compagni",
+            "Si fa legare all’albero della nave"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale giovane principessa trova Ulisse sulla spiaggia dei Feaci?",
+          "answers": [
+            "Arianna",
+            "Nausicaa",
+            "Cassandra",
+            "Ifigenia"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale segno permette alla nutrice Euriclea di riconoscere Ulisse mentre gli lava i piedi?",
+          "answers": [
+            "Un anello al dito",
+            "Una cicatrice sulla gamba",
+            "Un tatuaggio sul piede",
+            "Una collana di famiglia"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Perché Ulisse sa che il suo letto nuziale è difficile da spostare?",
+          "answers": [
+            "È scolpito nella roccia",
+            "Un sostegno è ricavato da un ulivo radicato",
+            "È fissato al soffitto",
+            "È fuso in un unico blocco di bronzo"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "A chi è destinato il sudario che Penelope dice di voler finire prima di risposarsi?",
+          "answers": [
+            "Anticlea",
+            "Laerte",
+            "Telemaco",
+            "Menelao"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale termine greco indica il ritorno in patria, tema centrale dell’Odissea?",
+          "answers": [
+            "Nóstos",
+            "Kléos",
+            "Hýbris",
+            "Mênis"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale indovino Ulisse consulta nel regno dei morti per conoscere la via del ritorno?",
+          "answers": [
+            "Tiresia",
+            "Calcante",
+            "Eleno",
+            "Anfiarao"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 3
+        }
+      ]
+    },
+    {
+      "name": "Fisica",
+      "questions": [
+        {
+          "question": "Quale strumento permette di misurare la durata di una gara?",
+          "answers": [
+            "Dinamometro",
+            "Termometro",
+            "Bilancia",
+            "Cronometro"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale grandezza si misura in chilogrammi?",
+          "answers": [
+            "Massa",
+            "Peso come forza",
+            "Volume",
+            "Lunghezza"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quanti centimetri misura un nastro lungo due metri e mezzo?",
+          "answers": [
+            "25",
+            "205",
+            "250",
+            "2500"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale unità è adatta a esprimere il volume di una stanza?",
+          "answers": [
+            "Metro quadrato",
+            "Metro cubo",
+            "Metro al secondo",
+            "Chilogrammo"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale prefisso indica la millesima parte di un’unità?",
+          "answers": [
+            "Centi",
+            "Deci",
+            "Micro",
+            "Milli"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Come si ricava la densità media di un corpo?",
+          "answers": [
+            "Volume diviso per massa",
+            "Massa moltiplicata per volume",
+            "Massa divisa per volume",
+            "Massa sommata al volume"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Due blocchi hanno lo stesso volume. Se il primo ha massa tripla, come cambia la sua densità rispetto al secondo?",
+          "answers": [
+            "È uguale",
+            "È un terzo",
+            "È tripla",
+            "È nove volte maggiore"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quanti millilitri equivalgono a 350 centimetri cubi?",
+          "answers": [
+            "350",
+            "35",
+            "3500",
+            "3,5"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Un metallo ha densità di 8 grammi per centimetro cubo. Qual è la massa di 15 centimetri cubi?",
+          "answers": [
+            "23 grammi",
+            "1,875 grammi",
+            "80 grammi",
+            "120 grammi"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale potenza di dieci moltiplicata per 4,2 dà 42000?",
+          "answers": [
+            "Dieci alla terza",
+            "Dieci alla quarta",
+            "Dieci alla quinta",
+            "Dieci alla seconda"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "A quanti metri quadrati corrispondono 2500 centimetri quadrati?",
+          "answers": [
+            "2,5",
+            "25",
+            "0,25",
+            "0,025"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quanti chilogrammi per metro cubo equivalgono a 2,7 grammi per centimetro cubo?",
+          "answers": [
+            "270",
+            "2700",
+            "27",
+            "27000"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Un oggetto di 54 grammi immerso completamente fa salire l’acqua da 40 a 60 millilitri. Qual è la sua densità in grammi per centimetro cubo?",
+          "answers": [
+            "2,7",
+            "0,9",
+            "1,35",
+            "3,7"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale esponente ha la potenza di dieci nella notazione scientifica normalizzata di 0,000072?",
+          "answers": [
+            "Meno quattro",
+            "Meno cinque",
+            "Meno sei",
+            "Cinque"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "La massa di un campione aumenta del 20 per cento e il volume del 50 per cento. Come varia la densità media?",
+          "answers": [
+            "Diminuisce del 20 per cento",
+            "Diminuisce del 30 per cento",
+            "Aumenta del 20 per cento",
+            "Aumenta del 30 per cento"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 3
+        }
+      ]
+    },
+    {
+      "name": "Scienze naturali",
+      "questions": [
+        {
+          "question": "Come si chiama l’involucro di gas che circonda la Terra?",
+          "answers": [
+            "Idrosfera",
+            "Atmosfera",
+            "Litosfera",
+            "Biosfera"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale componente dell’aria aumenta quando evapora l’acqua di una pozzanghera?",
+          "answers": [
+            "Vapore acqueo",
+            "Azoto",
+            "Argon",
+            "Elio"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale strumento misura la pressione atmosferica?",
+          "answers": [
+            "Anemometro",
+            "Igrometro",
+            "Barometro",
+            "Pluviometro"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Che cosa accade di solito alla pressione atmosferica salendo dalla costa alla cima di un monte?",
+          "answers": [
+            "Diminuisce",
+            "Aumenta",
+            "Resta costante",
+            "Si annulla a mille metri"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "In che cosa si trasforma il vapore acqueo quando condensa in una nube?",
+          "answers": [
+            "Cristalli di sale",
+            "Goccioline liquide",
+            "Ossigeno",
+            "Azoto"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "In quale strato si sviluppa la maggior parte dei fenomeni meteorologici?",
+          "answers": [
+            "Stratosfera",
+            "Troposfera",
+            "Mesosfera",
+            "Termosfera"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "In quale strato si concentra la maggior parte dell’ozono atmosferico?",
+          "answers": [
+            "Troposfera",
+            "Esosfera",
+            "Stratosfera",
+            "Mesosfera"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale radiazione solare viene assorbita in gran parte dall’ozono stratosferico?",
+          "answers": [
+            "Luce verde",
+            "Onde radio",
+            "Luce rossa",
+            "Ultravioletta"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Una bottiglia rigida contiene aria e ha un palloncino flessibile sul collo. Perché scaldandola il palloncino si gonfia?",
+          "answers": [
+            "L’aria riscaldata si espande",
+            "Il vetro produce gas",
+            "L’azoto diventa ossigeno",
+            "L’aria esterna entra attraverso il vetro"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale forza trattiene gran parte dei gas atmosferici vicino alla Terra?",
+          "answers": [
+            "Forza magnetica",
+            "Attrito",
+            "Gravità",
+            "Spinta di Archimede"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Come si chiama il confine tra troposfera e stratosfera?",
+          "answers": [
+            "Stratopausa",
+            "Tropopausa",
+            "Mesopausa",
+            "Termopausa"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Perché nella stratosfera la temperatura tende ad aumentare con la quota?",
+          "answers": [
+            "La pressione aumenta con la quota",
+            "Il suolo riscalda direttamente gli strati superiori",
+            "Le nuvole liberano più calore in alto",
+            "L’ozono assorbe radiazione ultravioletta"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale grandezza cresce se si scalda un gas in un recipiente rigido e sigillato senza reazioni chimiche?",
+          "answers": [
+            "Il volume del recipiente",
+            "La massa del gas",
+            "Il numero di molecole",
+            "La pressione"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "A pressione costante un gas ideale passa da 300 a 450 kelvin. Come cambia il volume a parità di quantità di gas?",
+          "answers": [
+            "Aumenta del 50 per cento",
+            "Raddoppia",
+            "Aumenta del 150 per cento",
+            "Si dimezza"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Una massa d’aria umida sale e si espande senza scambiare calore. Perché può formarsi una nube?",
+          "answers": [
+            "L’aria si riscalda fino all’ebollizione",
+            "La pressione aumenta fino alla condensazione",
+            "L’aria si raffredda fino alla saturazione",
+            "L’ossigeno si trasforma in vapore"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 3
+        }
+      ]
+    },
+    {
+      "name": "Filosofia",
+      "questions": [
+        {
+          "question": "In quale regione del mondo antico si trovava Atene, città di Socrate?",
+          "answers": [
+            "Egitto",
+            "Grecia",
+            "Mesopotamia",
+            "Persia"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Che cosa significa letteralmente la parola filosofia?",
+          "answers": [
+            "Amore per la sapienza",
+            "Studio delle stelle",
+            "Arte del governo",
+            "Ricerca della ricchezza"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale elemento indicava Talete come principio di tutte le cose?",
+          "answers": [
+            "Fuoco",
+            "Aria",
+            "Acqua",
+            "Terra"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale filosofo ateniese è noto per aver interrogato i concittadini nelle piazze senza lasciare opere scritte?",
+          "answers": [
+            "Platone",
+            "Aristotele",
+            "Socrate",
+            "Epicuro"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale allievo di Socrate fondò l’Accademia di Atene?",
+          "answers": [
+            "Senofonte",
+            "Aristotele",
+            "Zenone di Cizio",
+            "Platone"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Che cosa cercavano i primi filosofi greci quando indagavano sull’archè?",
+          "answers": [
+            "Il principio originario della realtà",
+            "Il miglior sistema elettorale",
+            "La regola della tragedia",
+            "Il significato dei sogni"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "A quale pensatore si associa l’immagine del fiume in cui scorrono acque sempre diverse?",
+          "answers": [
+            "Eraclito",
+            "Parmenide",
+            "Pitagora",
+            "Democrito"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Qual è lo scopo della maieutica socratica?",
+          "answers": [
+            "Imporre una dottrina da memorizzare",
+            "Prevedere gli eventi naturali",
+            "Aiutare a formulare idee attraverso domande",
+            "Vincere una disputa a ogni costo"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Che cosa vedono inizialmente sulla parete i prigionieri della caverna di Platone?",
+          "answers": [
+            "Le idee in sé",
+            "Ombre",
+            "Il sole",
+            "I volti dei portatori"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Come si chiamava la scuola fondata da Aristotele ad Atene?",
+          "answers": [
+            "Accademia",
+            "Giardino",
+            "Liceo",
+            "Portico"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Per Aristotele, in quale senso una ghianda è una quercia prima di germogliare?",
+          "answers": [
+            "In atto",
+            "In potenza",
+            "Per convenzione",
+            "Per imitazione"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Nell’esempio aristotelico della statua di bronzo, quale causa è rappresentata dal bronzo?",
+          "answers": [
+            "Formale",
+            "Efficiente",
+            "Finale",
+            "Materiale"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Secondo l’etica di Aristotele, fra quali estremi si colloca il coraggio?",
+          "answers": [
+            "Avarizia e prodigalità",
+            "Ira e indifferenza",
+            "Vanità e timidezza",
+            "Viltà e temerarietà"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Che cosa indica l’atarassia nella filosofia di Epicuro?",
+          "answers": [
+            "Assenza di turbamento dell’animo",
+            "Assenza di dolore fisico",
+            "Sospensione di ogni giudizio",
+            "Ricerca di piaceri senza limiti"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale filosofo medievale scrisse la Summa Theologiae confrontandosi con il pensiero di Aristotele?",
+          "answers": [
+            "Agostino d’Ippona",
+            "Tommaso d’Aquino",
+            "Anselmo d’Aosta",
+            "Guglielmo di Occam"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 3
+        }
+      ]
+    },
+    {
+      "name": "Economia politica",
+      "questions": [
+        {
+          "question": "Come si chiama la vendita di merci nazionali all’estero?",
+          "answers": [
+            "Importazione",
+            "Esportazione",
+            "Svalutazione",
+            "Tassazione"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale attività appartiene al settore agricolo?",
+          "answers": [
+            "Macinare grano in un mulino industriale",
+            "Vendere pane",
+            "Coltivare grano",
+            "Trasportare farina"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale nome prende un tributo applicato alla frontiera su merci importate?",
+          "answers": [
+            "Salario",
+            "Dividendo",
+            "Dazio",
+            "Interesse"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "In una fabbrica ogni addetto svolge una fase diversa della produzione. Quale principio si applica?",
+          "answers": [
+            "Divisione del lavoro",
+            "Baratto",
+            "Autoconsumo",
+            "Monopolio"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quali beni erano spesso considerati un segno della ricchezza nazionale dai mercantilisti?",
+          "answers": [
+            "Oro e argento",
+            "Soltanto i terreni",
+            "Solo i macchinari",
+            "Esclusivamente il bestiame"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale politica commerciale mira a difendere le imprese nazionali dalla concorrenza estera mediante dazi?",
+          "answers": [
+            "Libero scambio",
+            "Protezionismo",
+            "Privatizzazione",
+            "Deregolamentazione"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Un Paese esporta merci per 90 milioni e ne importa per 65. Qual è il saldo commerciale delle merci?",
+          "answers": [
+            "Disavanzo di 25 milioni",
+            "Avanzo di 25 milioni",
+            "Avanzo di 155 milioni",
+            "Saldo nullo"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale scuola economica considerava l’agricoltura l’unica attività capace di generare un prodotto netto?",
+          "answers": [
+            "Mercantilismo",
+            "Scuola marxista",
+            "Scuola marginalista",
+            "Fisiocrazia"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Chi scrisse «La ricchezza delle nazioni», pubblicata nel 1776?",
+          "answers": [
+            "Adam Smith",
+            "David Ricardo",
+            "Karl Marx",
+            "François Quesnay"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Perché, secondo Smith, la specializzazione può aumentare la produttività?",
+          "answers": [
+            "Elimina la necessità di strumenti",
+            "Riduce il tempo perso passando da un compito all’altro",
+            "Aumenta il numero di operazioni per ogni addetto",
+            "Riduce sempre la domanda"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Che cosa rappresenta la mano invisibile di Smith in un mercato concorrenziale?",
+          "answers": [
+            "La fissazione statale di tutti i prezzi",
+            "La distribuzione uniforme dei redditi",
+            "Il controllo dei mercati da parte di un monopolista",
+            "Il coordinamento spontaneo di interessi individuali"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale opera di Quesnay descrive la circolazione del prodotto fra le classi sociali?",
+          "answers": [
+            "Il capitale",
+            "La ricchezza delle nazioni",
+            "Tableau économique",
+            "Principi di economia politica e dell’imposta"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Secondo Marx, che cosa vende al capitalista chi lavora per un salario?",
+          "answers": [
+            "La proprietà della fabbrica",
+            "Il prodotto finito già posseduto",
+            "La propria forza lavoro",
+            "Il capitale costante"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Nell’analisi di Marx il lavoro crea nuovo valore per 150 euro. Se il valore della forza lavoro è 90 euro, quanto vale il plusvalore?",
+          "answers": [
+            "90 euro",
+            "150 euro",
+            "240 euro",
+            "60 euro"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "In termini marxiani, con un plusvalore di 40 e un capitale variabile di 80, qual è il saggio di plusvalore?",
+          "answers": [
+            "50 per cento",
+            "33,3 per cento",
+            "80 per cento",
+            "200 per cento"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 3
+        }
+      ]
+    },
+    {
+      "name": "Francese",
+      "questions": [
+        {
+          "question": "Come si dice «buongiorno» in francese?",
+          "answers": [
+            "Bonsoir",
+            "Bonne nuit",
+            "Au revoir",
+            "Bonjour"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale parola francese significa «città»?",
+          "answers": [
+            "Village",
+            "Ville",
+            "Rue",
+            "Pays"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Completa «Je … français» con il presente di parler.",
+          "answers": [
+            "parles",
+            "parlons",
+            "parle",
+            "parlez"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Come si chiama in italiano il fiume francese «la Seine»?",
+          "answers": [
+            "La Loira",
+            "Il Rodano",
+            "La Senna",
+            "La Garonna"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Che cosa significa «Nous sommes à Paris»?",
+          "answers": [
+            "Siete a Parigi",
+            "Andiamo a Parigi",
+            "Viviamo a Parigi",
+            "Siamo a Parigi"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Completa al presente «Vous … une carte de France».",
+          "answers": [
+            "avons",
+            "êtes",
+            "avez",
+            "ont"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale forma di aller completa al presente «Ils … à Lyon»?",
+          "answers": [
+            "allez",
+            "vont",
+            "allons",
+            "va"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale frase significa «Abito in Francia»?",
+          "answers": [
+            "J’habite en France",
+            "J’habite au France",
+            "J’habite à la France",
+            "J’habite aux France"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Completa «Nous … nos devoirs» con il presente di finir.",
+          "answers": [
+            "finons",
+            "finissez",
+            "finissent",
+            "finissons"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "In quale regione francese si trova il Mont-Saint-Michel?",
+          "answers": [
+            "Normandie",
+            "Bretagne",
+            "Grand Est",
+            "Nouvelle-Aquitaine"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Completa al passato «Hier, elles sont … à Marseille» con il participio di arriver.",
+          "answers": [
+            "arrivé",
+            "arrivés",
+            "arrivées",
+            "arrivée"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale pronome sostituisce «à Bordeaux» nella frase «Je vais à Bordeaux»?",
+          "answers": [
+            "En",
+            "Y",
+            "Le",
+            "Lui"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Completa all’imperfetto «Quand nous étions petits, nous … souvent la mer» con voir.",
+          "answers": [
+            "voyions",
+            "voyons",
+            "verrons",
+            "vîmes"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Completa «Si j’avais le temps, je … le Louvre» con il condizionale presente.",
+          "answers": [
+            "visiterais",
+            "visiterai",
+            "visitais",
+            "visite"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale forma completa «Il faut que tu … à l’heure» con il verbo être?",
+          "answers": [
+            "es",
+            "sois",
+            "seras",
+            "étais"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 3
+        }
+      ]
+    },
+    {
+      "name": "Educazione digitale",
+      "questions": [
+        {
+          "question": "Quale dato è meglio tenere segreto anche quando un amico lo chiede in chat?",
+          "answers": [
+            "La password personale",
+            "Il titolo di un film",
+            "Il nome di un pianeta",
+            "Il risultato di una partita pubblica"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Che cosa indica la sigla italiana IA in ambito digitale?",
+          "answers": [
+            "Identità automatica",
+            "Indice analogico",
+            "Informazione aperta",
+            "Intelligenza artificiale"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale strumento permette di dialogare con un programma usando messaggi?",
+          "answers": [
+            "Scanner",
+            "Chatbot",
+            "Lettore di codici a barre",
+            "Proiettore"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Prima di condividere in pubblico la foto riconoscibile di un amico, quale gesto rispetta la sua scelta?",
+          "answers": [
+            "Aggiungere un filtro",
+            "Chiedergli il permesso",
+            "Ridurre la risoluzione",
+            "Cambiare il nome del file"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Un titolo sorprendente circola online. Qual è il primo passo per capire se è attendibile?",
+          "answers": [
+            "Contare le condivisioni",
+            "Fidarsi delle maiuscole",
+            "Guardare solo la foto",
+            "Leggere la fonte e controllare la data"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale compito è un esempio di IA generativa?",
+          "answers": [
+            "Creare una storia a partire da una descrizione",
+            "Rinominare manualmente una cartella",
+            "Copiare un file su una chiavetta",
+            "Stampare un documento invariato"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Come si chiama l’istruzione che dai a un modello generativo per orientare la risposta?",
+          "answers": [
+            "Cookie",
+            "Pixel",
+            "Dominio",
+            "Prompt"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Un chatbot cita un libro con autore e titolo plausibili. Come verifichi che esista?",
+          "answers": [
+            "Chiedo allo stesso chatbot di ripeterne il titolo",
+            "Cerco il volume nel catalogo di una biblioteca",
+            "Controllo la lunghezza della risposta",
+            "Conto i dettagli della citazione"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Che cos’è un deepfake?",
+          "answers": [
+            "Un archivio compresso",
+            "Un contenuto sintetico che imita realisticamente una persona",
+            "Una copia di riserva cifrata",
+            "Un errore nella risoluzione dello schermo"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale richiesta assegna al chatbot un ruolo maieutico?",
+          "answers": [
+            "Fammi una domanda alla volta per aiutarmi a ragionare",
+            "Scrivi il tema completo al posto mio",
+            "Dammi solo la soluzione finale",
+            "Traduci il testo senza commenti"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Un modello inventa una citazione e la presenta come autentica. Come viene chiamato questo fenomeno?",
+          "answers": [
+            "Crittografia",
+            "Indicizzazione",
+            "Allucinazione",
+            "Compressione"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Un sistema riconosce male alcuni accenti poco presenti negli esempi di addestramento. Quale problema emerge?",
+          "answers": [
+            "Eccessiva luminosità del monitor",
+            "Dimensione dei caratteri",
+            "Scarsa rappresentatività dei dati",
+            "Formato della tastiera"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale scelta applica la minimizzazione dei dati in un sondaggio sulle letture preferite?",
+          "answers": [
+            "Raccogliere solo le preferenze necessarie",
+            "Richiedere anche l’indirizzo di casa",
+            "Conservare ogni dettaglio per usi futuri",
+            "Chiedere una copia del documento"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Tre siti riportano la stessa notizia copiandola da un solo comunicato. Quante fonti originarie indipendenti hai individuato?",
+          "answers": [
+            "Due",
+            "Tre",
+            "Una",
+            "Quattro"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale confronto isola meglio l’effetto dell’indicazione del destinatario in un prompt?",
+          "answers": [
+            "Cambiare insieme modello e argomento",
+            "Confrontare due testi su temi diversi",
+            "Usare lo stesso modello e testo variando solo il destinatario in più prove",
+            "Variare contemporaneamente lingua e lunghezza"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 3
+        }
+      ]
     }
   ]
 }
