@@ -6708,6 +6708,1116 @@
           "difficultyStep": 3
         }
       ]
+    },
+    {
+      "name": "Geografia · 9–11, 12–14, 15+ anni",
+      "questions": [
+        {
+          "question": "Quale mare bagna la costa orientale della Puglia?",
+          "answers": [
+            "Ligure",
+            "Mar Nero",
+            "Adriatico",
+            "Tirreno"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale città si trova su una laguna?",
+          "answers": [
+            "Venezia",
+            "Torino",
+            "Bologna",
+            "Perugia"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Che cosa circonda una penisola su tre lati?",
+          "answers": [
+            "Montagne",
+            "Deserto",
+            "Foreste",
+            "Acqua"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Se guardi verso nord, da quale lato hai l’ovest?",
+          "answers": [
+            "Dietro",
+            "A sinistra",
+            "A destra",
+            "Davanti"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale isola italiana si trova subito a sud della Corsica?",
+          "answers": [
+            "Ischia",
+            "Sardegna",
+            "Elba",
+            "Capri"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale catena montuosa corre lungo il margine occidentale del Sudamerica?",
+          "answers": [
+            "Montagne Rocciose",
+            "Appalachi",
+            "Atlante",
+            "Ande"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "In quale oceano sfocia il Rio delle Amazzoni?",
+          "answers": [
+            "Atlantico",
+            "Pacifico",
+            "Indiano",
+            "Artico"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale capitale europea è attraversata dal Danubio?",
+          "answers": [
+            "Varsavia",
+            "Berlino",
+            "Budapest",
+            "Praga"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale Stato confina sia con la Germania sia con l’Italia?",
+          "answers": [
+            "Belgio",
+            "Slovenia",
+            "Ungheria",
+            "Austria"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Su una carta in scala uno a centomila, quanti chilometri rappresentano quattro centimetri?",
+          "answers": [
+            "400",
+            "0,4",
+            "4",
+            "40"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale stretto collega il Mar Nero al Mar di Marmara?",
+          "answers": [
+            "Bering",
+            "Bosforo",
+            "Dardanelli",
+            "Gibilterra"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale Paese è interamente circondato dal Sudafrica?",
+          "answers": [
+            "Lesotho",
+            "Eswatini",
+            "Botswana",
+            "Namibia"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "In quale bacino termina il corso del Volga?",
+          "answers": [
+            "Mar Baltico",
+            "Lago d’Aral",
+            "Mar Caspio",
+            "Mar Nero"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Due località hanno la stessa latitudine. Che cosa hanno in comune?",
+          "answers": [
+            "Uno stesso parallelo",
+            "Uno stesso meridiano",
+            "Lo stesso fuso orario",
+            "Lo stesso spartiacque"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Una nave supera la linea del cambiamento di data verso ovest. Come aggiorna il calendario al passaggio?",
+          "answers": [
+            "Avanza di due giorni",
+            "Avanza di un giorno",
+            "Torna indietro di un giorno",
+            "Mantiene la data"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 3
+        }
+      ]
+    },
+    {
+      "name": "Inglese · 9–11, 12–14, 15+ anni",
+      "questions": [
+        {
+          "question": "Quale parola completa «I drink a glass of…»?",
+          "answers": [
+            "bread",
+            "cheese",
+            "rice",
+            "water"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Come chiedi il nome a qualcuno in inglese?",
+          "answers": [
+            "How are you?",
+            "What’s your name?",
+            "How old are you?",
+            "Where are you from?"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale giorno viene subito dopo Thursday?",
+          "answers": [
+            "Friday",
+            "Tuesday",
+            "Wednesday",
+            "Saturday"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Come si dice «due piedi» in inglese?",
+          "answers": [
+            "Two foot",
+            "Two feets",
+            "Two feet",
+            "Two foots"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Completa «My sister … a red bike».",
+          "answers": [
+            "having",
+            "are",
+            "has",
+            "have"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Completa «Yesterday we … to the park».",
+          "answers": [
+            "went",
+            "go",
+            "gone",
+            "going"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale frase significa «Non so nuotare»?",
+          "answers": [
+            "I mustn’t swim",
+            "I can’t swim",
+            "I don’t swim",
+            "I won’t swim"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Completa «This bag is … than mine».",
+          "answers": [
+            "heaviest",
+            "heavy",
+            "more heavy",
+            "heavier"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale parola manca in «How … milk is left?»",
+          "answers": [
+            "much",
+            "many",
+            "few",
+            "several"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Completa «We’ve lived here … 2020».",
+          "answers": [
+            "for",
+            "during",
+            "until",
+            "since"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Completa «If I had more time, I … a new language».",
+          "answers": [
+            "have learned",
+            "am learning",
+            "would learn",
+            "will learn"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Completa «By the time I arrived, the train … already left».",
+          "answers": [
+            "did",
+            "had",
+            "has",
+            "was"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Che cosa significa «She turned down the offer»?",
+          "answers": [
+            "Ha accettato l’offerta",
+            "Ha migliorato l’offerta",
+            "Ha presentato l’offerta",
+            "Ha rifiutato l’offerta"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Completa «I look forward to … you».",
+          "answers": [
+            "seen",
+            "seeing",
+            "see",
+            "saw"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Completa «Never before … such a beautiful sunset».",
+          "answers": [
+            "did I seen",
+            "I saw",
+            "had I seen",
+            "I had seen"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 3
+        }
+      ]
+    },
+    {
+      "name": "Musica · 9–11, 12–14, 15+ anni",
+      "questions": [
+        {
+          "question": "Quale strumento si suona di solito con due bacchette su una pelle tesa?",
+          "answers": [
+            "Tamburo",
+            "Arpa",
+            "Flauto",
+            "Violino"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale nota segue il mi nella scala ascendente di do maggiore?",
+          "answers": [
+            "Re",
+            "Si",
+            "Fa",
+            "Sol"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Come si chiama un gruppo di persone che cantano insieme?",
+          "answers": [
+            "Banda di ottoni",
+            "Coro",
+            "Quartetto d’archi",
+            "Orchestra di fiati"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Che cosa indica una pausa in uno spartito?",
+          "answers": [
+            "Una nota più forte",
+            "Una ripetizione",
+            "Un cambio di velocità",
+            "Un silenzio di durata definita"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quante corde ha normalmente un violino?",
+          "answers": [
+            "Tre",
+            "Cinque",
+            "Sei",
+            "Quattro"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale indicazione invita a suonare sempre più forte?",
+          "answers": [
+            "Accelerando",
+            "Crescendo",
+            "Rallentando",
+            "Diminuendo"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale strumento ha una doppia ancia?",
+          "answers": [
+            "Sassofono",
+            "Flauto traverso",
+            "Oboe",
+            "Clarinetto"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quante crome equivalgono a una semiminima?",
+          "answers": [
+            "Due",
+            "Tre",
+            "Quattro",
+            "Otto"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale compositore ha scritto l’opera «Il barbiere di Siviglia» rappresentata per la prima volta nel 1816?",
+          "answers": [
+            "Vincenzo Bellini",
+            "Gioachino Rossini",
+            "Giuseppe Verdi",
+            "Giacomo Puccini"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale segno alza una nota di un semitono?",
+          "answers": [
+            "Diesis",
+            "Bemolle",
+            "Punto di valore",
+            "Corona"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quali note formano la triade di re minore?",
+          "answers": [
+            "Re, fa diesis, la",
+            "Re, sol, la",
+            "Re, fa, la bemolle",
+            "Re, fa, la"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale tonalità maggiore ha due bemolli in chiave?",
+          "answers": [
+            "Mi bemolle maggiore",
+            "Re maggiore",
+            "Si bemolle maggiore",
+            "Fa maggiore"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quanti semitoni contiene una quinta giusta?",
+          "answers": [
+            "Sette",
+            "Cinque",
+            "Sei",
+            "Otto"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale intervallo si ottiene salendo da do al primo la naturale successivo?",
+          "answers": [
+            "Settima minore",
+            "Quinta giusta",
+            "Sesta maggiore",
+            "Sesta minore"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "In un tempo di sei ottavi, come sono normalmente raggruppate le sei crome?",
+          "answers": [
+            "Tre gruppi di due",
+            "Un gruppo di quattro e uno di due",
+            "Sei gruppi di quattro",
+            "Due gruppi di tre"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 3
+        }
+      ]
+    },
+    {
+      "name": "Biologia · 9–11, 12–14, 15+ anni",
+      "questions": [
+        {
+          "question": "Quale parte della pianta assorbe dal terreno gran parte dell’acqua?",
+          "answers": [
+            "I semi",
+            "Le radici",
+            "I petali",
+            "I frutti"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale animale da adulto ha sei zampe?",
+          "answers": [
+            "Ragno",
+            "Scorpione",
+            "Granchio",
+            "Formica"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale animale costruisce una rete di seta per catturare le prede?",
+          "answers": [
+            "Libellula",
+            "Cavalletta",
+            "Ragno crociato",
+            "Coccinella"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Come si chiama la larva della rana?",
+          "answers": [
+            "Girino",
+            "Bruco",
+            "Avannotto",
+            "Pulcino"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Che cosa trasporta un’ape da un fiore all’altro durante l’impollinazione?",
+          "answers": [
+            "Polline",
+            "Linfa",
+            "Semi",
+            "Radici"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale componente del sangue contribuisce a formare il tappo che arresta una piccola perdita di sangue?",
+          "answers": [
+            "Linfociti",
+            "Monociti",
+            "Piastrine",
+            "Globuli rossi"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale pigmento dà alle foglie il tipico colore verde?",
+          "answers": [
+            "Melanina",
+            "Emoglobina",
+            "Carotene",
+            "Clorofilla"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Dove avvengono gli scambi di gas tra aria e sangue nei polmoni?",
+          "answers": [
+            "Nei bronchi principali",
+            "Negli alveoli",
+            "Nella trachea",
+            "Nella laringe"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "In una catena alimentare, quale organismo è un produttore primario?",
+          "answers": [
+            "Un lombrico",
+            "Un cervo",
+            "Una quercia",
+            "Un fungo porcino"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale struttura regola gli scambi tra la cellula e l’ambiente esterno?",
+          "answers": [
+            "Centriolo",
+            "Membrana plasmatica",
+            "Nucleolo",
+            "Ribosoma"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale base si appaia con la guanina nel DNA?",
+          "answers": [
+            "Citosina",
+            "Timina",
+            "Adenina",
+            "Uracile"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "In quale fase della mitosi i cromosomi si allineano al centro della cellula?",
+          "answers": [
+            "Profase",
+            "Anafase",
+            "Telofase",
+            "Metafase"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quali strutture traducono il messaggio dell’RNA messaggero in una catena di amminoacidi?",
+          "answers": [
+            "Vacuoli",
+            "Ribosomi",
+            "Lisosomi",
+            "Centrioli"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Due genitori eterozigoti per un carattere autosomico recessivo hanno un figlio. Qual è la probabilità che erediti entrambe le copie recessive?",
+          "answers": [
+            "Un mezzo",
+            "Tre quarti",
+            "Un ottavo",
+            "Un quarto"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "In quale parte del mitocondrio si trova la catena respiratoria?",
+          "answers": [
+            "Membrana interna",
+            "Membrana esterna",
+            "Matrice libera",
+            "Spazio intermembrana libero"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 3
+        }
+      ]
+    },
+    {
+      "name": "Informatica · 9–11, 12–14, 15+ anni",
+      "questions": [
+        {
+          "question": "Quale dispositivo permette di acquisire una pagina di carta come immagine digitale?",
+          "answers": [
+            "Monitor",
+            "Altoparlante",
+            "Scanner",
+            "Stampante"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Che cosa usi per raggruppare più file sul computer?",
+          "answers": [
+            "Una cartella",
+            "Un cursore",
+            "Una scheda del browser",
+            "Un carattere"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale estensione indica normalmente una fotografia digitale?",
+          "answers": [
+            "MP3",
+            "TXT",
+            "CSV",
+            "JPG"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale comando crea una copia di un file con un nuovo nome lasciando intatto l’originale?",
+          "answers": [
+            "Annulla",
+            "Salva con nome",
+            "Taglia",
+            "Rinomina"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Che cosa indica il simbolo della graffetta in un messaggio di posta elettronica?",
+          "answers": [
+            "Un indirizzo errato",
+            "Un allegato",
+            "Una risposta",
+            "Un messaggio eliminato"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale componente perde normalmente i dati di lavoro quando spegni il computer?",
+          "answers": [
+            "Disco SSD",
+            "Chiavetta USB",
+            "Disco rigido",
+            "Memoria RAM"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quanti valori distinti può assumere un singolo bit?",
+          "answers": [
+            "Due",
+            "Otto",
+            "Sedici",
+            "Dieci"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "In un foglio di calcolo, quale cella si trova nella terza colonna e nella quinta riga?",
+          "answers": [
+            "C3",
+            "E5",
+            "C5",
+            "E3"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale costrutto permette di ripetere una serie di istruzioni?",
+          "answers": [
+            "Una costante",
+            "Un commento",
+            "Una stringa",
+            "Un ciclo"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quanti pixel contiene un’immagine larga 800 pixel e alta 600?",
+          "answers": [
+            "48000",
+            "2800",
+            "480000",
+            "1400"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "A quale numero decimale corrisponde il numero binario 1011?",
+          "answers": [
+            "7",
+            "11",
+            "13",
+            "9"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quanti valori distinti si possono rappresentare con cinque bit?",
+          "answers": [
+            "32",
+            "25",
+            "16",
+            "64"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale struttura dati restituisce per primo l’ultimo elemento inserito?",
+          "answers": [
+            "Insieme non ordinato",
+            "Tabella hash",
+            "Pila",
+            "Coda FIFO"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "In una ricerca binaria su una lista ordinata di 1024 elementi, quanti ne restano dopo tre dimezzamenti esatti?",
+          "answers": [
+            "128",
+            "256",
+            "64",
+            "512"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Una foto non compressa usa tre byte per pixel. Quanti byte servono per i soli pixel di una foto di 100 per 200 pixel?",
+          "answers": [
+            "160000",
+            "60000",
+            "20000",
+            "6000"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 3
+        }
+      ]
+    },
+    {
+      "name": "Matematica · 9–11, 12–14, 15+ anni",
+      "questions": [
+        {
+          "question": "Hai 24 figurine e ne regali 7. Quante te ne restano?",
+          "answers": [
+            "16",
+            "18",
+            "31",
+            "17"
+          ],
+          "correct": 3,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Una scatola contiene sei matite. Quante matite ci sono in sette scatole uguali?",
+          "answers": [
+            "49",
+            "42",
+            "36",
+            "48"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale numero manca nella sequenza che aumenta sempre della stessa quantità, 14, 19, 24, …, 34?",
+          "answers": [
+            "29",
+            "28",
+            "30",
+            "31"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Otto amici dividono in parti uguali 56 ciliegie. Quante ne riceve ciascuno?",
+          "answers": [
+            "8",
+            "9",
+            "7",
+            "6"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quanto vale un quarto di 36?",
+          "answers": [
+            "12",
+            "6",
+            "9",
+            "8"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Una maglia costa 40 euro. Quanto paghi con uno sconto del 15 per cento?",
+          "answers": [
+            "34 euro",
+            "25 euro",
+            "36 euro",
+            "38 euro"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Qual è il minimo comune multiplo di 12 e 18?",
+          "answers": [
+            "30",
+            "36",
+            "6",
+            "72"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "La temperatura passa da meno quattro a più nove gradi. Di quanti gradi è salita?",
+          "answers": [
+            "5",
+            "12",
+            "14",
+            "13"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "La media di tre numeri è 12. Due sono 8 e 15. Qual è il terzo?",
+          "answers": [
+            "13",
+            "11",
+            "12",
+            "14"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Per quattro persone servono 300 grammi di riso. A parità di porzioni, quanti grammi servono per dieci persone?",
+          "answers": [
+            "600",
+            "900",
+            "700",
+            "750"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Un prezzo aumenta del 20 per cento e poi diminuisce del 20 per cento. Quanto vale alla fine se partiva da 150 euro?",
+          "answers": [
+            "140 euro",
+            "146 euro",
+            "144 euro",
+            "150 euro"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Lanciando due dadi regolari a sei facce, qual è la probabilità che la somma sia nove?",
+          "answers": [
+            "Un ottavo",
+            "Un nono",
+            "Un sesto",
+            "Un dodicesimo"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Il quadrato di un numero positivo supera di 12 il numero stesso. Qual è il numero?",
+          "answers": [
+            "3",
+            "6",
+            "5",
+            "4"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "In quanti modi si possono scegliere due rappresentanti tra otto candidati senza distinguere i ruoli?",
+          "answers": [
+            "64",
+            "28",
+            "56",
+            "16"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Un contatore raddoppia ogni tre ore. Se parte da 50, che valore segna dopo 15 ore?",
+          "answers": [
+            "3200",
+            "750",
+            "1600",
+            "800"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 3
+        }
+      ]
     }
   ]
 }
