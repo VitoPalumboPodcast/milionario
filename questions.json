@@ -5514,6 +5514,1200 @@
           "difficultyStep": 2
         }
       ]
+    },
+    {
+      "name": "Cultura generale - Sfida progressiva",
+      "includeInMixed": false,
+      "questions": [
+        {
+          "question": "Qual è la capitale della Francia?",
+          "answers": [
+            "Roma",
+            "Madrid",
+            "Parigi",
+            "Berlino"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Qual è la moneta ufficiale utilizzata in Italia?",
+          "answers": [
+            "Euro",
+            "Lira",
+            "Dollaro",
+            "Sterlina"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale organo pompa il sangue nel corpo umano?",
+          "answers": [
+            "Cuore",
+            "Fegato",
+            "Polmone",
+            "Stomaco"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quante zampe ha un ragno adulto?",
+          "answers": [
+            "Otto",
+            "Sei",
+            "Quattro",
+            "Dieci"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quanti minuti ci sono in un’ora e mezza?",
+          "answers": [
+            "90",
+            "60",
+            "75",
+            "120"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "In quale città italiana si trova la celebre torre pendente di piazza dei Miracoli?",
+          "answers": [
+            "Pisa",
+            "Siena",
+            "Lucca",
+            "Arezzo"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale pianeta è noto come \"pianeta rosso\"?",
+          "answers": [
+            "Venere",
+            "Marte",
+            "Giove",
+            "Saturno"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale strumento musicale ha normalmente tasti bianchi e neri e tre pedali nei modelli a coda?",
+          "answers": [
+            "Pianoforte",
+            "Arpa",
+            "Violino",
+            "Clarinetto"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Qual è la formula chimica dell’acqua?",
+          "answers": [
+            "H₂O",
+            "CO₂",
+            "O₂",
+            "NaCl"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "In quale grande bacino marino si trovano l’Adriatico e il Tirreno, che bagnano l’Italia?",
+          "answers": [
+            "Mar Mediterraneo",
+            "Mar Baltico",
+            "Mar Nero",
+            "Mar del Nord"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale oceano separa l’Europa dall’America settentrionale?",
+          "answers": [
+            "Atlantico",
+            "Pacifico",
+            "Indiano",
+            "Antartico"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Chi ha dipinto \"La Gioconda\"?",
+          "answers": [
+            "Leonardo da Vinci",
+            "Michelangelo",
+            "Raffaello",
+            "Caravaggio"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "In che continente scorre il fiume Nilo?",
+          "answers": [
+            "Asia",
+            "Africa",
+            "Europa",
+            "America"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quanti giorni ha un anno bisestile?",
+          "answers": [
+            "364",
+            "365",
+            "366",
+            "367"
+          ],
+          "correct": 2,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "In quale regione italiana si trova l’Etna?",
+          "answers": [
+            "Sicilia",
+            "Sardegna",
+            "Calabria",
+            "Campania"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Qual è la capitale del Portogallo?",
+          "answers": [
+            "Lisbona",
+            "Porto",
+            "Coimbra",
+            "Faro"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Qual è l'animale terrestre più veloce?",
+          "answers": [
+            "Ghepardo",
+            "Leopardo",
+            "Cavallo",
+            "Leone"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale fiume attraversa Firenze?",
+          "answers": [
+            "Arno",
+            "Tevere",
+            "Brenta",
+            "Adige"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Come si chiama il percorso compiuto dalla Terra intorno al Sole?",
+          "answers": [
+            "Orbita",
+            "Asse",
+            "Equatore",
+            "Meridiano"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale numero romano rappresenta 50?",
+          "answers": [
+            "L",
+            "X",
+            "C",
+            "D"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Come si chiama il passaggio da vapore acqueo ad acqua liquida?",
+          "answers": [
+            "Condensazione",
+            "Evaporazione",
+            "Fusione",
+            "Solidificazione"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale catena montuosa segna gran parte del confine tra Spagna e Francia?",
+          "answers": [
+            "Pirenei",
+            "Alpi",
+            "Carpazi",
+            "Appennini"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Chi ha scritto \"Il piccolo principe\"?",
+          "answers": [
+            "Jules Verne",
+            "Antoine de Saint-Exupéry",
+            "Victor Hugo",
+            "Charles Dickens"
+          ],
+          "correct": 1,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale artista ha dipinto la Notte stellata del 1889 conservata al MoMA di New York?",
+          "answers": [
+            "Vincent van Gogh",
+            "Claude Monet",
+            "Paul Cézanne",
+            "Henri Matisse"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "In quale continente si trova il lago Titicaca?",
+          "answers": [
+            "America meridionale",
+            "Asia",
+            "Africa",
+            "Oceania"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Come si chiama la divisione di un’opera teatrale che comprende più scene?",
+          "answers": [
+            "Atto",
+            "Verso",
+            "Prologo",
+            "Strofa"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale frazione corrisponde al numero decimale 0,75?",
+          "answers": [
+            "Tre quarti",
+            "Due terzi",
+            "Quattro quinti",
+            "Un quarto"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Se il prezzo di 40 euro scende del 25%, quanto si paga?",
+          "answers": [
+            "30 euro",
+            "25 euro",
+            "32 euro",
+            "35 euro"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale pianeta completa un giro intorno al Sole nel minor tempo?",
+          "answers": [
+            "Mercurio",
+            "Venere",
+            "Terra",
+            "Marte"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale metallo ha il simbolo chimico Ag?",
+          "answers": [
+            "Argento",
+            "Oro",
+            "Alluminio",
+            "Rame"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale unità si usa per esprimere la frequenza di un’onda?",
+          "answers": [
+            "Hertz",
+            "Volt",
+            "Watt",
+            "Joule"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Come si chiama la prima parte dell’intestino tenue?",
+          "answers": [
+            "Duodeno",
+            "Colon",
+            "Esofago",
+            "Retto"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale antico popolo fondò Cartagine secondo la tradizione storica?",
+          "answers": [
+            "Fenici",
+            "Etruschi",
+            "Persiani",
+            "Micenei"
+          ],
+          "correct": 0,
+          "difficulty": 1,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Qual è la lingua ufficiale del Brasile?",
+          "answers": [
+            "Spagnolo",
+            "Portoghese",
+            "Francese",
+            "Inglese"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale autore scrisse la Divina Commedia?",
+          "answers": [
+            "Dante Alighieri",
+            "Giovanni Boccaccio",
+            "Ludovico Ariosto",
+            "Torquato Tasso"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Chi ha scritto \"I Promessi Sposi\"?",
+          "answers": [
+            "Giacomo Leopardi",
+            "Alessandro Manzoni",
+            "Italo Calvino",
+            "Giovanni Verga"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Chi fu il primo uomo a mettere piede sulla Luna?",
+          "answers": [
+            "Neil Armstrong",
+            "Buzz Aldrin",
+            "Yuri Gagarin",
+            "Michael Collins"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale pianeta è particolarmente noto per il suo sistema di anelli ben visibile al telescopio?",
+          "answers": [
+            "Saturno",
+            "Marte",
+            "Venere",
+            "Mercurio"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale stato europeo ha Dublino come capitale?",
+          "answers": [
+            "Irlanda",
+            "Islanda",
+            "Norvegia",
+            "Danimarca"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale organo del corpo filtra il sangue e produce l’urina?",
+          "answers": [
+            "Il rene",
+            "Il pancreas",
+            "La milza",
+            "Il cuore"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale scienziato ha formulato la teoria della relatività?",
+          "answers": [
+            "Isaac Newton",
+            "Albert Einstein",
+            "Galileo Galilei",
+            "Niels Bohr"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "In quale anno cadde il Muro di Berlino?",
+          "answers": [
+            "1968",
+            "1975",
+            "1989",
+            "1995"
+          ],
+          "correct": 2,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale mare separa in gran parte la penisola italiana da quella balcanica?",
+          "answers": [
+            "Adriatico",
+            "Tirreno",
+            "Ligure",
+            "Mar di Sardegna"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Chi ha affrescato la volta della Cappella Sistina in Vaticano?",
+          "answers": [
+            "Leonardo da Vinci",
+            "Raffaello Sanzio",
+            "Caravaggio",
+            "Michelangelo Buonarroti"
+          ],
+          "correct": 3,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale capitale dell’Austria è attraversata dal Danubio?",
+          "answers": [
+            "Vienna",
+            "Salisburgo",
+            "Graz",
+            "Innsbruck"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Qual è il gas più abbondante nell'atmosfera terrestre?",
+          "answers": [
+            "Ossigeno",
+            "Azoto",
+            "Argon",
+            "Anidride carbonica"
+          ],
+          "correct": 1,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "In quale Paese si trova Machu Picchu?",
+          "answers": [
+            "Perù",
+            "Messico",
+            "Cile",
+            "Guatemala"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale scrittore creò il personaggio di Don Chisciotte?",
+          "answers": [
+            "Miguel de Cervantes",
+            "Federico García Lorca",
+            "Lope de Vega",
+            "Pablo Neruda"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale strumento registra le vibrazioni del terreno durante un terremoto?",
+          "answers": [
+            "Sismografo",
+            "Barometro",
+            "Anemometro",
+            "Igrometro"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale filosofo fu il maestro di Alessandro Magno?",
+          "answers": [
+            "Aristotele",
+            "Socrate",
+            "Epicuro",
+            "Zenone di Cizio"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale architetto progettò e diresse la costruzione della cupola di Santa Maria del Fiore a Firenze?",
+          "answers": [
+            "Filippo Brunelleschi",
+            "Leon Battista Alberti",
+            "Andrea Palladio",
+            "Donato Bramante"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale compositore ha incluso l’Inno alla gioia nella sua Nona Sinfonia?",
+          "answers": [
+            "Ludwig van Beethoven",
+            "Wolfgang Amadeus Mozart",
+            "Johannes Brahms",
+            "Franz Schubert"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale dipinto di Picasso commemora il bombardamento di una città basca nel 1937?",
+          "answers": [
+            "Guernica",
+            "Les Demoiselles d’Avignon",
+            "Le tre musiciste",
+            "La vita"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale elemento chimico ha simbolo K?",
+          "answers": [
+            "Potassio",
+            "Kripton",
+            "Calcio",
+            "Sodio"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quanti semitoni contiene un’ottava nella divisione temperata più usata nella musica occidentale?",
+          "answers": [
+            "Dodici",
+            "Otto",
+            "Dieci",
+            "Sedici"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale unità del Sistema internazionale misura la resistenza elettrica?",
+          "answers": [
+            "Ohm",
+            "Tesla",
+            "Weber",
+            "Henry"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale processo permette a una pianta di disperdere acqua sotto forma di vapore dalle foglie?",
+          "answers": [
+            "Traspirazione",
+            "Germinazione",
+            "Impollinazione",
+            "Fermentazione"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale città africana fu fondata da Alessandro Magno nel 331 a.C.?",
+          "answers": [
+            "Alessandria d’Egitto",
+            "Cartagine",
+            "Cirene",
+            "Menfi"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Qual è il nome della corrente oceanica calda che ha origine nel Golfo del Messico?",
+          "answers": [
+            "Corrente del Golfo",
+            "Corrente del Labrador",
+            "Corrente delle Canarie",
+            "Corrente di Humboldt"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale divisione cellulare produce l’assetto cromosomico aploide a partire da una cellula diploide?",
+          "answers": [
+            "Meiosi",
+            "Mitosi",
+            "Scissione binaria",
+            "Geminazione"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale pace del 1648 concluse la guerra dei Trent’anni?",
+          "answers": [
+            "Pace di Vestfalia",
+            "Pace di Utrecht",
+            "Pace di Augusta",
+            "Pace di Lodi"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale civiltà usava un sistema di annotazione a corde annodate chiamato quipu?",
+          "answers": [
+            "Inca",
+            "Azteca",
+            "Maya",
+            "Olmeca"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "In quale opera Pirandello mette in scena personaggi che chiedono a una compagnia teatrale di rappresentare la loro storia?",
+          "answers": [
+            "Sei personaggi in cerca d’autore",
+            "Enrico IV",
+            "Il berretto a sonagli",
+            "Così è, se vi pare"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale satellite di Saturno ha un’atmosfera densa composta principalmente da azoto?",
+          "answers": [
+            "Titano",
+            "Encelado",
+            "Mimas",
+            "Giapeto"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale imperatore romano inaugurò il Colosseo nell’80 d.C.?",
+          "answers": [
+            "Tito",
+            "Vespasiano",
+            "Traiano",
+            "Adriano"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale opera musicale di Mussorgskij ritrae una visita a una mostra e fu poi orchestrata da Ravel?",
+          "answers": [
+            "Quadri di un’esposizione",
+            "Una notte sul Monte Calvo",
+            "Boris Godunov",
+            "Il principe Igor"
+          ],
+          "correct": 0,
+          "difficulty": 2,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale stretta via d’acqua separa la Sicilia dalla Calabria?",
+          "answers": [
+            "Stretto di Messina",
+            "Canale di Sicilia",
+            "Canale d’Otranto",
+            "Bocche di Bonifacio"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Chi compose l'opera \"La Traviata\"?",
+          "answers": [
+            "Gioachino Rossini",
+            "Giuseppe Verdi",
+            "Gaetano Donizetti",
+            "Vincenzo Bellini"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Chi è l'autore de \"Il nome della rosa\"?",
+          "answers": [
+            "Andrea Camilleri",
+            "Italo Calvino",
+            "Umberto Eco",
+            "Dino Buzzati"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale pittore è l’autore del quadro La persistenza della memoria, noto per gli orologi molli?",
+          "answers": [
+            "Salvador Dalí",
+            "René Magritte",
+            "Joan Miró",
+            "Max Ernst"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale città fu sommersa insieme a Pompei dall’eruzione del Vesuvio del 79 d.C.?",
+          "answers": [
+            "Ercolano",
+            "Nola",
+            "Benevento",
+            "Cuma"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale compositore ha scritto le Variazioni Goldberg?",
+          "answers": [
+            "Johann Sebastian Bach",
+            "Georg Friedrich Händel",
+            "Joseph Haydn",
+            "Franz Liszt"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale filosofo è l’autore della Critica della ragion pura?",
+          "answers": [
+            "Immanuel Kant",
+            "Georg Hegel",
+            "David Hume",
+            "Friedrich Nietzsche"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "In quale anno l’India ottenne l’indipendenza dal Regno Unito?",
+          "answers": [
+            "1947",
+            "1935",
+            "1950",
+            "1962"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale chimico pubblicò nel 1869 una tavola periodica prevedendo le proprietà di elementi ancora sconosciuti?",
+          "answers": [
+            "Dmitrij Mendeleev",
+            "Antoine Lavoisier",
+            "John Dalton",
+            "Jöns Jacob Berzelius"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Qual è il più grande satellite naturale del Sistema Solare?",
+          "answers": [
+            "Titano",
+            "Ganimede",
+            "Europa",
+            "Callisto"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale elemento chimico ha numero atomico 79?",
+          "answers": [
+            "Argento",
+            "Mercurio",
+            "Platino",
+            "Oro"
+          ],
+          "correct": 3,
+          "difficulty": 3,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale letterata italiana scrisse il romanzo Canne al vento?",
+          "answers": [
+            "Grazia Deledda",
+            "Elsa Morante",
+            "Natalia Ginzburg",
+            "Matilde Serao"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale matematico medievale rese celebre la sequenza che porta il suo nome studiando la crescita di una popolazione di conigli?",
+          "answers": [
+            "Cartesio",
+            "Pitagora",
+            "Fibonacci",
+            "Eulero"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "In quale anno venne firmato il Trattato di Maastricht che istituì l'Unione Europea?",
+          "answers": [
+            "1984",
+            "1992",
+            "1999",
+            "2004"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Chi guidò la prima circumnavigazione terrestre dopo la morte di Magellano?",
+          "answers": [
+            "Juan Sebastián Elcano",
+            "Vasco da Gama",
+            "Francis Drake",
+            "Bartolomeo Diaz"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale fisico formulò il principio di indeterminazione?",
+          "answers": [
+            "Werner Heisenberg",
+            "Max Planck",
+            "Erwin Schrödinger",
+            "Paul Dirac"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Chi scoprì i raggi X nel 1895?",
+          "answers": [
+            "Henri Becquerel",
+            "Wilhelm Conrad Röntgen",
+            "Marie Curie",
+            "Ernest Rutherford"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Su quale satellite naturale si posò nel 2005 la sonda Huygens?",
+          "answers": [
+            "Titano",
+            "Europa",
+            "Io",
+            "Tritone"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "In quale città si trova il Palazzo d'Inverno, teatro della Rivoluzione d'Ottobre del 1917?",
+          "answers": [
+            "Mosca",
+            "San Pietroburgo",
+            "Kiev",
+            "Minsk"
+          ],
+          "correct": 1,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale antica civiltà costruì la città di Petra, oggi in Giordania?",
+          "answers": [
+            "Romani",
+            "Persiani",
+            "Nabatei",
+            "Assiri"
+          ],
+          "correct": 2,
+          "difficulty": 3,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale autore immaginò la biblioteca di Babele nel racconto omonimo?",
+          "answers": [
+            "Jorge Luis Borges",
+            "Gabriel García Márquez",
+            "Julio Cortázar",
+            "Mario Vargas Llosa"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale architetto progettò la casa sulla cascata, nota come Fallingwater?",
+          "answers": [
+            "Frank Lloyd Wright",
+            "Walter Gropius",
+            "Le Corbusier",
+            "Ludwig Mies van der Rohe"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale compositore scrisse il balletto La sagra della primavera?",
+          "answers": [
+            "Igor Stravinskij",
+            "Sergej Prokof’ev",
+            "Dmitrij Šostakovič",
+            "Nikolaj Rimskij-Korsakov"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale corrente oceanica fredda scorre lungo le coste occidentali del Sud America?",
+          "answers": [
+            "Corrente di Humboldt",
+            "Corrente di Kuroshio",
+            "Corrente delle Agulhas",
+            "Corrente del Brasile"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale elemento fu identificato nello spettro solare prima di essere isolato sulla Terra?",
+          "answers": [
+            "Elio",
+            "Neon",
+            "Argon",
+            "Xeno"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale fenomeno quantistico spiega il passaggio di una particella attraverso una barriera oltre il limite consentito dalla meccanica classica?",
+          "answers": [
+            "Effetto tunnel",
+            "Effetto Doppler",
+            "Effetto Hall",
+            "Effetto Joule"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 1
+        },
+        {
+          "question": "Quale neurologo descrisse nel 1861 un’area cerebrale legata alla produzione del linguaggio?",
+          "answers": [
+            "Paul Broca",
+            "Carl Wernicke",
+            "Santiago Ramón y Cajal",
+            "Alois Alzheimer"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale città greca fondò la colonia di Siracusa secondo il racconto di Tucidide?",
+          "answers": [
+            "Corinto",
+            "Atene",
+            "Sparta",
+            "Tebe"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale fisico coniò il termine entropia nel contesto della termodinamica?",
+          "answers": [
+            "Rudolf Clausius",
+            "James Clerk Maxwell",
+            "Ludwig Boltzmann",
+            "Sadi Carnot"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale manoscritto miniato irlandese dei Vangeli è conservato al Trinity College di Dublino?",
+          "answers": [
+            "Libro di Kells",
+            "Evangeliario di Lindisfarne",
+            "Codice di Leningrado",
+            "Libro di Durrow"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 2
+        },
+        {
+          "question": "Quale concilio dell’VIII secolo ristabilì la venerazione delle immagini sacre nel mondo bizantino?",
+          "answers": [
+            "Secondo concilio di Nicea",
+            "Concilio di Calcedonia",
+            "Primo concilio di Nicea",
+            "Concilio di Efeso"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale matematico è associato al metodo dei minimi quadrati presentato nella Théorie du mouvement des corps célestes del 1809?",
+          "answers": [
+            "Carl Friedrich Gauss",
+            "Leonhard Euler",
+            "Joseph Fourier",
+            "Bernhard Riemann"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 3
+        },
+        {
+          "question": "Quale principio matematico rende impossibile pettinare una sfera con un campo tangente continuo non nullo ovunque?",
+          "answers": [
+            "Teorema della palla pelosa",
+            "Teorema di Pitagora",
+            "Teorema di Bayes",
+            "Ultimo teorema di Fermat"
+          ],
+          "correct": 0,
+          "difficulty": 3,
+          "difficultyStep": 3
+        }
+      ]
     }
   ]
 }
