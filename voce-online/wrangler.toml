@@ -4,7 +4,7 @@ compatibility_date = "2026-12-01"
 preview_urls = false
 
 [vars]
-SPEECH_VOICE = "it-IT-DiegoNeural"
+SPEECH_PROVIDER = "elevenlabs"
 
 [[ratelimits]]
 name = "SPEECH_LIMIT"
