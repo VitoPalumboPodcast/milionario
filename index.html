@@ -1095,6 +1095,7 @@
       switchAudio = registerEffectAudioById("switchSound");
       correctAudio = registerEffectAudioById("correctSound");
       applauseAudio = registerEffectAudioById("applauseSound");
+      if (applauseAudio) applauseAudio.playbackRate = 0.92;
       wrongAudio = registerEffectAudioById("wrongSound");
       fourAnswersAudio = registerEffectAudioById("fourAnswersAudio");
       answerCueAudio = registerEffectAudioById("answerCueAudio");
@@ -1663,6 +1664,10 @@
       void narrateQuestion(question, number, introduce, finish, voiceCue);
     }
 
+    function pauseFor(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
     async function narrateQuestion(question, number, introduce, finish, voiceCue) {
       const { signal } = narration;
       let complete = false;
@@ -1692,10 +1697,9 @@
             const shownAt = performance.now();
             complete = await speakAndWait(answer, 0.98, 1);
             if (!complete || signal.aborted) break;
-            if (index < question.answers.length - 1) {
-              const delay = 3000 - (performance.now() - shownAt);
-              if (delay > 0) await new Promise(resolve => setTimeout(resolve, delay));
-            }
+            const lastAnswer = index === question.answers.length - 1;
+            const pause = lastAnswer ? 650 : Math.max(250, 3000 - (performance.now() - shownAt));
+            await pauseFor(pause);
           }
         }
       } catch (error) {
@@ -2156,7 +2160,8 @@
         }
       });
       return {
-        questions: groups.flatMap(group => group.sort((a, b) => questionStep(a) - questionStep(b))),
+        questions: groups.flatMap(group => group.sort((a, b) => questionStep(a) - questionStep(b)))
+          .sort((a, b) => questionBand(a) - questionBand(b) || questionStep(a) - questionStep(b)),
         reserves: remaining,
       };
     }
@@ -2558,11 +2563,14 @@
       } catch (error) {
         console.warn("Voce del verdetto non disponibile:", error);
       }
-      await playShortEffect(applauseAudio, 2400);
+      if (voiceControl.checked) await pauseFor(350);
+      await playShortEffect(applauseAudio, 2900);
+      await pauseFor(250);
       if (questionIndex === levels.length - 1) return;
       const prize = prizeForLevel(levels, questionIndex);
       const milestone = questionIndex === 4 || questionIndex === 9 ? pickPresenterLine(presenterLines.milestone) : "";
-      await speakWithPresenterCue(milestone, `E siamo a ${prize}!`, 1.04, 1.08);
+      const spoken = await speakWithPresenterCue(milestone, `E siamo a ${prize}!`, 1.04, 1.08);
+      if (spoken) await pauseFor(350);
     }
     
     function showQuestion(introduce = false, voiceCue = "") {
@@ -2638,38 +2646,38 @@
       if (currentQuestion !== question || pendingAnswer !== answerIndex) return;
       playDefinitiveSound();
       playAfterConfirmSound();
-      presenterSpeak("Hai scelto: " + btn.textContent);
-      setTimeout(async () => {
-        if (answerIndex === currentQuestion.correct) {
-          btn.classList.remove("confirmed");
-          btn.classList.add("correct");
-          correctAnswersCount++;
-          const revealStarted = performance.now();
-          currentPrizeLevel = currentQuestionIndex;
-          updateScoreboard();
-          await celebrateCorrectAnswer(prizeLevels, currentQuestionIndex);
-          setTimeout(() => {
-            currentQuestionIndex++;
-            showQuestion();
-          }, Math.max(0, 7000 - (performance.now() - revealStarted)));
-        } else {
-          btn.classList.remove("confirmed");
-          btn.classList.add("wrong");
-          playExclusiveEffect(wrongAudio, { volume: 0.4 });
-          cancelNarration();
-          void speakFixedLine("narrationWrong", "Risposta sbagliata! Non ti abbattere, continua a provare!");
-          document.getElementById("feedback").textContent = "Risposta sbagliata!";
-          setTimeout(() => {
-            let finalPrize = "0 €";
-            if (currentQuestionIndex >= 5 && currentQuestionIndex < 10) {
-              finalPrize = prizeLevels[4];
-            } else if (currentQuestionIndex >= 10) {
-              finalPrize = prizeLevels[9];
-            }
-            endGame(false, finalPrize);
-          }, 7000);
+      cancelNarration();
+      await Promise.all([pauseFor(7000), speakAndWait("Hai scelto: " + btn.textContent)]);
+      if (question !== currentQuestion || pendingAnswer !== answerIndex) return;
+      if (answerIndex === currentQuestion.correct) {
+        btn.classList.remove("confirmed");
+        btn.classList.add("correct");
+        correctAnswersCount++;
+        const revealStarted = performance.now();
+        currentPrizeLevel = currentQuestionIndex;
+        updateScoreboard();
+        await celebrateCorrectAnswer(prizeLevels, currentQuestionIndex);
+        setTimeout(() => {
+          currentQuestionIndex++;
+          showQuestion();
+        }, Math.max(0, 7000 - (performance.now() - revealStarted)));
+      } else {
+        btn.classList.remove("confirmed");
+        btn.classList.add("wrong");
+        playExclusiveEffect(wrongAudio, { volume: 0.4 });
+        cancelNarration();
+        const verdict = speakFixedLine("narrationWrong", "Risposta sbagliata! Non ti abbattere, continua a provare!")
+          .then(spoken => spoken ? pauseFor(350) : undefined);
+        document.getElementById("feedback").textContent = "Risposta sbagliata!";
+        await Promise.all([pauseFor(7000), verdict]);
+        let finalPrize = "0 €";
+        if (currentQuestionIndex >= 5 && currentQuestionIndex < 10) {
+          finalPrize = prizeLevels[4];
+        } else if (currentQuestionIndex >= 10) {
+          finalPrize = prizeLevels[9];
         }
-      }, 7000);
+        endGame(false, finalPrize);
+      }
     }
     
     async function useFiftyFifty() {
@@ -2798,9 +2806,13 @@
     function replacementQuestionIndex() {
       const question = activeQuestions[currentQuestionIndex];
       if (!question) return -1;
-      const sameBand = candidate => questionBand(candidate) === questionBand(question);
-      const sameStep = reserveQuestions.findIndex(candidate => sameBand(candidate) && questionStep(candidate) === questionStep(question));
-      return sameStep >= 0 ? sameStep : reserveQuestions.findIndex(sameBand);
+      const before = activeQuestions[currentQuestionIndex - 1];
+      const after = activeQuestions[currentQuestionIndex + 1];
+      const eligible = candidate => questionBand(candidate) === questionBand(question) &&
+        (!before || questionBand(before) !== questionBand(candidate) || questionStep(before) <= questionStep(candidate)) &&
+        (!after || questionBand(after) !== questionBand(candidate) || questionStep(candidate) <= questionStep(after));
+      const sameStep = reserveQuestions.findIndex(candidate => eligible(candidate) && questionStep(candidate) === questionStep(question));
+      return sameStep >= 0 ? sameStep : reserveQuestions.findIndex(eligible);
     }
 
     async function changeQuestion() {
@@ -3048,38 +3060,38 @@
       await definitivePromptPlayback;
       if (currentQuestion2 !== question || pendingAnswer2 !== answerIndex) return;
       playDefinitiveSound();
-      presenterSpeak("Hai scelto: " + btn.textContent);
-      setTimeout(async () => {
-        if (answerIndex === currentQuestion2.correct) {
-          btn.classList.remove("confirmed");
-          btn.classList.add("correct");
-          correctAnswersCount++;
-          const revealStarted = performance.now();
-          currentPrizeLevel2 = currentQuestionIndex2;
-          updateScoreboard2();
-          await celebrateCorrectAnswer(prizeLevels2, currentQuestionIndex2);
-          setTimeout(() => {
-            currentQuestionIndex2++;
-            showQuestion2();
-          }, Math.max(0, 7000 - (performance.now() - revealStarted)));
-        } else {
-          btn.classList.remove("confirmed");
-          btn.classList.add("wrong");
-          playExclusiveEffect(wrongAudio, { volume: 0.4 });
-          cancelNarration();
-          void speakFixedLine("narrationWrong", "Risposta sbagliata! Non ti abbattere, continua a provare!");
-          document.getElementById("feedback").textContent = "Risposta sbagliata!";
-          setTimeout(() => {
-            let finalPrize = "0 €";
-            if (currentQuestionIndex2 >= 5 && currentQuestionIndex2 < 10) {
-              finalPrize = prizeLevels2[4];
-            } else if (currentQuestionIndex2 >= 10) {
-              finalPrize = prizeLevels2[9];
-            }
-            endGame(false, finalPrize, prizeLevels2);
-          }, 7000);
+      cancelNarration();
+      await Promise.all([pauseFor(7000), speakAndWait("Hai scelto: " + btn.textContent)]);
+      if (question !== currentQuestion2 || pendingAnswer2 !== answerIndex) return;
+      if (answerIndex === currentQuestion2.correct) {
+        btn.classList.remove("confirmed");
+        btn.classList.add("correct");
+        correctAnswersCount++;
+        const revealStarted = performance.now();
+        currentPrizeLevel2 = currentQuestionIndex2;
+        updateScoreboard2();
+        await celebrateCorrectAnswer(prizeLevels2, currentQuestionIndex2);
+        setTimeout(() => {
+          currentQuestionIndex2++;
+          showQuestion2();
+        }, Math.max(0, 7000 - (performance.now() - revealStarted)));
+      } else {
+        btn.classList.remove("confirmed");
+        btn.classList.add("wrong");
+        playExclusiveEffect(wrongAudio, { volume: 0.4 });
+        cancelNarration();
+        const verdict = speakFixedLine("narrationWrong", "Risposta sbagliata! Non ti abbattere, continua a provare!")
+          .then(spoken => spoken ? pauseFor(350) : undefined);
+        document.getElementById("feedback").textContent = "Risposta sbagliata!";
+        await Promise.all([pauseFor(7000), verdict]);
+        let finalPrize = "0 €";
+        if (currentQuestionIndex2 >= 5 && currentQuestionIndex2 < 10) {
+          finalPrize = prizeLevels2[4];
+        } else if (currentQuestionIndex2 >= 10) {
+          finalPrize = prizeLevels2[9];
         }
-      }, 7000);
+        endGame(false, finalPrize, prizeLevels2);
+      }
     }
   </script>
   
