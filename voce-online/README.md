@@ -1,4 +1,6 @@
-# Voce online del Milionario
+# Integrazioni vocali precedenti del Milionario
+
+Il gioco attuale usa le voci italiane offerte dal browser e Riccardo. Le integrazioni con servizi vocali esterni restano come riferimento. Le istruzioni qui sotto descrivono la configurazione precedente.
 
 Le battute fisse vengono lette dai file audio già presenti. Un servizio Cloudflare Worker può sintetizzare al momento le domande, le opzioni e le altre frasi variabili. Se il servizio non risponde entro il tempo previsto, la pagina prova Riccardo.
 
