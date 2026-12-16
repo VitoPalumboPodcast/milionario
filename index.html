@@ -880,7 +880,7 @@
               <select id="subjectChoice"></select>
             </div>
             <div>
-              <label for="narratorChoice">Voce per domande e risposte</label>
+              <label for="narratorChoice">Voce maschile per domande e risposte</label>
               <select id="narratorChoice">
                 <option value="auto">Automatica</option>
                 <option value="piper">Riccardo</option>
@@ -1263,14 +1263,17 @@
       speechBackgroundGain?.gain.setTargetAtTime(activeSpeechCount ? 0.36 : 1, narratorContext.currentTime, 0.025);
     }
 
-    function italianVoices() {
-      return (window.speechSynthesis?.getVoices() ?? []).filter(voice => /^it(?:[-_]|$)/i.test(voice.lang));
+    function italianMaleVoices() {
+      // The browser reports language and name, but usually provides no gender metadata.
+      return (window.speechSynthesis?.getVoices() ?? []).filter(voice =>
+        /^it(?:[-_]|$)/i.test(voice.lang) &&
+        (italianVoiceName.test(voice.name) || /\b(?:male|maschile)\b/i.test(voice.name)));
     }
 
     function getNarratorVoice() {
       if (narratorChoice.value === "piper") return undefined;
       if (narratorChoice.value !== "auto") {
-        return italianVoices().find(voice => voiceKey(voice) === narratorChoice.value &&
+        return italianMaleVoices().find(voice => voiceKey(voice) === narratorChoice.value &&
           !failedNativeVoices.has(voice.voiceURI || voice.name));
       }
       return getItalianMaleVoice();
@@ -1283,7 +1286,7 @@
     function renderNarratorVoices() {
       const selected = narratorChoice.value;
       narratorChoice.querySelectorAll("option[data-browser-voice]").forEach(option => option.remove());
-      for (const voice of italianVoices()) {
+      for (const voice of italianMaleVoices()) {
         const option = document.createElement("option");
         option.value = voiceKey(voice);
         option.textContent = voice.localService === false ? voice.name + " (online)" : voice.name;
@@ -1294,12 +1297,15 @@
     }
 
     function getItalianMaleVoice() {
-      const candidates = italianVoices()
+      const candidates = italianMaleVoices()
         .filter(voice => !failedNativeVoices.has(voice.voiceURI || voice.name))
         .map(voice => ({ voice, name: voice.name.match(italianVoiceName)?.[1]?.toLowerCase() }))
-        .filter(candidate => candidate.name);
+        .map(candidate => ({
+          ...candidate,
+          priority: candidate.name ? preferredItalianVoices.indexOf(candidate.name) : preferredItalianVoices.length
+        }));
       candidates.sort((a, b) => Number(naturalVoice.test(b.voice.name)) - Number(naturalVoice.test(a.voice.name))
-        || preferredItalianVoices.indexOf(a.name) - preferredItalianVoices.indexOf(b.name));
+        || a.priority - b.priority);
       return candidates[0]?.voice;
     }
 
