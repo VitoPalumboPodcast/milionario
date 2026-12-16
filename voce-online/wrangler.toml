@@ -1,0 +1,15 @@
+name = "milionario-voce"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+preview_urls = false
+
+[vars]
+SPEECH_VOICE = "it-IT-DiegoNeural"
+
+[[ratelimits]]
+name = "SPEECH_LIMIT"
+namespace_id = "54201"
+
+[ratelimits.simple]
+limit = 45
+period = 60

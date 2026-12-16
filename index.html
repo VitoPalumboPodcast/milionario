@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+  <meta name="speech-endpoint" content="">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>Il Milionario</title>
@@ -1207,6 +1208,8 @@
     let speechBackgroundGain;
     let activeSpeechCount = 0;
     let piperSession;
+    const speechEndpoint = document.querySelector('meta[name="speech-endpoint"]').content.trim();
+    let onlineSpeechRetryAt = 0;
     let narration = new AbortController();
     const failedNativeVoices = new Set();
     const voiceControl = document.getElementById("voiceEnabled");
@@ -1518,6 +1521,37 @@
       }
     }
 
+    async function speakOnline(text, rate, signal) {
+      if (!speechEndpoint || performance.now() < onlineSpeechRetryAt ||
+          narratorContext?.state !== "running" || signal.aborted) return false;
+      const request = new AbortController();
+      const cancel = () => request.abort();
+      signal.addEventListener("abort", cancel, {once: true});
+      let buffer;
+      try {
+        const response = await narratorDeadline((async () => {
+          const audio = await fetch(speechEndpoint, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({text, rate}),
+            credentials: "omit",
+            signal: request.signal
+          });
+          if (!audio.ok || !audio.headers.get("Content-Type")?.startsWith("audio/mpeg")) {
+            throw new Error("Audio online non disponibile");
+          }
+          return narratorContext.decodeAudioData(await audio.arrayBuffer());
+        })(), 3000, signal);
+        buffer = response;
+      } catch {
+        if (!signal.aborted) onlineSpeechRetryAt = performance.now() + 20000;
+      } finally {
+        signal.removeEventListener("abort", cancel);
+        cancel();
+      }
+      return Boolean(buffer) && !signal.aborted && await playNarratorBuffer(buffer, signal, 1);
+    }
+
     async function speakAndWait(text, rate = 1, pitch = 1) {
       if (!voiceControl.checked) return false;
       const signal = narration.signal;
@@ -1532,10 +1566,13 @@
           .replace(/\+/gu, " più ")
           .replace(/=/gu, " uguale a ")
           .replace(/(?<=\d)(?=[xy]\b)/gu, " ");
+        if (speechEndpoint && await speakOnline(spokenText, rate, signal)) return true;
         for (const chunk of splitSpeech(spokenText)) {
           if (signal.aborted) return false;
+          // With online speech configured, Piper is the first fallback.
+          if (speechEndpoint && await speakPiperChunk(chunk, rate, signal)) continue;
+          if (signal.aborted) return false;
           let spoken = false;
-          // If the preferred voice fails, try one other Italian male voice before Piper.
           for (let attempt = 0; voice && attempt < 2; attempt++) {
             spoken = await speakChunk(chunk, rate, pitch, voice, signal);
             if (spoken || signal.aborted) break;
@@ -1543,7 +1580,7 @@
             voice = getItalianMaleVoice();
           }
           if (signal.aborted) return false;
-          if (!spoken && !await speakPiperChunk(chunk, rate, signal)) return false;
+          if (!spoken && (speechEndpoint || !await speakPiperChunk(chunk, rate, signal))) return false;
         }
         return true;
       } catch (error) {
