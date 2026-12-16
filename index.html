@@ -1208,10 +1208,10 @@
     let activeSpeechCount = 0;
     let piperSession;
     let narration = new AbortController();
-    let failedNativeVoice;
+    const failedNativeVoices = new Set();
     const voiceControl = document.getElementById("voiceEnabled");
     const narratorStartupLimit = 3000;
-    const preferredItalianVoices = ["marcello", "diego", "luca", "alessio", "nicola", "matteo", "giuseppe", "cosimo", "riccardo", "rinaldo"];
+    const preferredItalianVoices = ["diego", "giuseppe", "marcello", "luca", "alessio", "nicola", "matteo", "cosimo", "riccardo", "rinaldo"];
     const italianVoiceName = new RegExp(`\\b(${preferredItalianVoices.join("|")})(?:multilingual)?(?:neural)?\\b`, "i");
     const naturalVoice = /neural\b|\b(?:natural|enhanced|premium|migliorata)\b/i;
 
@@ -1252,7 +1252,7 @@
     function getItalianMaleVoice() {
       const voices = window.speechSynthesis?.getVoices() ?? [];
       const candidates = voices
-        .filter(voice => voice.name !== failedNativeVoice && /^it(?:[-_]|$)/i.test(voice.lang))
+        .filter(voice => !failedNativeVoices.has(voice.voiceURI || voice.name) && /^it(?:[-_]|$)/i.test(voice.lang))
         .map(voice => ({ voice, name: voice.name.match(italianVoiceName)?.[1]?.toLowerCase() }))
         .filter(candidate => candidate.name);
       candidates.sort((a, b) => Number(naturalVoice.test(b.voice.name)) - Number(naturalVoice.test(a.voice.name))
@@ -1534,10 +1534,16 @@
           .replace(/(?<=\d)(?=[xy]\b)/gu, " ");
         for (const chunk of splitSpeech(spokenText)) {
           if (signal.aborted) return false;
-          if (voice && await speakChunk(chunk, rate, pitch, voice, signal)) continue;
-          if (voice && !signal.aborted) failedNativeVoice = voice.name;
-          voice = undefined;
-          if (signal.aborted || !await speakPiperChunk(chunk, rate, signal)) return false;
+          let spoken = false;
+          // If the preferred voice fails, try one other Italian male voice before Piper.
+          for (let attempt = 0; voice && attempt < 2; attempt++) {
+            spoken = await speakChunk(chunk, rate, pitch, voice, signal);
+            if (spoken || signal.aborted) break;
+            failedNativeVoices.add(voice.voiceURI || voice.name);
+            voice = getItalianMaleVoice();
+          }
+          if (signal.aborted) return false;
+          if (!spoken && !await speakPiperChunk(chunk, rate, signal)) return false;
         }
         return true;
       } catch (error) {
@@ -1688,14 +1694,14 @@
         }
         const prompt = `Domanda ${number}: ${question.question}`;
         const namedPrompt = [1, 6, 11].includes(number) ? addressContestant(prompt) : prompt;
-        complete = await speakWithPresenterCue(cue, namedPrompt, 1, 1.02);
+        complete = await speakWithPresenterCue(cue, namedPrompt, number >= 11 ? 0.94 : 0.97, 0.99);
         if (!signal.aborted && complete) {
           playExclusiveEffect(fourAnswersAudio, { volume: musicLevels.answers });
           for (const [index, answer] of question.answers.entries()) {
             if (signal.aborted) return;
             showAnswer(index, answer);
             const shownAt = performance.now();
-            complete = await speakAndWait(answer, 0.98, 1);
+            complete = await speakAndWait(answer, 0.95, 1);
             if (!complete || signal.aborted) break;
             const lastAnswer = index === question.answers.length - 1;
             const pause = lastAnswer ? 650 : Math.max(250, 3000 - (performance.now() - shownAt));
@@ -2015,6 +2021,312 @@
     ]
   }
 };
+    const ageFinalQuestions = {
+  "junior": {
+    "Domande per bambini di 10 anni": [
+      {
+        "question": "Una biblioteca ha 48 libri. Ne presta un quarto e poi ne riceve 7 in dono. Quanti libri ha ora?",
+        "answers": [
+          "36",
+          "41",
+          "43",
+          "55"
+        ],
+        "correct": 2,
+        "difficulty": 3,
+        "difficultyStep": 2
+      },
+      {
+        "question": "Una gita inizia alle 9:40. Il viaggio dura 45 minuti e la visita un’ora e 35 minuti. A che ora finisce la visita?",
+        "answers": [
+          "11:50",
+          "12:10",
+          "11:20",
+          "12:00"
+        ],
+        "correct": 3,
+        "difficulty": 3,
+        "difficultyStep": 3
+      }
+    ],
+    "Matematica": [
+      {
+        "question": "Per una festa dividi 54 biscotti in sacchetti da 6. Regali 4 sacchetti. Quanti biscotti restano?",
+        "answers": [
+          "24",
+          "36",
+          "30",
+          "50"
+        ],
+        "correct": 2,
+        "difficulty": 3,
+        "difficultyStep": 2
+      },
+      {
+        "question": "Una bici costa 90 euro. Hai già messo da parte 38 euro e risparmi 8 euro alla settimana. Dopo quante settimane puoi comprarla?",
+        "answers": [
+          "6",
+          "8",
+          "11",
+          "7"
+        ],
+        "correct": 3,
+        "difficulty": 3,
+        "difficultyStep": 3
+      },
+      {
+        "question": "Per cuocere tre teglie servono 450 grammi di farina. Quanta farina serve per cinque teglie uguali?",
+        "answers": [
+          "750 grammi",
+          "650 grammi",
+          "700 grammi",
+          "900 grammi"
+        ],
+        "correct": 0,
+        "difficulty": 3,
+        "difficultyStep": 3
+      }
+    ],
+    "Geometria": [
+      {
+        "question": "Un rettangolo ha perimetro di 36 centimetri e un lato di 7. Quanto misura la sua area?",
+        "answers": [
+          "63 centimetri quadrati",
+          "91 centimetri quadrati",
+          "77 centimetri quadrati",
+          "126 centimetri quadrati"
+        ],
+        "correct": 2,
+        "difficulty": 3,
+        "difficultyStep": 2
+      }
+    ],
+    "Scienze naturali": [
+      {
+        "question": "Due asciugamani ugualmente bagnati sono appesi alla stessa temperatura. Uno è disteso e uno ripiegato. Perché quello disteso tende ad asciugarsi prima?",
+        "answers": [
+          "Contiene meno acqua all’inizio",
+          "Assorbe acqua dall’aria più in fretta",
+          "Espone più superficie all’aria",
+          "L’acqua nelle pieghe è più calda"
+        ],
+        "correct": 2,
+        "difficulty": 3,
+        "difficultyStep": 2
+      },
+      {
+        "question": "Una piantina cresce verso la finestra. Per verificare se conta la direzione della luce, che cosa devi cambiare tra due prove uguali?",
+        "answers": [
+          "La quantità d’acqua",
+          "Il tipo di pianta",
+          "Le dimensioni del vaso",
+          "Il lato da cui arriva la luce"
+        ],
+        "correct": 3,
+        "difficulty": 3,
+        "difficultyStep": 3
+      }
+    ],
+    "Educazione digitale": [
+      {
+        "question": "Un video mostra una fontana in piazza, ma chi lo pubblica dice che è stato girato oggi. Quale controllo può smentire quella data?",
+        "answers": [
+          "Confrontare il numero di visualizzazioni",
+          "Controllare se il video ha una musica",
+          "Trovare lo stesso video pubblicato un anno prima",
+          "Vedere se l’autore ha molti seguaci"
+        ],
+        "correct": 2,
+        "difficulty": 3,
+        "difficultyStep": 2
+      },
+      {
+        "question": "Un quiz online chiede indirizzo e numero di telefono per mostrare il punteggio. Quale scelta protegge meglio i tuoi dati?",
+        "answers": [
+          "Usare l’indirizzo di un amico",
+          "Inserire solo il numero di telefono",
+          "Inviare i dati in un commento pubblico",
+          "Cercare un quiz che mostri il punteggio senza chiederli"
+        ],
+        "correct": 3,
+        "difficulty": 3,
+        "difficultyStep": 3
+      },
+      {
+        "question": "Un assistente IA cita un articolo. Lo apri e scopri che tratta un tema diverso. Qual è la conclusione più prudente?",
+        "answers": [
+          "La citazione non basta a confermare la risposta",
+          "L’articolo conferma la risposta perché esiste",
+          "La risposta è corretta se la citazione è recente",
+          "Il risultato vale se il titolo sembra scientifico"
+        ],
+        "correct": 0,
+        "difficulty": 3,
+        "difficultyStep": 3
+      }
+    ]
+  },
+  "teen": {
+    "Domande per ragazzi di 13 anni": [
+      {
+        "question": "Un serbatoio è pieno per tre quinti. Dopo aver aggiunto 18 litri, è pieno per nove decimi. Qual è la sua capacità?",
+        "answers": [
+          "45 litri",
+          "72 litri",
+          "60 litri",
+          "90 litri"
+        ],
+        "correct": 2,
+        "difficulty": 3,
+        "difficultyStep": 2
+      },
+      {
+        "question": "Su una mappa, un terreno rettangolare misura 3 per 2 centimetri. In scala uno a mille, qual è la sua area reale?",
+        "answers": [
+          "60 metri quadrati",
+          "6000 metri quadrati",
+          "500 metri quadrati",
+          "600 metri quadrati"
+        ],
+        "correct": 3,
+        "difficulty": 3,
+        "difficultyStep": 3
+      }
+    ],
+    "Geometria": [
+      {
+        "question": "Due triangoli simili hanno lati corrispondenti di 6 e 15 centimetri. Il più piccolo ha area 24 centimetri quadrati. Qual è l’area del più grande?",
+        "answers": [
+          "60 centimetri quadrati",
+          "96 centimetri quadrati",
+          "150 centimetri quadrati",
+          "120 centimetri quadrati"
+        ],
+        "correct": 2,
+        "difficulty": 3,
+        "difficultyStep": 2
+      }
+    ],
+    "Scienze naturali": [
+      {
+        "question": "Perché una bottiglia di plastica chiusa in alta montagna può deformarsi verso l’interno se la porti in pianura alla stessa temperatura?",
+        "answers": [
+          "La pressione esterna diminuisce",
+          "L’aria fuoriesce dal tappo sigillato",
+          "La pressione esterna diventa maggiore di quella interna",
+          "L’aria interna aumenta il proprio volume"
+        ],
+        "correct": 2,
+        "difficulty": 3,
+        "difficultyStep": 2
+      }
+    ],
+    "Biologia": [
+      {
+        "question": "In una rete alimentare i rospi mangiano i grilli, che mangiano le foglie. Se i rospi diminuiscono, quale effetto è più probabile all’inizio, a parità di altre condizioni?",
+        "answers": [
+          "Meno grilli e più foglie danneggiate",
+          "Più grilli e meno foglie danneggiate",
+          "Più grilli e più foglie danneggiate",
+          "Meno grilli e meno foglie danneggiate"
+        ],
+        "correct": 2,
+        "difficulty": 3,
+        "difficultyStep": 2
+      },
+      {
+        "question": "Per studiare l’effetto della luce sulla fotosintesi, quale confronto è più adatto?",
+        "answers": [
+          "Due piante con diversa acqua e identica luce",
+          "Due specie diverse con luce diversa",
+          "Due piante uguali entrambe al buio",
+          "Due piante uguali con la stessa acqua e luce diversa"
+        ],
+        "correct": 3,
+        "difficulty": 3,
+        "difficultyStep": 3
+      },
+      {
+        "question": "Due soluzioni sono separate da una membrana che lascia passare soltanto l’acqua. A sinistra c’è più sale. Da quale lato aumenta inizialmente il volume?",
+        "answers": [
+          "A sinistra",
+          "A destra",
+          "Da entrambi i lati",
+          "Da nessuno dei due lati"
+        ],
+        "correct": 0,
+        "difficulty": 3,
+        "difficultyStep": 3
+      }
+    ]
+  },
+  "senior": {
+    "Domande per ragazzi di 17 anni": [
+      {
+        "question": "In un’urna ci sono tre palline rosse e due blu. Qual è la probabilità di estrarre due rosse di seguito senza reinserimento?",
+        "answers": [
+          "9 su 25",
+          "2 su 5",
+          "3 su 10",
+          "1 su 5"
+        ],
+        "correct": 2,
+        "difficulty": 3,
+        "difficultyStep": 2
+      },
+      {
+        "question": "In un sistema isolato un carrello di 2 kg a 6 metri al secondo urta un carrello fermo di 4 kg e vi rimane agganciato. Qual è la velocità finale?",
+        "answers": [
+          "3 metri al secondo",
+          "4 metri al secondo",
+          "6 metri al secondo",
+          "2 metri al secondo"
+        ],
+        "correct": 3,
+        "difficulty": 3,
+        "difficultyStep": 3
+      },
+      {
+        "question": "Un’azienda aumenta un prezzo del 10 per cento e poi lo riduce del 10 per cento. Di quanto dovrebbe ora aumentarlo per tornare al prezzo iniziale?",
+        "answers": [
+          "Circa l’1,01 per cento",
+          "Esattamente l’1 per cento",
+          "Il 10 per cento",
+          "Circa l’11,11 per cento"
+        ],
+        "correct": 0,
+        "difficulty": 3,
+        "difficultyStep": 3
+      }
+    ],
+    "Matematica": [
+      {
+        "question": "Una retta è tangente al grafico della funzione x al quadrato meno 4x nel punto di ascissa 3. Qual è il coefficiente angolare della tangente?",
+        "answers": [
+          "6",
+          "−1",
+          "2",
+          "−2"
+        ],
+        "correct": 2,
+        "difficulty": 3,
+        "difficultyStep": 2
+      },
+      {
+        "question": "Per quali valori di x il prodotto tra x meno 2 e x più 3 è negativo?",
+        "answers": [
+          "Minori di meno 3 o maggiori di 2",
+          "Tra meno 2 e 3, estremi esclusi",
+          "Tra meno 3 e 2, estremi inclusi",
+          "Tra meno 3 e 2, estremi esclusi"
+        ],
+        "correct": 3,
+        "difficulty": 3,
+        "difficultyStep": 3
+      }
+    ]
+  }
+};
     const ageChoice = document.getElementById("ageChoice");
     function subjectLabel(name) {
       
@@ -2042,7 +2354,16 @@
         } : null).filter(Boolean);
         available.push({name, questions});
       }
-      return available.filter(s => questionDifficultyLevels.every(level =>
+      const improved = available.map(subject => {
+        const finale = ageFinalQuestions[age]?.[subject.name];
+        if (!finale) return subject;
+        const earlier = subject.questions.filter(q => questionBand(q) < 3);
+        const advanced = subject.questions.filter(q => questionBand(q) === 3)
+          .sort((a, b) => questionStep(a) - questionStep(b));
+        // Replace the easiest advanced questions with ones that require applying a concept.
+        return {...subject, questions: [...earlier, ...advanced.slice(finale.length), ...finale]};
+      });
+      return improved.filter(s => questionDifficultyLevels.every(level =>
         new Set(s.questions.filter(q => questionBand(q) === level).map(questionKey)).size >= 5));
     }
 
