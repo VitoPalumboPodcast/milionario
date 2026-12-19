@@ -195,7 +195,8 @@
       cursor: pointer;
     }
     .broadcast-label-short { display: none; }
-    #voiceEnabled { accent-color: var(--studio-cyan); }
+    #voiceEnabled, #lightAudio { accent-color: var(--studio-cyan); }
+    .light-audio-control { display: flex; align-items: center; gap: 7px; margin: 8px 0; font-size: .85rem; }
 
     /* --- SCHERMATA DI SELEZIONE --- */
     #selectionScreen {
@@ -880,6 +881,10 @@
               <select id="subjectChoice"></select>
             </div>
           </div>
+          <label class="light-audio-control">
+            <input id="lightAudio" type="checkbox">
+            Audio leggero (LIM e dispositivi lenti)
+          </label>
           <div id="manualSelection">
             <input type="text" id="playerNameInput" aria-label="Codice per iniziare la partita" placeholder="Codice (es. P19)" autocomplete="off">
             <button id="startManualBtn" disabled>Avvia gioco</button>
@@ -939,7 +944,7 @@
             <button class="answer-button" id="answer3" onclick="onAnswerClicked(3)" disabled></button>
           </div>
         </div>
-        <button id="skipQuestionReading" type="button" aria-controls="answerOptions" hidden>Mostra tutte le risposte</button>
+        <button id="skipQuestionReading" type="button" aria-controls="answerOptions" hidden>Mostra subito tutte le risposte</button>
       </div>
       <div id="feedback" role="status"></div>
       <p id="narratorStatus" role="status" hidden>Voce non disponibile. Puoi rispondere leggendo il testo.</p>
@@ -1208,10 +1213,32 @@
     let activeSpeechCount = 0;
     let piperSession;
     let piperReady = false;
+    let piperPredicting = false;
     let piperRetryAt = 0;
     let narration = new AbortController();
     const nativeVoiceRetryAt = new Map();
     const voiceControl = document.getElementById("voiceEnabled");
+    const lightAudioControl = document.getElementById("lightAudio");
+    const audioMode = new URLSearchParams(location.search).get("audio");
+    const piperCrashKey = "milionario-piper-in-corso";
+    function piperCrashMarker(active) {
+      try {
+        if (typeof active === "undefined") return sessionStorage.getItem(piperCrashKey) === "1";
+        if (active) sessionStorage.setItem(piperCrashKey, "1");
+        else sessionStorage.removeItem(piperCrashKey);
+      } catch {
+        return false;
+      }
+    }
+    const piperInterrupted = piperCrashMarker();
+    lightAudioControl.checked = audioMode === "leggero" || piperInterrupted ||
+      (navigator.deviceMemory > 0 && navigator.deviceMemory <= 2) ||
+      (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 2);
+    if (audioMode === "testo") voiceControl.checked = false;
+    if (piperInterrupted) piperCrashMarker(false);
+    lightAudioControl.addEventListener("change", () => {
+      if (!lightAudioControl.checked) piperCrashMarker(false);
+    });
     const narratorStartupLimit = 3000;
     const preferredItalianVoices = ["diego", "giuseppe", "marcello", "luca", "alessio", "nicola", "matteo", "cosimo", "riccardo", "rinaldo"];
     const italianVoiceName = new RegExp(`\\b(${preferredItalianVoices.join("|")})(?:multilingual)?(?:neural)?\\b`, "i");
@@ -1224,8 +1251,10 @@
         narratorContext ??= new AudioContext();
         if (narratorContext.state !== "running") narratorContext.resume().catch(() => {});
         prepareSpeechBackground();
-        void loadPresenterCue(presenterLines.question[0][0]).catch(() => {});
-        if (!onlineItalianVoices().length) void getPiperSession();
+        // Delay heavy downloads until a voice actually needs them.
+        if (!lightAudioControl.checked) {
+          void loadPresenterCue(presenterLines.question[0][0]).catch(() => {});
+        }
       } catch {
         // Il quiz è giocabile anche senza sintesi vocale.
       }
@@ -1252,33 +1281,36 @@
     }
 
     function onlineItalianVoices() {
-      const voices = window.speechSynthesis?.getVoices() ?? [];
+      let voices = [];
+      try { voices = window.speechSynthesis?.getVoices() ?? []; } catch {}
+      const online = voice => voice.localService === false || /\bonline\b/i.test(voice.name);
       const now = performance.now();
       const candidates = voices
         .filter(voice => /^it(?:[-_]|$)/i.test(voice.lang) &&
-          (voice.localService === false || /\bonline\b/i.test(voice.name)) &&
+          (online(voice) || lightAudioControl.checked) &&
           (nativeVoiceRetryAt.get(voice.voiceURI || voice.name) ?? 0) <= now)
         .map(voice => {
           const name = voice.name.match(italianVoiceName)?.[1]?.toLowerCase();
           // Web Speech doesn't report gender. Prefer known names and explicit labels.
           const male = Boolean(name) || /\b(?:male|maschile)\b/i.test(voice.name);
           return {
-            voice, male, natural: naturalVoice.test(voice.name),
+            voice, male, online: online(voice), natural: naturalVoice.test(voice.name),
             priority: name ? preferredItalianVoices.indexOf(name) : preferredItalianVoices.length
           };
         });
-      candidates.sort((a, b) => Number(b.male) - Number(a.male) ||
+      candidates.sort((a, b) => Number(b.online) - Number(a.online) || Number(b.male) - Number(a.male) ||
         Number(b.natural) - Number(a.natural) || a.priority - b.priority);
       // Try both groups, with a limit so an outage cannot stall the round.
-      const preferred = candidates.filter(candidate => candidate.male).slice(0, 2);
-      const alternatives = candidates.filter(candidate => !candidate.male).slice(0, 2);
-      return [...preferred, ...alternatives].map(candidate => candidate.voice);
+      const preferred = candidates.filter(candidate => candidate.online && candidate.male).slice(0, 2);
+      const alternatives = candidates.filter(candidate => candidate.online && !candidate.male).slice(0, 2);
+      const local = candidates.filter(candidate => !candidate.online).slice(0, 2);
+      return [...preferred, ...alternatives, ...local].map(candidate => candidate.voice);
     }
 
     function cancelNarration() {
       narration.abort();
       narration = new AbortController();
-      window.speechSynthesis?.cancel();
+      try { window.speechSynthesis?.cancel(); } catch {}
     }
 
     function presenterSpeak(text) {
@@ -1359,7 +1391,7 @@
         const abort = () => finish(false);
         const expired = () => {
           finish(false);
-          speechSynthesis.cancel();
+          try { speechSynthesis.cancel(); } catch {}
         };
         function finish(completed) {
           clearTimeout(timeout);
@@ -1412,6 +1444,8 @@
       if (!segment || !narratorContext) return null;
       const [bank, start, duration] = segment;
       if (!presenterAudioBanks.has(bank)) {
+        // Keep only one decoded bank on memory-constrained devices.
+        if (lightAudioControl.checked) presenterAudioBanks.clear();
         const audio = fetch(`audio-conduttore/voce-teatro-${bank}.mp3?v=1`)
           .then(response => response.ok ? response.arrayBuffer() : null)
           .then(bytes => bytes ? narratorContext.decodeAudioData(bytes) : null)
@@ -1472,17 +1506,22 @@
     }
 
     function getPiperSession() {
+      if (lightAudioControl.checked || !voiceControl.checked) return Promise.resolve(null);
       if (!piperSession) {
         const loadVoice = async () => {
           const { TtsSession } = await import("https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/dist/piper-tts-web.js");
           return TtsSession.create({ voiceId: "it_IT-riccardo-x_low" });
         };
         if (performance.now() < piperRetryAt) return Promise.resolve(null);
-        piperSession = narratorDeadline(loadVoice(), 40000).then(session => {
+        // Do not start a second initialization while the previous one is pending.
+        piperCrashMarker(true);
+        piperSession = loadVoice().then(session => {
+          piperCrashMarker(false);
           piperReady = true;
           return session;
         }).catch(error => {
           console.warn("Voce Riccardo non disponibile:", error);
+          piperCrashMarker(false);
           piperRetryAt = performance.now() + 20000;
           piperSession = undefined;
           return null;
@@ -1511,7 +1550,7 @@
     }
 
     async function speakPiperChunk(text, rate, signal) {
-      if (signal.aborted || !narratorContext || narratorContext.state !== "running") return false;
+      if (lightAudioControl.checked || signal.aborted || !narratorContext || narratorContext.state !== "running") return false;
       try {
         const spokenText = text.replace(/[^\S\n]+/gu, " ")
           .replace(/[*`]/gu, "")
@@ -1527,10 +1566,17 @@
         const deadline = performance.now() + startupLimit;
         const loadClip = async () => {
           const engine = await getPiperSession();
-          if (!engine || signal.aborted || performance.now() >= deadline) return null;
-          const clip = await engine.predict(spokenText);
-          if (signal.aborted || performance.now() >= deadline) return null;
-          return normalizePiperSpeech(await narratorContext.decodeAudioData(await clip.arrayBuffer()));
+          if (!engine || piperPredicting || signal.aborted || performance.now() >= deadline) return null;
+          piperPredicting = true;
+          piperCrashMarker(true);
+          try {
+            const clip = await engine.predict(spokenText);
+            if (signal.aborted || performance.now() >= deadline) return null;
+            return normalizePiperSpeech(await narratorContext.decodeAudioData(await clip.arrayBuffer()));
+          } finally {
+            piperPredicting = false;
+            piperCrashMarker(false);
+          }
         };
         const buffer = await narratorDeadline(loadClip(), startupLimit, signal);
         return buffer ? await playNarratorBuffer(buffer, signal, rate) : false;
@@ -1561,10 +1607,9 @@
             spoken = await speakChunk(chunk, rate, pitch, voice, signal);
             if (spoken || signal.aborted) break;
             nativeVoiceRetryAt.set(voice.voiceURI || voice.name, performance.now() + 60000);
-            void getPiperSession();
           }
           if (signal.aborted) return false;
-          if (!spoken && !await speakPiperChunk(chunk, rate, signal)) return false;
+          if (!spoken && (lightAudioControl.checked || !await speakPiperChunk(chunk, rate, signal))) return false;
         }
         return true;
       } catch (error) {
@@ -1673,7 +1718,18 @@
         button.disabled = true;
         showAnswer(index, "");
       }
+      let readingTimer;
+      const watch = (text = "") => {
+        clearTimeout(readingTimer);
+        // Allow long speech to complete. Recover if the current stage stalls.
+        readingTimer = setTimeout(() => {
+          if (finishQuestionReading !== finish) return;
+          cancelNarration();
+          finish(true);
+        }, Math.max(22000, 12000 + text.length * 250));
+      };
       function finish(voiceFailed = false) {
+        clearTimeout(readingTimer);
         if (finishQuestionReading !== finish) return;
         finishQuestionReading = null;
         skipQuestionReading.hidden = true;
@@ -1688,22 +1744,25 @@
         return;
       }
       skipQuestionReading.hidden = false;
-      void narrateQuestion(question, number, introduce, finish, voiceCue);
+      watch(question.question);
+      void narrateQuestion(question, number, introduce, finish, voiceCue, watch);
     }
 
     function pauseFor(ms) {
       return new Promise(resolve => setTimeout(resolve, ms));
     }
 
-    async function narrateQuestion(question, number, introduce, finish, voiceCue) {
+    async function narrateQuestion(question, number, introduce, finish, voiceCue, watch = () => {}) {
       const { signal } = narration;
       let complete = false;
       try {
         if (introduce) {
           const rules = "Le regole sono semplici: risponderai a 15 domande. Dopo che il conduttore avrà letto la domanda, verranno elencate le quattro possibili risposte.";
+          watch(rules);
           const rulesSpoken = await speakFixedLine("narrationRules", rules);
           if (signal.aborted) return;
           if (!rulesSpoken) { finish(true); return; }
+          watch();
           const welcomeSpoken = await speakFixedLine("narrationStart", "Eccoci! Giochiamo. Buona fortuna!", 1.1);
           if (signal.aborted) return;
           if (!welcomeSpoken) { finish(true); return; }
@@ -1715,12 +1774,14 @@
         }
         const prompt = `Domanda ${number}: ${question.question}`;
         const namedPrompt = [1, 6, 11].includes(number) ? addressContestant(prompt) : prompt;
+        watch(namedPrompt + (cue || ""));
         complete = await speakWithPresenterCue(cue, namedPrompt, number >= 11 ? 0.94 : 0.97, 0.99);
         if (!signal.aborted && complete) {
           playExclusiveEffect(fourAnswersAudio, { volume: musicLevels.answers });
           for (const [index, answer] of question.answers.entries()) {
             if (signal.aborted) return;
             showAnswer(index, answer);
+            watch(answer);
             const shownAt = performance.now();
             complete = await speakAndWait(answer, 0.95, 1);
             if (!complete || signal.aborted) break;
@@ -1747,7 +1808,7 @@
       cancelNarration();
       document.getElementById("narratorStatus").hidden = true;
       if (voiceControl.checked) prepareNarrator();
-      else finishQuestionReading?.();
+      finishQuestionReading?.();
     });
   </script>
   
@@ -2446,6 +2507,7 @@
       const count = new Set(questionsData.map(questionKey)).size;
       const ready = Boolean(ageChoice.value) && !loading && count >= prizeLevels.length && !activeQuestions.length;
       const editingLocked = loading || running || Boolean(selectedPlayer);
+      lightAudioControl.disabled = editingLocked || Boolean(activeQuestions.length);
       ageChoice.disabled = editingLocked || Boolean(activeQuestions.length);
       document.getElementById("subjectChoice").disabled = ageChoice.disabled || !ageChoice.value;
       document.getElementById("startManualBtn").disabled = !ready || running || Boolean(selectedPlayer);
